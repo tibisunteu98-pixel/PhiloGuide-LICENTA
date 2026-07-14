@@ -12,6 +12,7 @@ export type SourceRef = {
     | "intellectual_history"
     | "applied_ethics";
   descriptionSourceBased?: string;
+  contextualDescription?: string;
   editorialDifference?: string;
   sourceUrl?: string;
   coverUrl?: string;

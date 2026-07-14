@@ -42,7 +42,7 @@ Acces vizual permanent: dupa orice modificare a ordinii sau verdictelor, actuali
 ### Ordine curenta de implementare (provizorie)
 
 1. `[COMPLET 2026-07-14]` Extinderea catalogului de recomandari de la 8 la 24 de carti; 3 roluri editoriale per directie, contract stabil si validare DEVTOOLS.
-2. Legatura AI dintre analiza SMS si cele trei carti; extinde acelasi apel cloud cu trei descrieri contextualizate si distincte, fara cereri AI suplimentare. Depinde de pasul 1.
+2. `[COMPLET 2026-07-14]` Legatura AI dintre analiza SMS si cele trei carti; acelasi apel cloud produce trei descrieri contextualizate si distincte, cu validare stricta si fallback editorial atomic. Depinde de pasul 1.
 3. Carduri UI pentru recomandari: coperta in stanga si descrierea contextualizata in dreapta. Depinde de contractele editoriale si AI ale pasilor 1–2.
 4. Homepage extins: `NECESAR PENTRU RELEASE`; chat principal, inspiratie si explorare. Se construieste dupa continutul si componentele reutilizabile din pasii 1–3.
 4.1. `Explore`: arbore interactiv cu cele 8 directii, rezumate/concepte si cate 3 carti per directie. Este subfunctie a homepage-ului, nu milestone independent.

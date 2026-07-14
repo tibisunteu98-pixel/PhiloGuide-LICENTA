@@ -11,6 +11,16 @@ Conventii:
 - orice interfata interna viitoare trebuie dezactivata in build-ul public;
 - inainte de livrare verificam separarea, nu stergem automat uneltele.
 
+## Verificare integrare cloud M2
+
+```powershell
+pnpm dev:cloud-translation-test
+```
+
+Simuleaza local un singur fetch Groq si verifica succesul, timeout/abort,
+erori HTTP/JSON, ID-uri de carte lipsa, duplicate, straine sau reordonate,
+fallback fara cheie si cazul fara surse. Nu consuma API-ul real.
+
 ## Verificare catalog editorial
 
 ```powershell

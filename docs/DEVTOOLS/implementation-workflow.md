@@ -33,7 +33,7 @@ Task principal: Research general. Dependente: niciuna.
 - descrieri parafrazate, URL-uri verificabile, fara scraping/branding neautorizat;
 - test DEVTOOLS de integritate a catalogului.
 
-### M2 — Contextualizare AI pentru trei carti
+### M2 — Contextualizare AI pentru trei carti `[COMPLET 2026-07-14]`
 
 Task principal: Integrare AI cloud. Dependenta: M1.
 
@@ -41,7 +41,7 @@ Task principal: Integrare AI cloud. Dependenta: M1.
 - inputul include numai cele trei carti selectate si date editoriale controlate;
 - output JSON strict, exact un rezultat pentru fiecare ID, fara duplicate/ID-uri noi;
 - SMS, scorurile si selectia cartilor raman autoritatea locala;
-- fallback individual la descrierea editoriala;
+- fallback atomic la descrierile editoriale daca raspunsul comun este invalid;
 - DEVTOOLS cu succes, timeout, HTTP invalid, JSON invalid si ID-uri invalide.
 
 ### M3 — Componenta reutilizabila de carte
