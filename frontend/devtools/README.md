@@ -1,5 +1,19 @@
 # DEVTOOLS
 
+## Test final de release
+
+`pnpm dev:release-test` ruleaza secvential testul complet de parcurs, toate suitele
+functionale existente, verificarile de securitate, lint si build. Nu porneste
+serverul, nu consuma API cloud si foloseste baze de date temporare pentru testele
+care au nevoie de persistenta.
+
+`pnpm dev:journey-test` ruleaza numai scenariile semantice finale: cel putin o
+intrebare pentru fiecare dintre cele noua directii, fallback-ul general si
+ramurile Da, Nu -> Da si toate Nu ale clarificarii.
+
+`release-manual-checklist.md` contine aceleasi intrebari si rezultatele asteptate
+pentru verificarea vizuala in browser, plus fluxurile guest/user/admin.
+
 Acest folder contine exclusiv unelte interne pentru testare, diagnostic si workflow.
 Ele se pastreaza in proiect pentru dezvoltari viitoare, dar nu fac parte din
 experienta publica PhiloGuide.

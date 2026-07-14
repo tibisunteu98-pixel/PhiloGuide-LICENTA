@@ -23,6 +23,8 @@
     "dev:m6-test": "tsx devtools/m6-test.ts",
     "dev:m7-test": "tsx devtools/m7-test.ts",
     "dev:security-test": "tsx devtools/security-test.ts",
+    "dev:journey-test": "tsx devtools/release-journey-test.ts",
+    "dev:release-test": "pnpm dev:journey-test && pnpm dev:sms-test && pnpm dev:clarification-test && pnpm dev:catalog-test && pnpm dev:editorial-directions-test && pnpm dev:cloud-translation-test && pnpm dev:auth-test && pnpm dev:m6-test && pnpm dev:m7-test && pnpm dev:security-test && pnpm lint && pnpm build",
     "dev:retention-cleanup": "tsx devtools/retention-cleanup.ts"
   },
   "dependencies": {
