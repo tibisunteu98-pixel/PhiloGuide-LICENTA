@@ -1,12 +1,7 @@
-﻿"use client";
-
 import { ReactNode } from "react";
-import { RequirePermission } from "@/components/route-guards";
+import { requirePermission } from "@/lib/auth-session";
 
-export default function AdminLayout({ children }: { children: ReactNode }) {
-  return (
-    <RequirePermission permission="admin:dashboard:read" fallbackPath="/login">
-      {children}
-    </RequirePermission>
-  );
+export default async function AdminLayout({ children }: { children: ReactNode }) {
+  await requirePermission("admin:dashboard:read");
+  return children;
 }

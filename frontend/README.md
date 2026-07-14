@@ -1,5 +1,26 @@
 This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
 
+## Autentificare si baza locala M5
+
+Aplicatia foloseste SQLite local, migrari Drizzle, parole bcrypt si sesiuni opace
+persistate server-side. Copiaza `.env.local.example` ca `.env.local`, completeaza
+cele doua parole demo (8–72 bytes UTF-8), apoi ruleaza:
+
+```powershell
+pnpm dev:db:migrate
+pnpm dev:db:seed
+pnpm dev:auth-test
+```
+
+Conturile implicite sunt `user@philoguide.local` si
+`admin@philoguide.local`; rolurile sunt stabilite numai de seed/DB, nu de login.
+Fisierul `data/philoguide.sqlite` si jurnalele sale sunt ignorate de Git.
+
+SQLite este alegerea pentru demo local pe un singur calculator/proces. Nu este
+stocare persistenta pentru Vercel/serverless si nu partajeaza date intre instante;
+un deploy public sau B2B trebuie sa mute adaptorul si migrarile la PostgreSQL
+managed, cu backup, pooling si disponibilitate adecvata.
+
 ## Getting Started
 
 First, run the development server:

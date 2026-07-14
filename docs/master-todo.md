@@ -124,8 +124,8 @@ Acces vizual permanent: dupa orice modificare a ordinii sau verdictelor, actuali
 - Necesitate: autentificarea reala si baza de date persistenta pentru profilurile utilizatorilor sunt obligatorii pentru release.
 - Cerinta confirmata: login real, sustinut de baza de date; datele de profil nu mai raman numai in `localStorage`.
 - Extensie provizorie: aceeasi baza de date poate sustine profiluri, istoric si rapoarte.
-- Stare: rezultatul este confirmat; optiunile de autentificare, schema si integrarea bazei de date se exploreaza cand incepe milestone-ul.
-- Optiune de referinta recuperata din sursele vechi: Supabase + PostgreSQL. Alegerea finala primeste Test de eficienta la inceputul milestone-ului de implementare.
+- Stare: `COMPLET 2026-07-14`; login/logout real, parole hash-uite, sesiuni opace in cookie HttpOnly, rol server-side si profil persistent.
+- Decizie implementata: SQLite + Drizzle pentru demo local Windows. PostgreSQL managed (inclusiv Supabase ca optiune) ramane obligatoriu pentru deploy serverless/Vercel sau B2B, deoarece fisierul SQLite local nu este partajat ori persistent intre instante.
 
 ### C. Rapoarte si conversie
 
@@ -148,8 +148,7 @@ Acces vizual permanent: dupa orice modificare a ordinii sau verdictelor, actuali
 - Protectii inexistente ori insuficiente:
   - fara rate limiting pe IP/utilizator si fara cote pentru apelurile AI;
   - fara limita a dimensiunii requestului inainte de parsarea intregului JSON;
-  - fara autentificare si autorizare server-side; sesiunea si rolul sunt in `localStorage`, iar parola demo admin este in codul client;
-  - gardurile pentru profil/admin sunt numai client-side si nu reprezinta o bariera de securitate;
+  - `[REZOLVAT M5]` autentificarea, sesiunea, rolul si autorizarea pentru profil/admin sunt server-side;
   - fara logging/audit sigur pentru abuz, erori provider si consum;
   - fara politica explicita de security headers in configuratia Next;
   - promptul limiteaza rolul AI si outputul, dar nu exista detectare dedicata de prompt injection; schema/fallback-ul reduc impactul, nu tentativa ori consumul.
@@ -160,7 +159,7 @@ Acces vizual permanent: dupa orice modificare a ordinii sau verdictelor, actuali
   4. security headers, politica de origine si CSRF pentru viitoarele operatii autentificate;
   5. logging fara continut sensibil, monitorizarea costului/erorilor si secrete numai server-side;
   6. validare stricta + fallback pentru orice output AI; moderare numai daca riscurile continutului final o cer.
-- Stare: audit realizat; solutiile concrete nu sunt inca aprobate sau implementate si vor fi evaluate dupa alegerea autentificarii/bazei de date.
+- Stare: stratul auth/autorizare M5 este implementat; rate limiting, headers, logging si restul hardening-ului raman pentru M8.
 - Eficienta: `7/10 — NECESAR, IMPLEMENTARE MINIMA CONTROLATA`; calculul complet este ET-006. Scorul optimizeaza pachetul, nu poate elimina protectiile necesare release-ului.
 - Limita MVP rezultata din test: reutilizam validarea/fallback-ul existent si adaugam rate limiting/cote, body limit, autorizare server-side, headers/CSRF adecvate si logging minim sigur. Nu construim un sistem complex de detectie antifrauda sau moderare daca riscurile release-ului nu il cer.
 

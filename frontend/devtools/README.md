@@ -66,3 +66,18 @@ pnpm dev:stop
 ```
 
 Nu porni simultan `pnpm dev` si `pnpm dev:safe`.
+
+## M5 — baza locala, seed si autentificare
+
+```powershell
+pnpm dev:db:generate
+pnpm dev:db:migrate
+pnpm dev:db:seed
+pnpm dev:auth-test
+```
+
+Migrarea foloseste `PHILOGUIDE_DATABASE_PATH` sau implicit
+`data/philoguide.sqlite`. Seed-ul este idempotent si refuza sa ruleze daca
+parolele `PHILOGUIDE_DEMO_USER_PASSWORD` si
+`PHILOGUIDE_DEMO_ADMIN_PASSWORD` lipsesc ori nu au 8–72 bytes UTF-8. Testul auth
+creeaza si sterge numai propria baza temporara din directorul sistemului.

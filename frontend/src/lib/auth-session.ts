@@ -1,0 +1,68 @@
+import "server-only";
+
+import { and, eq, gt, isNull } from "drizzle-orm";
+import { cookies } from "next/headers";
+import { redirect } from "next/navigation";
+import { db } from "@/lib/db/client";
+import { profiles, sessions, users } from "@/lib/db/schema";
+import { Permission, UserRole, hasPermission } from "@/lib/auth-roles";
+import { SESSION_COOKIE, SESSION_DURATION_MS, createOpaqueToken, hashSessionToken, newId, sessionCookieOptions } from "@/lib/auth-core";
+
+export type SessionUser = {
+  id: string;
+  email: string;
+  role: Exclude<UserRole, "guest">;
+  displayName: string;
+};
+
+export async function createSession(userId: string) {
+  const token = createOpaqueToken();
+  const now = new Date();
+  const expiresAt = new Date(now.getTime() + SESSION_DURATION_MS);
+  db.insert(sessions).values({
+    id: newId(), tokenHash: hashSessionToken(token), userId, createdAt: now, expiresAt,
+  }).run();
+  (await cookies()).set(SESSION_COOKIE, token, sessionCookieOptions(expiresAt, process.env.NODE_ENV === "production"));
+}
+
+export async function revokeCurrentSession() {
+  const store = await cookies();
+  const token = store.get(SESSION_COOKIE)?.value;
+  if (token) {
+    db.update(sessions).set({ revokedAt: new Date() }).where(and(eq(sessions.tokenHash, hashSessionToken(token)), isNull(sessions.revokedAt))).run();
+  }
+  store.delete(SESSION_COOKIE);
+}
+
+export async function getCurrentUser(): Promise<SessionUser | null> {
+  const token = (await cookies()).get(SESSION_COOKIE)?.value;
+  if (!token) return null;
+  const row = db.select({
+    id: users.id,
+    email: users.email,
+    role: users.role,
+    displayName: profiles.displayName,
+  }).from(sessions)
+    .innerJoin(users, eq(sessions.userId, users.id))
+    .innerJoin(profiles, eq(profiles.userId, users.id))
+    .where(and(
+      eq(sessions.tokenHash, hashSessionToken(token)),
+      isNull(sessions.revokedAt),
+      gt(sessions.expiresAt, new Date()),
+      isNull(users.disabledAt),
+    )).get();
+  return row ?? null;
+}
+
+export async function requireUser() {
+  const user = await getCurrentUser();
+  if (!user) redirect("/login");
+  return user;
+}
+
+export async function requirePermission(permission: Permission) {
+  const user = await getCurrentUser();
+  if (!user) redirect("/login");
+  if (!hasPermission(user.role, permission)) redirect("/");
+  return user;
+}

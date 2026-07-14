@@ -1,5 +1,7 @@
 "use client";
 
+// Date demonstrative locale pastrate pana la M7; nu sunt rapoarte persistente reale.
+
 export type AnalyticsSnapshot = {
   totalVisits: number;
   uniqueUsers: number;
@@ -92,4 +94,3 @@ export function trackSessionMinutes(minutes: number) {
   snapshot.sessionCount += 1;
   saveAnalytics(snapshot);
 }
-

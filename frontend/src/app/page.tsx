@@ -14,6 +14,7 @@ import {
 import { useEffect } from "react";
 import { BookCard } from "@/components/book-card";
 import { HomepageDiscovery } from "@/components/homepage-discovery";
+import { logoutAction } from "@/app/auth-actions";
 
 export default function Home() {
   const [thought, setThought] = useState("");
@@ -24,7 +25,7 @@ export default function Home() {
   const [clarificationFinished, setClarificationFinished] = useState(false);
   const [eventNote, setEventNote] = useState("");
   const thoughtInputRef = useRef<HTMLTextAreaElement>(null);
-  const { user, role, logout } = useAuth();
+  const { user, role } = useAuth();
 
   useEffect(() => {
     trackPageView("/");
@@ -161,9 +162,7 @@ export default function Home() {
                   <Link className="ml-2 text-blue-700 underline" href="/profile">
                     profil
                   </Link>
-                  <button className="ml-2 text-blue-700 underline" onClick={logout}>
-                    logout
-                  </button>
+                  <form action={logoutAction} className="ml-2 inline"><button className="text-blue-700 underline" type="submit">logout</button></form>
                 </>
               ) : (
                 <Link className="text-blue-700 underline" href="/login">

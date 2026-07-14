@@ -14,6 +14,11 @@
 *.log
 *.tsbuildinfo
 
+# Local PhiloGuide SQLite databases and journals
+frontend/data/*.sqlite
+frontend/data/*.sqlite-shm
+frontend/data/*.sqlite-wal
+
 # Large legacy archive; the live files are versioned separately
 docs.zip
 

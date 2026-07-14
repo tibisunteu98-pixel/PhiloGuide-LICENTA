@@ -65,7 +65,7 @@ Task principal: UI si prezentare; Research livreaza continutul. Dependente: M1�
 - arbore desktop, lista/accordion mobil, fara apel AI in Explore;
 - selectia se schimba fara reload.
 
-### M5 — Autentificare si persistenta
+### M5 — Autentificare si persistenta `[COMPLET 2026-07-14]`
 
 Task principal: hub, cu decizie explicita de provider la inceput. Dependente: M4.
 
@@ -74,6 +74,11 @@ Task principal: hub, cu decizie explicita de provider la inceput. Dependente: M4
 - secrete numai server-side si configurare locala documentata;
 - migrare/fallback demonstrativ numai daca este marcat clar;
 - teste pentru acces anonim, user si admin.
+
+Decizie implementata: SQLite local pentru demo Windows, cu Drizzle, parole
+hash-uite si sesiuni opace server-side. PostgreSQL managed ramane migrarea
+obligatorie pentru deploy serverless sau scenariul B2B; fisierul SQLite local nu
+este stocare persistenta compatibila cu Vercel.
 
 ### M6 — Profil, istoric si Cartile mele
 

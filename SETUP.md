@@ -3,7 +3,8 @@
 ## Recommended stack (aligned with your sources)
 - Frontend: TypeScript + React (Next.js)
 - Backend/API: Node.js + TypeScript
-- Database/Auth: Supabase (PostgreSQL)
+- Database/Auth local: SQLite + Drizzle, parole hash-uite si sesiuni server-side
+- Database/Auth deploy/B2B: PostgreSQL managed (Supabase ramane o optiune)
 - Data modeling/query layer: TanStack tools where useful
 
 ## IDE choice
@@ -27,7 +28,7 @@
    - Prettier
    - Tailwind CSS IntelliSense
    - GitLens
-   - PostgreSQL (or Supabase extension)
+   - SQLite pentru demo local; PostgreSQL/Supabase numai pentru deploy/B2B
 
 ## Working folders
 - frontend/
