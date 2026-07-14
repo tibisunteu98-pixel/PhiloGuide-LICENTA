@@ -54,7 +54,7 @@ Task principal: UI si prezentare. Dependente: M1–M2.
 - CTA si tracking-ul existent nu regreseaza;
 - trei carduri sunt lizibile si accesibile.
 
-### M4 — Homepage, inspiratie si Explore
+### M4 — Homepage, inspiratie si Explore `[COMPLET 2026-07-14]`
 
 Task principal: UI si prezentare; Research livreaza continutul. Dependente: M1–M3.
 

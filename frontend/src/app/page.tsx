@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useRef, useState } from "react";
 import { AnalysisResponse } from "@/lib/analysis-types";
 import { hasPermission } from "@/lib/auth-roles";
 import Link from "next/link";
@@ -13,6 +13,7 @@ import {
 } from "@/lib/analytics-local";
 import { useEffect } from "react";
 import { BookCard } from "@/components/book-card";
+import { HomepageDiscovery } from "@/components/homepage-discovery";
 
 export default function Home() {
   const [thought, setThought] = useState("");
@@ -22,6 +23,7 @@ export default function Home() {
   const [clarificationIndex, setClarificationIndex] = useState(0);
   const [clarificationFinished, setClarificationFinished] = useState(false);
   const [eventNote, setEventNote] = useState("");
+  const thoughtInputRef = useRef<HTMLTextAreaElement>(null);
   const { user, role, logout } = useAuth();
 
   useEffect(() => {
@@ -175,11 +177,19 @@ export default function Home() {
           </div>
         </header>
 
-        <label className="flex flex-col gap-2">
+        <section className="rounded-3xl border border-[#d9c7ad] bg-[#fffdf8]/90 p-5 shadow-sm sm:p-7" aria-labelledby="chat-title">
+        <div>
+          <p className="text-xs font-bold uppercase tracking-[0.14em] text-[#9b4f3f]">Punctul de pornire</p>
+          <h2 id="chat-title" className="mt-2 text-3xl font-semibold">Am o intrebare</h2>
+          <p className="mt-2 text-sm text-stone-600">Scrie liber ceea ce te preocupa, iar PhiloGuide te ajuta sa identifici directia filosofica potrivita.</p>
+        </div>
+
+        <label className="mt-5 flex flex-col gap-2">
           <span className="text-sm font-semibold text-slate-800">
             Gandul sau intrebarea ta
           </span>
           <textarea
+            ref={thoughtInputRef}
             className="min-h-40 resize-y rounded-2xl border border-slate-300 bg-slate-50 p-4 text-base leading-7 outline-none focus:border-indigo-500 focus:bg-white focus:ring-4 focus:ring-indigo-100"
             placeholder="Ex: Daca totul este determinat, mai are sens sa vorbim despre libertate?"
             value={thought}
@@ -198,6 +208,13 @@ export default function Home() {
 
         {error ? <p className="text-sm text-red-600">{error}</p> : null}
         {eventNote ? <p className="text-sm text-green-700">{eventNote}</p> : null}
+
+        <HomepageDiscovery onUseStarter={(starter) => {
+          setThought(starter);
+          setError("");
+          requestAnimationFrame(() => thoughtInputRef.current?.focus());
+        }} />
+        </section>
 
         {analysis && !clarificationFinished ? (
           <section className="space-y-5 rounded-3xl border border-indigo-200 bg-indigo-50/70 p-5 sm:p-6">

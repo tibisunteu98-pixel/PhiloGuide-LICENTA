@@ -29,14 +29,16 @@ const directionThemes: Record<string, { from: string; to: string; accent: string
 };
 
 type BookCardProps = {
-  source: SourceRef;
+  source: Omit<SourceRef, "why"> & { why?: string };
   direction?: string;
+  descriptionMode?: "contextual" | "editorial";
   onAffiliateClick?: () => void;
 };
 
-export function BookCard({ source, direction, onAffiliateClick }: BookCardProps) {
-  const description =
-    source.contextualDescription ?? source.descriptionSourceBased ?? "";
+export function BookCard({ source, direction, descriptionMode = "contextual", onAffiliateClick }: BookCardProps) {
+  const description = descriptionMode === "editorial"
+    ? source.descriptionSourceBased ?? ""
+    : source.contextualDescription ?? source.descriptionSourceBased ?? "";
   const theme = directionThemes[direction ?? ""] ?? {
     from: "#405f78",
     to: "#9b4f3f",

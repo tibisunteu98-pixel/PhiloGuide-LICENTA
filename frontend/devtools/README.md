@@ -31,6 +31,16 @@ Verifica exact 24 de carti, ID-urile unice, triadele pe cele 8 directii,
 rolurile editoriale, campurile obligatorii si fallback-ul copertelor fara
 drepturi validate.
 
+## Verificare continut Homepage si Explore
+
+```powershell
+pnpm dev:editorial-directions-test
+```
+
+Verifica exact 8 directii editoriale, 16 startere distincte, rezumatele de
+60–100 de cuvinte, campurile obligatorii si maparea exacta la cate 3 carti cu
+roluri editoriale complete. Nu apeleaza AI si nu porneste o ruta publica.
+
 ## Runner SMS
 
 ```powershell
