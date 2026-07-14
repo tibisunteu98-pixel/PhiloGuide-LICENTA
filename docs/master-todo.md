@@ -149,6 +149,8 @@ Acces vizual permanent: dupa orice modificare a ordinii sau verdictelor, actuali
   - React afiseaza textele prin interpolare normala, fara `dangerouslySetInnerHTML` identificat.
 - Protectii M8 implementate 2026-07-14:
   - rate limiting SQLite atomic pentru login, analiza generala/finala AI, telemetrie, outbound si actiuni sensibile; identitati HMAC fara IP brut;
+  - analiza permite maximum patru requesturi locale per flux; limitele finale sunt guest 24/minut si 80/ora, user 48/minut si 320/ora, AI guest 6/10 minute si 15/zi, AI user 24/10 minute si 60/zi;
+  - epuizarea cotei AI nu abandoneaza analiza finala: SMS, recomandarile, persistenta si analytics continua cu fallback-ul local; numai limita generala a endpointului ramane hard 429;
   - body limit inainte de parsare, Content-Type, JSON strict, same-origin si raspunsuri 400/403/413/415/429;
   - bcrypt dummy, rotatie/limitare/cleanup sesiuni, autorizare server-side si link admin conditionat ca UX;
   - CSP si headere proportionale, HSTS numai production, Server Actions limitate la 16 KiB;

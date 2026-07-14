@@ -132,6 +132,12 @@ sesiuni/login, Groq caps, headers/CSP, flag-ul SMS debug, retentia si migrarea
 trec; auditul are zero high/critical si trei moderate tranzitive documentate.
 Serverul dev nu a fost pornit in validarea M8, conform constrangerii PC-ului.
 
+Recalibrare dupa test live: un flux poate folosi initialul si maximum trei
+continuari, dar numai finalul este eligibil pentru cloud. Cota generala ramane
+hard 429; epuizarea cotei AI produce fallback local si nu mai intrerupe
+finalizarea. Burst-urile sunt 24/80 guest si 48/320 user pentru analiza locala,
+respectiv 6/15 guest si 24/60 user pentru AI (interval scurt/zi).
+
 ### M9 — Etica generala si fallback editorial calibrat `[COMPLET 2026-07-14]`
 
 Task-uri: SMS, Research general, UI, AI cloud si DB. Dependente: M1–M8.

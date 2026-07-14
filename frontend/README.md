@@ -53,6 +53,17 @@ directa locala se foloseste o cota de retea comuna. `PHILOGUIDE_TRUST_PROXY=true
 se activeaza numai dupa ce un proxy controlat rescrie headerele forwarded. Un
 deploy multi-instanta trebuie sa foloseasca PostgreSQL si limiter distribuit.
 
+Limitele pentru analiza sunt 24/minut si 80/ora guest, respectiv 48/minut si
+320/ora user. Pentru cloud sunt 6/10 minute si 15/zi guest, respectiv 24/10
+minute si 60/zi user. Un flux maxim consuma patru requesturi locale (initial si
+pana la trei continuari), dar exact un singur apel AI final: guest poate explora
+sase intrebari complete rapid, iar user are un burst de patru ori mai mare si
+pana la 60 finale/zi. Nu crestem cotele zilnice deoarece TPM/TPD ale providerului
+raman constrangerea reala, iar limitele exacte ale contului pot varia. Daca acea
+cota cloud este epuizata sau providerul refuza cererea, finalizarea, validarea si
+persistenta continua universal cu raspunsul local; numai cota generala produce
+429.
+
 `PHILOGUIDE_RATE_LIMIT_SECRET` trebuie sa fie un secret aleator de minimum 32
 bytes in productie. `NEXT_PUBLIC_SHOW_SMS_DEBUG=true` afiseaza diagnosticul SMS
 numai pentru prezentarea tehnica; implicit acesta este ascuns.

@@ -8,11 +8,19 @@ import path from "node:path";
 import Database from "better-sqlite3";
 import { migrate } from "drizzle-orm/better-sqlite3/migrator";
 import { drizzle } from "drizzle-orm/better-sqlite3";
+import { eq } from "drizzle-orm";
 import { NextRequest } from "next/server";
 import { enforceRateLimitsWithDatabase, hashRateIdentity, networkIdentityFromHeaders } from "../src/lib/rate-limit-core";
 import { guardJsonRequest, hasOnlyKeys, isSameOriginRequest } from "../src/lib/request-guard";
 import { enhanceTranslation } from "../src/lib/cloud-translation";
 import type { AnalysisResponse } from "../src/lib/analysis-types";
+import { analysisAiRules, analysisGeneralRules } from "../src/lib/analysis-rate-policy";
+import { areValidFinalSourceIds, isFinalAnalysis, shouldUseCloudEnhancement } from "../src/lib/analysis-finality";
+import { saveFinalRecommendation } from "../src/lib/recommendation-store";
+import { newId } from "../src/lib/auth-core";
+import * as schema from "../src/lib/db/schema";
+import { profiles, recommendationRuns, users } from "../src/lib/db/schema";
+import { sourceCatalog } from "../src/data/sources";
 
 const root = process.cwd();
 const outboundPath = "src/app/out/books/[sourceId]/route.ts";
@@ -22,7 +30,8 @@ async function main() {
   const folder = await mkdtemp(path.join(tmpdir(), "philoguide-m8-"));
   const sqlite = new Database(path.join(folder, "security.sqlite"));
   sqlite.pragma("foreign_keys = ON");
-  migrate(drizzle(sqlite), { migrationsFolder: path.join(root, "drizzle") });
+  const testDb = drizzle(sqlite, { schema });
+  migrate(testDb, { migrationsFolder: path.join(root, "drizzle") });
 
   const rule = { scope: "test", identity: "203.0.113.9", limit: 2, windowMs: 60_000 };
   assert.equal(enforceRateLimitsWithDatabase(sqlite, [rule], 10_000).allowed, true);
@@ -34,6 +43,51 @@ async function main() {
   const storedKey = (sqlite.prepare("SELECT bucket_key FROM rate_limit_buckets").get() as { bucket_key: string }).bucket_key;
   assert(!storedKey.includes(rule.identity), "IP-ul brut nu trebuie stocat");
   assert.match(hashRateIdentity("identity"), /^[0-9a-f]{64}$/);
+
+  const consumeBoundary = (rules: ReturnType<typeof analysisGeneralRules>, allowedCount: number, nowMs: number) => {
+    for (let index = 0; index < allowedCount; index += 1) {
+      assert.equal(enforceRateLimitsWithDatabase(sqlite, rules, nowMs + index).allowed, true);
+    }
+    assert.equal(enforceRateLimitsWithDatabase(sqlite, rules, nowMs + allowedCount).allowed, false);
+  };
+  consumeBoundary(analysisGeneralRules(false, "guest-burst"), 24, 120_000);
+  consumeBoundary(analysisGeneralRules(true, "user-burst"), 48, 180_000);
+  consumeBoundary(analysisAiRules(true, "user-ai-burst"), 24, 240_000);
+  const guestAiRules = analysisAiRules(false, "guest-ai-fallback");
+  for (let index = 0; index < 6; index += 1) {
+    assert.equal(enforceRateLimitsWithDatabase(sqlite, guestAiRules, 300_000 + index).allowed, true);
+  }
+  const exhaustedAi = enforceRateLimitsWithDatabase(sqlite, guestAiRules, 300_006);
+  assert.equal(exhaustedAi.allowed, false, "al saptelea final guest depaseste burst-ul AI 6/10m");
+  assert.equal(analysisGeneralRules(false, "limits").find((rule) => rule.scope.endsWith("hour"))?.limit, 80);
+  assert.equal(analysisGeneralRules(true, "limits").find((rule) => rule.scope.endsWith("hour"))?.limit, 320);
+  assert.equal(analysisAiRules(false, "limits").find((rule) => rule.scope.endsWith("day"))?.limit, 15);
+  assert.equal(analysisAiRules(true, "limits").find((rule) => rule.scope.endsWith("day"))?.limit, 60);
+
+  const finalAnalysis = isFinalAnalysis({ finalize: true, confirmed: false, clarificationCount: 3 });
+  assert.equal(finalAnalysis, true);
+  const useCloudAfterQuota = shouldUseCloudEnhancement({ finalAnalysis, aiQuotaAllowed: exhaustedAi.allowed });
+  assert.equal(useCloudAfterQuota, false);
+  assert.equal(shouldUseCloudEnhancement({ finalAnalysis: false, aiQuotaAllowed: true }), false, "intermediarul nu apeleaza AI");
+  const localSourceIds = sourceCatalog.slice(0, 3).map((source) => source.id);
+  const finalSourceIds = useCloudAfterQuota ? [] : localSourceIds;
+  assert.deepEqual(finalSourceIds, localSourceIds, "cota AI epuizata trebuie sa continue cu rezultatul local");
+  const allowedSourceIds = new Set(sourceCatalog.map((source) => source.id));
+  assert(areValidFinalSourceIds([], allowedSourceIds));
+  assert(areValidFinalSourceIds(localSourceIds, allowedSourceIds));
+  assert(!areValidFinalSourceIds([...localSourceIds, sourceCatalog[3].id], allowedSourceIds));
+  assert(!areValidFinalSourceIds([localSourceIds[0], localSourceIds[0]], allowedSourceIds));
+  assert(!areValidFinalSourceIds(["foreign-source"], allowedSourceIds));
+
+  const fallbackUserId = newId();
+  const fallbackNow = new Date();
+  testDb.insert(users).values({ id: fallbackUserId, email: "fallback@test.local", emailNormalized: "fallback@test.local", passwordHash: "hash", role: "user", createdAt: fallbackNow, updatedAt: fallbackNow }).run();
+  testDb.insert(profiles).values({ userId: fallbackUserId, displayName: "Fallback", createdAt: fallbackNow, updatedAt: fallbackNow }).run();
+  const fallbackRequestId = "77777777-7777-4777-8777-777777777777";
+  const persistedFallback = saveFinalRecommendation(testDb, { userId: fallbackUserId, requestId: fallbackRequestId, question: "Final local dupa cota AI", sourceIds: finalSourceIds, analyticsIdentityHash: "f".repeat(64) });
+  assert.equal(persistedFallback.inserted, true, "fallback-ul local final trebuie persistat");
+  assert.equal(saveFinalRecommendation(testDb, { userId: fallbackUserId, requestId: fallbackRequestId, question: "Retry", sourceIds: [] }).inserted, false);
+  assert.equal(testDb.select().from(recommendationRuns).where(eq(recommendationRuns.requestId, fallbackRequestId)).all().length, 1, "retry-ul fallback ramane idempotent");
 
   assert.equal(networkIdentityFromHeaders(new Headers({ "x-forwarded-for": "198.51.100.1" })), "direct:shared");
   process.env.PHILOGUIDE_TRUST_PROXY = "true";
@@ -105,7 +159,7 @@ async function main() {
 
   sqlite.close();
   await rm(folder, { recursive: true, force: true });
-  console.log("DEVTOOLS: M8 security PASS (guards, rate limit, HMAC, proxy trust, DB checks, outbound, UI flags si provider cap). ");
+  console.log("DEVTOOLS: M8 security PASS (guards, limite finale 24/48 si 6/24, fallback local, HMAC, DB, outbound si provider cap). ");
 }
 
 main().catch((error) => {

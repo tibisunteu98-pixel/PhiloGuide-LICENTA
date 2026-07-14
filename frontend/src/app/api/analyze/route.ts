@@ -5,12 +5,13 @@ import { enhanceTranslation } from "@/lib/cloud-translation";
 import { getCurrentUser } from "@/lib/auth-session";
 import { db } from "@/lib/db/client";
 import { saveFinalRecommendation } from "@/lib/recommendation-store";
-import { isFinalAnalysis } from "@/lib/analysis-finality";
+import { areValidFinalSourceIds, isFinalAnalysis, shouldUseCloudEnhancement } from "@/lib/analysis-finality";
 import { sourceCatalog } from "@/data/sources";
 import { getAnalyticsIdentityHash } from "@/lib/analytics-identity";
 import { recordAnalyticsEvent, type AnalyticsDirection } from "@/lib/analytics-store";
 import { enforceRateLimits, networkIdentityFromHeaders } from "@/lib/rate-limit";
 import { guardJsonRequest, hasOnlyKeys, rateLimitResponse } from "@/lib/request-guard";
+import { analysisAiRules, analysisGeneralRules } from "@/lib/analysis-rate-policy";
 
 const MAX_THOUGHT_LENGTH = 1_500;
 
@@ -37,13 +38,7 @@ export async function POST(request: NextRequest) {
   const identityHash = await getAnalyticsIdentityHash();
   const networkIdentity = networkIdentityFromHeaders(request.headers);
   const rateIdentity = user ? `user:${user.id}` : `guest:${identityHash}:${networkIdentity}`;
-  const generalRate = enforceRateLimits(user ? [
-    { scope: "analyze-user-minute", identity: rateIdentity, limit: 12, windowMs: 60_000 },
-    { scope: "analyze-user-hour", identity: rateIdentity, limit: 120, windowMs: 3_600_000 },
-  ] : [
-    { scope: "analyze-guest-minute", identity: rateIdentity, limit: 6, windowMs: 60_000 },
-    { scope: "analyze-guest-hour", identity: rateIdentity, limit: 40, windowMs: 3_600_000 },
-  ]);
+  const generalRate = enforceRateLimits(analysisGeneralRules(Boolean(user), rateIdentity));
   if (!generalRate.allowed) return rateLimitResponse(generalRate.retryAfterSeconds);
 
   const body = guarded.body as {
@@ -100,31 +95,27 @@ export async function POST(request: NextRequest) {
       { status: 400 },
     );
   }
-  const shouldEnhance = isFinalAnalysis({
+  const finalAnalysis = isFinalAnalysis({
     finalize: body.finalize === true,
     confirmed: response.confirmedDirection !== undefined,
     clarificationCount: response.clarificationCandidates.length,
   });
-  if (shouldEnhance) {
-    const aiRate = enforceRateLimits(user ? [
-      { scope: "ai-user-10m", identity: rateIdentity, limit: 6, windowMs: 10 * 60_000 },
-      { scope: "ai-user-day", identity: rateIdentity, limit: 60, windowMs: 24 * 3_600_000 },
-    ] : [
-      { scope: "ai-guest-10m", identity: rateIdentity, limit: 3, windowMs: 10 * 60_000 },
-      { scope: "ai-guest-day", identity: rateIdentity, limit: 15, windowMs: 24 * 3_600_000 },
-    ]);
-    if (!aiRate.allowed) return rateLimitResponse(aiRate.retryAfterSeconds);
+  let aiQuotaAllowed = false;
+  if (finalAnalysis) {
+    const aiRate = enforceRateLimits(analysisAiRules(Boolean(user), rateIdentity));
+    aiQuotaAllowed = aiRate.allowed;
   }
-  const finalResponse = shouldEnhance
+  const useCloudEnhancement = shouldUseCloudEnhancement({ finalAnalysis, aiQuotaAllowed });
+  const finalResponse = useCloudEnhancement
     ? await enhanceTranslation(response)
     : response;
 
-  if (shouldEnhance) {
+  if (finalAnalysis) {
     if (typeof body.requestId !== "string") return NextResponse.json({ error: "Missing analysis request id." }, { status: 400 });
     const directionCandidate = finalResponse.confirmedDirection ?? finalResponse.directionScores.find((item) => item.score >= 2)?.direction;
     const direction = directionCandidate && DIRECTIONS.has(directionCandidate as PhilosophicalDirection) ? directionCandidate as AnalyticsDirection : undefined;
     const sourceIds = finalResponse.sources.map((source) => source.id);
-    if (sourceIds.length > 3 || new Set(sourceIds).size !== sourceIds.length || sourceIds.some((id) => !SOURCE_IDS.has(id))) return NextResponse.json({ error: "Invalid final recommendation sources." }, { status: 500 });
+    if (!areValidFinalSourceIds(sourceIds, SOURCE_IDS)) return NextResponse.json({ error: "Invalid final recommendation sources." }, { status: 500 });
     if (user) {
       saveFinalRecommendation(db, {
         userId: user.id,

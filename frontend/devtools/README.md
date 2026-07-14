@@ -106,3 +106,8 @@ constrangerile DB, ruta outbound, flag-ul de diagnostic SMS si limita raspunsulu
 cloud. Cleanup-ul este dry-run implicit; `-- --apply` sterge numai telemetria
 mai veche de 90 zile, buckets mai vechi de 48 ore si sesiunile expirate/revocate.
 Nu sterge intrebarile sau istoricul utilizatorului.
+
+Testul acopera si boundary-urile 24/48 pe minut si 80/320 pe ora pentru analiza,
+6/24 la 10 minute si 15/60 pe zi pentru cloud, fallback-ul local final la cota,
+validarea a 0-3 surse si idempotenta persistentei. Limita generala ramane hard
+429 si este verificata separat.
