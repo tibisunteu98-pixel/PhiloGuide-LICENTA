@@ -28,18 +28,19 @@ Task principal: Research general. Dependente: niciuna.
 
 - contract comun: ID stabil, directie, rol editorial, tip, descriere, justificare,
   limitare, sursa si date optionale pentru coperta;
-- exact 24 de intrari, cate 3 per directie;
-- exact 3 introduceri generale separate, folosite numai cand nicio directie nu este eligibila;
+- exact 24 de intrari, cate 3 pentru fiecare dintre cele 8 directii filosofice;
+- un nod editorial `general_ethics`, separat de teorii, cu o singura introducere generala in etica;
+- exact 2 introduceri generale separate, Platon si Nagel, folosite numai cand nicio directie nu este eligibila;
 - exact un rol `foundational`, unul `alternative` si unul `complementary` per directie;
 - descrieri parafrazate, URL-uri verificabile, fara scraping/branding neautorizat;
 - test DEVTOOLS de integritate a catalogului.
 
-### M2 — Contextualizare AI pentru trei carti `[COMPLET 2026-07-14]`
+### M2 — Contextualizare AI pentru cartile selectate `[COMPLET 2026-07-14]`
 
 Task principal: Integrare AI cloud. Dependenta: M1.
 
 - acelasi request cloud final, fara apel per carte;
-- inputul include numai cele trei carti selectate si date editoriale controlate;
+- inputul include numai cele 1–3 carti selectate si date editoriale controlate;
 - output JSON strict, exact un rezultat pentru fiecare ID, fara duplicate/ID-uri noi;
 - SMS, scorurile si selectia cartilor raman autoritatea locala;
 - fallback atomic la descrierile editoriale daca raspunsul comun este invalid;
@@ -53,7 +54,7 @@ Task principal: UI si prezentare. Dependente: M1–M2.
 - descriere AI validata in analiza, descriere fixa in Explore/fallback;
 - layout orizontal desktop si vertical responsive;
 - CTA si tracking-ul existent nu regreseaza;
-- trei carduri sunt lizibile si accesibile.
+- listele cu 1–3 carduri sunt lizibile si accesibile.
 
 ### M4 — Homepage, inspiratie si Explore `[COMPLET 2026-07-14]`
 
@@ -62,7 +63,8 @@ Task principal: UI si prezentare; Research livreaza continutul. Dependente: M1�
 - chatul ramane punctul vizual principal;
 - intrari distincte `Nu stiu ce sa intreb` si `Vreau sa explorez`;
 - inspiratia alege controlat o directie/intrebare/rezumat/resursa si permite alta selectie;
-- Explore afiseaza 8 directii si exact 3 carti per directie;
+- Explore afiseaza 8 directii filosofice si aria editoriala `general_ethics`;
+- directiile filosofice au cate 3 carti, iar `general_ethics` are o singura carte;
 - arbore desktop, lista/accordion mobil, fara apel AI in Explore;
 - selectia se schimba fara reload.
 
@@ -129,3 +131,15 @@ sesiuni/login, Groq caps, headers/CSP, flag-ul SMS debug, retentia si migrarea
 `0003_m8_security` sunt implementate. Toate testele cumulative, lint si build
 trec; auditul are zero high/critical si trei moderate tranzitive documentate.
 Serverul dev nu a fost pornit in validarea M8, conform constrangerii PC-ului.
+
+### M9 — Etica generala si fallback editorial calibrat `[COMPLET 2026-07-14]`
+
+Task-uri: SMS, Research general, UI, AI cloud si DB. Dependente: M1–M8.
+
+- `general_ethics` este un nod tehnic sub `ethics`, marcat `editorialProblemArea`, nu o a cincea teorie;
+- canalul `moralDomain` separa intrebarile morale cotidiene de utilizarile practice ale termenilor ambigui;
+- directiile etice specifice au prioritate, iar clarificarea pastreaza `general_ethics` drept fallback moral controlat;
+- catalogul final are 27 de carti: 8 × 3 directionale, 1 pentru `general_ethics` si 2 pentru fallback-ul `general`;
+- AI-ul valideaza cardinalitatea 1/2/3 si nu prezinta `general_ethics` ori fallback-ul general drept clasificari teoretice;
+- migrarea `0004_married_chameleon` pastreaza datele existente si permite noua directie in runs si analytics;
+- corpusul SMS include 36 regresii istorice si 34 cazuri etice asertive.

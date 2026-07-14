@@ -52,10 +52,13 @@ export const recommendationRuns = sqliteTable("recommendation_runs", {
   id: text("id").primaryKey(),
   userId: text("user_id").notNull().references(() => users.id, { onDelete: "cascade" }),
   requestId: text("request_id").notNull(),
-  direction: text("direction", { enum: ["existentialism_absurd", "stoicism", "free_will_determinism", "deontology", "consequentialism", "virtue_ethics", "skepticism_knowledge", "justice_social_liberty"] }),
+  direction: text("direction", { enum: ["existentialism_absurd", "stoicism", "free_will_determinism", "deontology", "consequentialism", "virtue_ethics", "skepticism_knowledge", "justice_social_liberty", "general_ethics"] }),
   firstQuestion: text("first_question").notNull(),
   createdAt: integer("created_at", { mode: "timestamp_ms" }).notNull(),
-}, (table) => [uniqueIndex("recommendation_runs_user_request_unique").on(table.userId, table.requestId)]);
+}, (table) => [
+  uniqueIndex("recommendation_runs_user_request_unique").on(table.userId, table.requestId),
+  check("recommendation_runs_direction_check", sql`${table.direction} is null or ${table.direction} in ('existentialism_absurd','stoicism','free_will_determinism','deontology','consequentialism','virtue_ethics','skepticism_knowledge','justice_social_liberty','general_ethics')`),
+]);
 
 export const recommendationRunBooks = sqliteTable("recommendation_run_books", {
   runId: text("run_id").notNull().references(() => recommendationRuns.id, { onDelete: "cascade" }),
@@ -85,7 +88,7 @@ export const analyticsEvents = sqliteTable("analytics_events", {
   anonymousIdHash: text("anonymous_id_hash"),
   requestId: text("request_id"),
   sourceId: text("source_id"),
-  direction: text("direction", { enum: ["existentialism_absurd", "stoicism", "free_will_determinism", "deontology", "consequentialism", "virtue_ethics", "skepticism_knowledge", "justice_social_liberty"] }),
+  direction: text("direction", { enum: ["existentialism_absurd", "stoicism", "free_will_determinism", "deontology", "consequentialism", "virtue_ethics", "skepticism_knowledge", "justice_social_liberty", "general_ethics"] }),
   route: text("route"),
   context: text("context", { enum: ["analysis", "explore", "profile"] }),
   recommendationCount: integer("recommendation_count"),
@@ -100,7 +103,7 @@ export const analyticsEvents = sqliteTable("analytics_events", {
   check("analytics_events_type_check", sql`${table.type} in ('analysis_finalized','outbound_book_open','page_view','book_status_changed','book_removed')`),
   check("analytics_events_recommendation_count_check", sql`${table.recommendationCount} is null or (${table.recommendationCount} >= 0 and ${table.recommendationCount} <= 3)`),
   check("analytics_events_book_status_check", sql`${table.bookStatus} is null or ${table.bookStatus} in ('want_to_read','read')`),
-  check("analytics_events_direction_check", sql`${table.direction} is null or ${table.direction} in ('existentialism_absurd','stoicism','free_will_determinism','deontology','consequentialism','virtue_ethics','skepticism_knowledge','justice_social_liberty')`),
+  check("analytics_events_direction_check", sql`${table.direction} is null or ${table.direction} in ('existentialism_absurd','stoicism','free_will_determinism','deontology','consequentialism','virtue_ethics','skepticism_knowledge','justice_social_liberty','general_ethics')`),
   check("analytics_events_context_check", sql`${table.context} is null or ${table.context} in ('analysis','explore','profile')`),
 ]);
 

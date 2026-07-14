@@ -38,14 +38,17 @@ export type AnalysisResponse = {
     parentCategory: "freedom" | "meaning" | "ethics" | "general";
     score: number;
     evidence: string[];
+    kind: "philosophicalDirection" | "editorialProblemArea";
   }>;
   semanticPath: string[];
+  moralDomain: { score: number; evidence: string[] };
   clarificationCandidates: Array<{
     direction: string;
     label: string;
     parentCategory: "freedom" | "meaning" | "ethics" | "general";
     score: number;
     question: string;
+    kind: "philosophicalDirection" | "editorialProblemArea";
   }>;
   confirmedDirection?: string;
   intent: "definitional" | "normative" | "practical" | "reflective";

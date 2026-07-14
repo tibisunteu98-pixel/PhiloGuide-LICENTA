@@ -231,8 +231,10 @@ export async function analyzeThought(
     semanticConflicts: semanticMapping.conflicts,
     directionScores: semanticMapping.directionScores,
     semanticPath: semanticMapping.semanticPath,
+    moralDomain: semanticMapping.moralDomain,
     clarificationCandidates: buildClarificationCandidates(
       semanticMapping.directionScores,
+      normalized,
     ),
     confirmedDirection: confirmedCandidate?.direction,
     intent,

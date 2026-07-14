@@ -8,12 +8,21 @@ export type PhilosophicalDirection =
   | "consequentialism"
   | "virtue_ethics"
   | "skepticism_knowledge"
-  | "justice_social_liberty";
+  | "justice_social_liberty"
+  | "general_ethics";
+
+export type DirectionKind = "philosophicalDirection" | "editorialProblemArea";
 
 export type DirectionScore = {
   direction: PhilosophicalDirection;
   label: string;
   parentCategory: Category;
+  score: number;
+  evidence: string[];
+  kind: DirectionKind;
+};
+
+export type MoralDomainScore = {
   score: number;
   evidence: string[];
 };
@@ -24,6 +33,7 @@ type DirectionRule = {
   terms: Array<[string, number]>;
   phrases: Array<[string, number]>;
   contexts?: Array<{ triggers: string[]; context: string[]; effect: number; reason: string }>;
+  kind?: DirectionKind;
 };
 
 const RULES: Record<PhilosophicalDirection, DirectionRule> = {
@@ -56,7 +66,7 @@ const RULES: Record<PhilosophicalDirection, DirectionRule> = {
     label: "Deontologie",
     parentCategory: "ethics",
     terms: [["dator", 3], ["oblig", 3], ["permis", 3], ["interzis", 3], ["regul", 1], ["promisi", 3]],
-    phrases: [["am voie sa", 5], ["ar trebui sa", 5], ["este permis sa", 5], ["respect regula", 5]],
+    phrases: [["am voie sa", 1], ["ar trebui sa", 1], ["este permis sa", 1], ["respect regula", 5]],
     contexts: [{ triggers: ["regul", "trebuie", "oblig"], context: ["moral", "permis", "interzis", "promisiune", "datorie"], effect: 4, reason: "regula morala" }],
   },
   consequentialism: {
@@ -82,14 +92,207 @@ const RULES: Record<PhilosophicalDirection, DirectionRule> = {
   justice_social_liberty: {
     label: "Dreptate si libertate sociala",
     parentCategory: "ethics",
-    terms: [["echit", 3], ["egal", 2], ["nedrept", 3], ["distribut", 3], ["drepturi", 2]],
+    terms: [["echit", 3], ["egal", 2], ["nedrept", 3], ["distribut", 3], ["drepturi", 2], ["cetaten", 3]],
     phrases: [["corect pentru toti", 5], ["aceeasi masura pentru toti", 5], ["primeasca mai mult", 5], ["primeasca fiecare", 5]],
     contexts: [{ triggers: ["drept", "egal", "nedrept", "echit"], context: ["stat", "lege", "egalitate", "drepturi", "distributie"], effect: 4, reason: "dreptate social-politica" }],
   },
+  general_ethics: {
+    label: "Intrebari generale de etica",
+    parentCategory: "ethics",
+    kind: "editorialProblemArea",
+    terms: [],
+    phrases: [],
+  },
 };
 
+const MORAL_MARKERS = [
+  "este ok sa",
+  "e ok sa",
+  "este in regula sa",
+  "e in regula sa",
+  "este acceptabil sa",
+  "e acceptabil sa",
+  "este gresit sa",
+  "e gresit sa",
+  "este gresit",
+  "e gresit",
+  "este corect sa",
+  "e corect sa",
+  "este bine sa",
+  "e bine sa",
+  "este rau sa",
+  "e rau sa",
+  "este moral sa",
+  "e moral sa",
+  "ar trebui sa",
+  "am voie sa",
+  "merita sa sufere",
+  "ar fi gresit",
+];
+
+const NON_MORAL_CONTEXTS = [
+  "telefonul e ok",
+  "telefonul este ok",
+  "documentul e in regula",
+  "documentul este in regula",
+  "merita sa cumpar",
+  "merita cumparat",
+  "merita vazut",
+  "ajuta la instalare",
+  "ajuta practic",
+  "afecteaza rezultatul",
+  "afecteaza fisierul",
+  "programul minte",
+  "produsul promite rezultate",
+  "fur startul",
+];
+
+function hasAny(text: string, values: string[]) {
+  return values.some((value) => text.includes(value));
+}
+
+function hasStem(text: string, stem: string) {
+  return new RegExp(`(?:^|\\s|[.,!?;:])${stem}`, "i").test(text);
+}
+
+export function scoreMoralDomain(normalized: string): MoralDomainScore {
+  const evidence: string[] = [];
+  if (hasAny(normalized, NON_MORAL_CONTEXTS)) {
+    return { score: 0, evidence: ["contrapondere:context practic/non-moral(-5)"] };
+  }
+
+  let score = 0;
+  const marker = MORAL_MARKERS.find((item) => normalized.includes(item));
+  if (marker) {
+    score = 4;
+    evidence.push(`cadru-moral:${marker}(4)`);
+  }
+
+  const moralActs = [
+    "mint",
+    "minciun",
+    "ranesc",
+    "ranit",
+    "lovesc",
+    "lovi",
+    "umilesc",
+    "razbun",
+    "promis",
+    "promisi",
+    "fur",
+    "furat",
+    "fara voie",
+    "ajut",
+    "nepasator",
+    "fac rau",
+    "putin rau",
+    "sufer",
+    "pedeaps",
+    "victim",
+    "spun adevarul",
+    "ascund adevarul",
+  ];
+  const act = moralActs.find((item) => hasStem(normalized, item));
+  if (act) {
+    score = marker ? 5 : Math.max(score, 4);
+    evidence.push(`act-moral:${act}(4)`);
+  }
+
+  return { score, evidence };
+}
+
+type EthicalAdjustment = {
+  direction: "deontology" | "consequentialism" | "virtue_ethics" | "justice_social_liberty";
+  effect: number;
+  reason: string;
+};
+
+function ethicalAdjustments(normalized: string, moralDomain: MoralDomainScore): EthicalAdjustment[] {
+  if (moralDomain.score === 0) return [];
+  const result: EthicalAdjustment[] = [];
+  const add = (direction: EthicalAdjustment["direction"], effect: number, reason: string) =>
+    result.push({ direction, effect, reason });
+
+  const lie = hasAny(normalized, ["ascund adevarul", "spun adevarul"]) || hasStem(normalized, "mint") || hasStem(normalized, "minciun");
+  const harm = hasAny(normalized, ["ranesc", "ranit", "lovesc", "lovi", "umilesc", "fac rau", "putin rau"]);
+  const revenge = hasAny(normalized, [
+    "razbun",
+    "aceeasi moneda",
+    "si el mi a facut",
+    "si el mi-a facut",
+    "m au ranit",
+    "m-au ranit",
+    "mi a facut",
+    "mi-a facut",
+  ]);
+  const promise = hasAny(normalized, ["am promis", "promisi", "mi am dat cuvantul", "mi-am dat cuvantul", "incalc cuvantul", "om de cuvant"]);
+  const theft = hasAny(normalized, ["fur", "furat", "fara voie"]);
+  const help = hasAny(normalized, ["ajut", "las balta", "nu mi pasa", "nu-mi pasa", "intervin", "nepasator"]);
+  const noVictim = hasAny(normalized, ["nu afectez pe nimeni", "nu afecteaza pe nimeni", "nu fac rau nimanui", "fara victime", "nicio victima"]);
+  const consequences = hasAny(normalized, ["consecint", "rezultat", "suferint", "victim", "salvez", "salveaza", "protej", "evit", "afect", "nu observa", "flamanz", "cei mai multi", "cat mai multi", "face rau", "ii face rau", "rau mai mare", "pericol"]);
+  const character = hasAny(normalized, ["caracter", "ce fel de om", "persoana rea", "om bun", "om de cuvant", "mincinos", "integritate", "onest", "curaj", "generoz", "compasi", "nepasator"]);
+  const institution = hasAny(normalized, ["stat", "lege", "drepturi", "cetaten", "institut", "politic", "boga", "sarac", "resurse", "distribut", "pedeaps", "proportional"]);
+  const duty =
+    hasAny(normalized, ["dator", "oblig", "trebuie", "ar trebui", "interzis", "indiferent de rezultat", "indiferent de motiv"]) ||
+    (normalized.includes("regul") && !hasAny(normalized, ["in regula", "în regula"]));
+
+  if (lie) add("deontology", 3, "minciuna/onestitate");
+  if (lie && character) add("virtue_ethics", 5, "minciuna si caracter");
+  if (lie && consequences) add("consequentialism", 5, "minciuna si efecte");
+  if (lie && noVictim) {
+    add("consequentialism", 5, "argumentul absentei victimei");
+    add("deontology", 2, "conflict obligatie-consecinte");
+  }
+  if (noVictim && !lie) add("consequentialism", 5, "argumentul absentei victimei");
+  if (harm) add("consequentialism", consequences ? 5 : 3, "vatamare si efecte");
+  if (revenge) {
+    add("virtue_ethics", 3, "razbunare si caracter");
+    if (!harm) add("consequentialism", 3, "razbunare si efecte");
+  }
+  if (promise) {
+    add("deontology", 5, "promisiunea ca obligatie");
+    if (consequences) add("consequentialism", 4, "promisiune si efecte");
+    if (character) add("virtue_ethics", 4, "loialitate si caracter");
+  }
+  if (theft) {
+    add("deontology", 4, "furt si interdictie");
+    if (consequences) add("consequentialism", 4, "furt si prejudiciu");
+    if (institution || hasAny(normalized, ["propriet", "inegal", "mancare", "flamanz"])) add("justice_social_liberty", 5, "furt, proprietate sau distributie");
+  }
+  if (help) {
+    if (consequences) add("consequentialism", 5, "ajutor si efecte");
+    if (character) add("virtue_ethics", 5, "ajutor si caracter");
+    if (duty) add("deontology", 4, "obligatia de a ajuta");
+    if (institution) add("justice_social_liberty", 5, "ajutor social si distributie");
+  }
+  if (duty && consequences) {
+    add("deontology", 4, "regula sau obligatie");
+    add("consequentialism", 4, "efectele regulii");
+  }
+  if (duty && !consequences) add("deontology", 2, "obligatie independenta de consecinte");
+  if (institution && hasAny(normalized, ["corect", "drept", "egal", "oblig", "primeasca", "ajute"])) {
+    add("justice_social_liberty", 5, "institutii, drepturi sau distributie");
+  }
+  if (institution && normalized.includes("pedeaps")) {
+    add("justice_social_liberty", 5, "pedeapsa, merit si proportionalitate");
+  }
+  if (hasAny(normalized, ["toti", "fiecare"]) && hasAny(normalized, ["primeasca", "la fel", "egal"])) {
+    add("justice_social_liberty", 6, "distributie intre membrii unui grup");
+  }
+
+  // Un act moral generic trebuie clarificat intre teorii, nu abandonat.
+  if ((lie || harm || revenge || promise || theft || help) && result.length === 0) {
+    add("deontology", 2, "candidat moral generic");
+    add("consequentialism", 2, "candidat moral generic");
+    add("virtue_ethics", 2, "candidat moral generic");
+  }
+
+  return result;
+}
+
 export function scorePhilosophicalDirections(normalized: string): DirectionScore[] {
-  return (Object.entries(RULES) as Array<[PhilosophicalDirection, DirectionRule]>).map(([direction, rule]) => {
+  const moralDomain = scoreMoralDomain(normalized);
+  const scores = (Object.entries(RULES) as Array<[PhilosophicalDirection, DirectionRule]>).map(([direction, rule]) => {
     let score = 0;
     const evidence: string[] = [];
     for (const [term, weight] of rule.terms) {
@@ -106,6 +309,36 @@ export function scorePhilosophicalDirections(normalized: string): DirectionScore
         evidence.push(`context:${trigger}+${context}(${contextRule.effect}) ${contextRule.reason}`);
       }
     }
-    return { direction, label: rule.label, parentCategory: rule.parentCategory, score, evidence };
-  }).sort((a, b) => b.score - a.score);
+    return {
+      direction,
+      label: rule.label,
+      parentCategory: rule.parentCategory,
+      score,
+      evidence,
+      kind: rule.kind ?? "philosophicalDirection",
+    };
+  });
+
+  for (const adjustment of ethicalAdjustments(normalized, moralDomain)) {
+    const target = scores.find((item) => item.direction === adjustment.direction);
+    if (!target) continue;
+    target.score += adjustment.effect;
+    target.evidence.push(`moral:${adjustment.reason}(${adjustment.effect})`);
+  }
+
+  const specificEthics = scores.filter(
+    (item) =>
+      item.direction === "deontology" ||
+      item.direction === "consequentialism" ||
+      item.direction === "virtue_ethics" ||
+      item.direction === "justice_social_liberty",
+  );
+  const strongestSpecific = Math.max(0, ...specificEthics.map((item) => item.score));
+  const generalEthics = scores.find((item) => item.direction === "general_ethics");
+  if (generalEthics && moralDomain.score >= 4 && strongestSpecific < 5) {
+    generalEthics.score = moralDomain.score;
+    generalEthics.evidence.push(...moralDomain.evidence, "fallback:moral fara criteriu teoretic distinctiv");
+  }
+
+  return scores.sort((a, b) => b.score - a.score);
 }

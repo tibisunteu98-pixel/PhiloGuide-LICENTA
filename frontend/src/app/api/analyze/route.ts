@@ -23,6 +23,7 @@ const DIRECTIONS = new Set<PhilosophicalDirection>([
   "virtue_ethics",
   "skepticism_knowledge",
   "justice_social_liberty",
+  "general_ethics",
 ]);
 const SOURCE_IDS = new Set(sourceCatalog.map((source) => source.id));
 

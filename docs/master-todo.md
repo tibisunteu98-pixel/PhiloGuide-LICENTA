@@ -1,6 +1,6 @@
 # PhiloGuide — master to-do
 
-Actualizat: 2026-07-13
+Actualizat: 2026-07-14
 
 ## Reguli
 
@@ -41,16 +41,17 @@ Acces vizual permanent: dupa orice modificare a ordinii sau verdictelor, actuali
 
 ### Ordine curenta de implementare (provizorie)
 
-1. `[COMPLET 2026-07-14]` Catalog cu 24 de carti directionale si 3 introduceri generale; 3 roluri editoriale per selectie, contract stabil si validare DEVTOOLS.
-2. `[COMPLET 2026-07-14]` Legatura AI dintre analiza SMS si cele trei carti; acelasi apel cloud produce trei descrieri contextualizate si distincte, cu validare stricta si fallback editorial atomic. Depinde de pasul 1.
+1. `[COMPLET 2026-07-14]` Catalog cu 24 de carti pentru cele 8 directii filosofice, o introducere `general_ethics` si 2 introduceri generale; contract stabil si validare DEVTOOLS.
+2. `[COMPLET 2026-07-14]` Legatura AI dintre analiza SMS si cele 1–3 carti selectate; acelasi apel cloud produce descrieri contextualizate distincte, cu validare stricta si fallback editorial atomic. Depinde de pasul 1.
 3. `[COMPLET 2026-07-14]` Carduri UI reutilizabile pentru recomandari: coperta/fallback local in stanga si descrierea contextualizata in dreapta. Depinde de contractele editoriale si AI ale pasilor 1–2.
 4. `[COMPLET 2026-07-14]` Homepage extins: chat principal, inspiratie locala si explorare, construite peste continutul si componentele reutilizabile din pasii 1–3.
-4.1. `[COMPLET 2026-07-14]` `Explore`: arbore interactiv desktop si lista/accordion mobil cu cele 8 directii, rezumate, concepte si cate 3 carti per directie.
+4.1. `[COMPLET 2026-07-14]` `Explore`: arbore interactiv desktop si lista/accordion mobil cu 8 directii filosofice plus aria editoriala `general_ethics`; 3 carti per directie si una pentru aria generala de etica.
 5. Login real + baza de date pentru profiluri: `NECESARE PENTRU RELEASE`; infrastructura si tehnologia exacta se proiecteaza ulterior.
 6. `[COMPLET 2026-07-14]` Profil + istoric unic + `Cartile mele`; salvare finala tranzactionala si idempotenta, stari mutabile si eliminare fara stergerea istoricului.
 6.1. `[COMPLET 2026-07-14]` Prima intrebare asociata cartii unice ramane stabila; nu exista jurnal complex.
 7. `[COMPLET 2026-07-14]` Rapoarte DB reale: utilizatori, analize finale, recomandari, directii, stari, deschideri externe si page-view telemetry separata; cumpararile si venitul sunt indisponibile fara callback partener.
 8. Siguranta si controlul abuzului: `NECESARE PENTRU RELEASE`; hardening final dupa AI, autentificare si baza de date. Pachetul minim este stabilit prin ET-006.
+9. `[COMPLET 2026-07-14]` Limbaj etic colocvial + `general_ethics`: canal moral separat, clarificare controlata, catalog/UI/AI/DB sincronizate si migrare `0004_married_chameleon`.
 
 ### A. Functionalitati noi si valoare vizibila
 
@@ -59,10 +60,10 @@ Acces vizual permanent: dupa orice modificare a ordinii sau verdictelor, actuali
 - Directie homepage aprobata conceptual: chatul actual ramane punctul vizual principal pentru utilizatorul care are deja o intrebare.
 - Sub/langa chat apar doua intrari secundare: `Nu stiu ce sa intreb` si `Vreau sa explorez`; pozitionarea exacta ramane de proiectat in UI.
 - `Nu stiu ce sa intreb`: PhiloGuide alege aleatoriu dintr-un catalog editorial controlat o directie, o intrebare de pornire, un rezumat, surse academice si cartea asociata; utilizatorul poate cere alta selectie.
-- `Vreau sa explorez`: acces direct la cele 8 directii, concepte si legaturile dintre ele.
+- `Vreau sa explorez`: acces direct la cele 8 directii filosofice, aria editoriala `general_ethics`, concepte si legaturi.
 - Forma `Explore` aprobata:
-  - punctul de pornire este un arbore cu cele 8 directii filosofice publice, nu cele 4 categorii tehnice SMS;
-  - selectarea unei directii extinde ramura si afiseaza rezumatul directiei, conceptele principale si cele 3 carti catalogate pentru ea;
+  - punctul de pornire este un arbore cu cele 8 directii filosofice publice si aria editoriala `general_ethics`, nu cele 4 categorii tehnice SMS;
+  - selectarea unui nod extinde ramura si afiseaza rezumatul, conceptele si catalogul sau de 1 sau 3 carti;
   - cele 3 carti pastreaza rolurile editoriale: reper fundamental, abordare diferita si abordare complementara;
   - se reutilizeaza aceeasi componenta de card, aceleasi coperte, metadate, descrieri si linkuri ca in fluxul de analiza;
   - pentru ca Explore nu porneste de la o intrebare, foloseste descrierile editoriale fixe si nu declanseaza contextualizarea AI;
@@ -82,13 +83,13 @@ Acces vizual permanent: dupa orice modificare a ordinii sau verdictelor, actuali
 - Research-ul trebuie sa verifice si utilitatea tehnica a surselor: pentru fiecare carte avem nevoie de titlu, autor, an original, tip, descriere care poate fi parafrazata, URL verificabil, justificarea recomandarii si limitari. Sursele trebuie sa permita folosirea metadatelor in mod licentiat/deschis ori prin parafraza si nu trebuie sa impuna scraping neautorizat.
 - Implementarea reutilizeaza catalogul, retriever-ul si randarea listelor existente. Un task UI asociat va stabili separat prezentarea celor trei recomandari; research-ul nu decide layout-ul.
 - Eficienta: `9/10 — MERITA`; calculul complet este ET-003. Costul principal este editorial, nu restructurarea codului.
-- Stare: catalogul public are 24 de carti pentru cele 8 directii si o triada generala Nagel–Blackburn–Russell. Cand nicio directie nu este eligibila, retriever-ul livreaza triada generala fara a inventa o clasificare SMS. Copertele raman fallback generic.
+- Stare: catalogul public are 24 de carti pentru cele 8 directii, Blackburn `Ethics` pentru `general_ethics` si fallback-ul general Platon `Five Dialogues` + Nagel `What Does It All Mean?`. Fallback-ul general nu inventeaza o clasificare SMS. Copertele raman fallback generic.
 - Submilestone AI aprobat conditionat — legatura dintre analiza SMS si cele trei recomandari:
   - ruleaza numai dupa ce directia este confirmata ori fluxul de clarificare s-a incheiat, in acelasi apel cloud folosit deja pentru reformulare/explicatie;
   - apelul primeste inputul utilizatorului, snapshot-ul SMS, directia finala si pentru fiecare carte ID-ul stabil, rolul editorial si descrierea documentata;
   - raspunsul JSON strict contine exact cate o descriere contextualizata pentru fiecare dintre cele maximum trei ID-uri primite;
   - fiecare text face legatura dintre ceea ce SMS a inteles din intrebare si modul particular in care cartea abordeaza tema;
-  - cele trei texte trebuie diferentiate prin rolul documentat al cartilor: reper fundamental, a doua abordare si a treia abordare complementara;
+  - textele sunt diferentiate prin rolurile documentate atunci cand selectia contine mai multe carti;
   - AI-ul poate reformula si relationa numai informatia primita; nu poate schimba directia, selectia cartilor ori datele bibliografice si nu poate inventa continut;
   - la lipsa cheii, timeout sau output invalid, fiecare card foloseste descrierea editoriala fixa furnizata de research;
   - nu se face cate un request per carte si nu se adauga un al doilea apel cloud pentru recomandari.

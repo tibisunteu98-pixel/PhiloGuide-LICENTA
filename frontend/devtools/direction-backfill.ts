@@ -12,8 +12,9 @@ export function backfillLegacyDirections(database: BetterSQLite3Database<typeof 
     const books = database.select({ sourceId: recommendationRunBooks.sourceId }).from(recommendationRunBooks).where(eq(recommendationRunBooks.runId, run.id)).all();
     const resolved = books.map((book) => directions.get(book.sourceId));
     const unique = new Set(resolved);
-    if (books.length > 0 && resolved.every(Boolean) && unique.size === 1) {
-      database.update(recommendationRuns).set({ direction: resolved[0]! }).where(eq(recommendationRuns.id, run.id)).run();
+    const direction = resolved[0];
+    if (books.length > 0 && direction && resolved.every((item) => item === direction) && unique.size === 1) {
+      database.update(recommendationRuns).set({ direction }).where(eq(recommendationRuns.id, run.id)).run();
       updated += 1;
     }
   }

@@ -5,7 +5,7 @@ import {
   MEANING_CONFLICT_TERMS,
   PHRASE_SIGNALS,
 } from "@/lib/keyword-bank";
-import { DirectionScore, scorePhilosophicalDirections } from "@/lib/philosophical-directions";
+import { DirectionScore, MoralDomainScore, scoreMoralDomain, scorePhilosophicalDirections } from "@/lib/philosophical-directions";
 
 export type SemanticConcept =
   | "free_will"
@@ -33,6 +33,7 @@ export type SemanticMappingResult = {
   conflicts: string[];
   directionScores: DirectionScore[];
   semanticPath: string[];
+  moralDomain: MoralDomainScore;
 };
 
 type ColloquialSignal = {
@@ -176,6 +177,14 @@ const COLLOQUIAL_SIGNALS: ColloquialSignal[] = [
 const CONTEXT_RULES: ContextRule[] = [
   {
     category: "meaning",
+    trigger: "merita",
+    contextTerms: ["cumpar", "cumparat", "vazut", "citesc", "produs"],
+    effect: -5,
+    conflict: "merita practic vs sens filosofic",
+    reason: "merita exprima o recomandare practica, nu sens existential",
+  },
+  {
+    category: "meaning",
     trigger: "sens",
     contextTerms: ["viata", "existenta", "rost", "absurd", "traiesc"],
     effect: 2,
@@ -275,6 +284,7 @@ function confidenceFromScores(bestScore: number, gap: number): "low" | "medium" 
 }
 
 export function analyzeSemanticMapping(normalized: string): SemanticMappingResult {
+  const moralDomain = scoreMoralDomain(normalized);
   const directionScores = scorePhilosophicalDirections(normalized);
   const scoreMap: Record<Category, number> = {
     freedom: 0,
@@ -394,6 +404,7 @@ export function analyzeSemanticMapping(normalized: string): SemanticMappingResul
       conflicts: [...new Set(conflicts)],
       directionScores,
       semanticPath: activeDirections.length ? ["general", ...activeDirections.map((item) => item.direction)] : ["general"],
+      moralDomain,
     };
   }
 
@@ -408,6 +419,7 @@ export function analyzeSemanticMapping(normalized: string): SemanticMappingResul
       conflicts: [...new Set(conflicts)],
       directionScores,
       semanticPath: ["general", ...directionScores.filter((item) => item.score >= 2).map((item) => item.direction)],
+      moralDomain,
     };
   }
 
@@ -419,5 +431,6 @@ export function analyzeSemanticMapping(normalized: string): SemanticMappingResul
     conflicts: [...new Set(conflicts)],
     directionScores,
     semanticPath: [best.category, ...directionScores.filter((item) => item.score >= 2).map((item) => item.direction)],
+    moralDomain,
   };
 }

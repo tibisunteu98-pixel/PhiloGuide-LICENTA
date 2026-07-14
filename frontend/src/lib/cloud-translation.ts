@@ -61,12 +61,62 @@ function activeDirections(analysis: AnalysisResponse) {
   return analysis.directionScores
     .filter((item) => item.score >= 2)
     .slice(0, 3)
-    .map(({ direction, label, parentCategory, score }) => ({
+    .map(({ direction, label, parentCategory, score, kind }) => ({
       direction,
       label,
       parentCategory,
       score,
+      kind,
     }));
+}
+
+function semanticGuard(analysis: AnalysisResponse) {
+  const confirmed = analysis.confirmedDirection
+    ? analysis.directionScores.find(
+        (item) => item.direction === analysis.confirmedDirection,
+      )
+    : undefined;
+
+  if (!analysis.confirmedDirection) {
+    return {
+      mode: "generalFallback" as const,
+      instruction:
+        "Nu exista directionId confirmat. Explica legatura cu intrebarea fara a pretinde ca SMS a clasificat-o intr-o directie filosofica.",
+    };
+  }
+
+  if (!confirmed) return null;
+  if (
+    confirmed.kind !== "philosophicalDirection" &&
+    confirmed.kind !== "editorialProblemArea"
+  ) {
+    return null;
+  }
+
+  if (analysis.confirmedDirection === "general_ethics") {
+    if (
+      confirmed.kind !== "editorialProblemArea" ||
+      confirmed.parentCategory !== "ethics" ||
+      !Number.isFinite(analysis.moralDomain.score) ||
+      !Array.isArray(analysis.moralDomain.evidence) ||
+      !analysis.moralDomain.evidence.every((item) => typeof item === "string")
+    ) {
+      return null;
+    }
+    return {
+      mode: "generalEthics" as const,
+      kind: confirmed.kind,
+      moralDomain: analysis.moralDomain,
+      instruction:
+        "general_ethics este o arie morala pre-teoretica, nu o teorie sau scoala si nu o a cincea teorie etica. Nu inventa un criteriu D/C/V/J si nu afirma ca utilizatorul a ales o teorie. Prezinta cartea lui Blackburn ca introducere generala care ajuta la examinarea intrebarii morale.",
+    };
+  }
+
+  if (confirmed.kind !== "philosophicalDirection") return null;
+  return {
+    mode: "specificDirection" as const,
+    kind: confirmed.kind,
+  };
 }
 
 async function readLimitedResponseText(response: Response, maxBytes: number) {
@@ -101,6 +151,12 @@ export async function enhanceTranslation(
   const apiKey = options.apiKey ?? process.env.GROQ_API_KEY;
   if (!apiKey) return analysis;
 
+  const guard = semanticGuard(analysis);
+  if (!guard) {
+    logCloudFallback("invalid-local-semantic-context");
+    return analysis;
+  }
+
   const selectedSources = analysis.sources.slice(0, 3);
   const expectedBookIds = selectedSources.map((source) => source.id);
   const fetchImpl = options.fetchImpl ?? fetch;
@@ -126,7 +182,7 @@ export async function enhanceTranslation(
           {
             role: "system",
             content:
-              "Esti stratul de reformulare filosofica al aplicatiei PhiloGuide. Foloseste analiza SMS si selectia editoriala locala drept context autoritativ. Nu schimba clasificarea, ordinea sau selectia cartilor, nu inventa directii, concepte, autori ori continut si nu raspunde definitiv dilemei utilizatorului. Reformuleaza intrebarea in romana clara, explica pe scurt problema filosofica si scrie pentru fiecare carte selectata un singur text contextualizat. Fiecare text trebuie sa lege ce a inteles SMS din input de modul documentat in care cartea abordeaza tema si sa pastreze distinct rolul editorial al cartii.",
+              "Esti stratul de reformulare filosofica al aplicatiei PhiloGuide. Foloseste analiza SMS si selectia editoriala locala drept context autoritativ. Nu schimba clasificarea, ordinea sau selectia cartilor, nu inventa directii, concepte, criterii, autori ori continut si nu raspunde definitiv dilemei utilizatorului. Reformuleaza intrebarea in romana clara, explica pe scurt problema filosofica si scrie pentru fiecare carte selectata un singur text contextualizat. Fiecare text trebuie sa lege ce a inteles SMS din input de modul documentat in care cartea abordeaza tema si sa pastreze distinct rolul editorial al cartii. Respecta literal semanticGuard; general_ethics este o arie pre-teoretica, iar generalFallback nu este o clasificare semantica.",
           },
           {
             role: "user",
@@ -135,6 +191,7 @@ export async function enhanceTranslation(
               category: analysis.category,
               confidence: analysis.confidence,
               confirmedDirection: analysis.confirmedDirection ?? null,
+              semanticGuard: guard,
               activeDirections: activeDirections(analysis),
               semanticConcepts: analysis.semanticConcepts,
               semanticConflicts: analysis.semanticConflicts,

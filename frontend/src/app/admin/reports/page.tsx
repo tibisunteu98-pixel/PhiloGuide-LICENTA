@@ -5,7 +5,7 @@ import { sourceCatalog } from "@/data/sources";
 
 const labels: Record<ReportRange, string> = { "7d": "7 zile", "30d": "30 zile", "90d": "90 zile", all: "Tot timpul" };
 const directionLabels = new Map([
-  ["existentialism_absurd", "Existentialism si absurd"], ["stoicism", "Stoicism"], ["free_will_determinism", "Liber arbitru si determinism"], ["deontology", "Deontologie"], ["consequentialism", "Consecintialism"], ["virtue_ethics", "Etica virtutii"], ["skepticism_knowledge", "Scepticism si cunoastere"], ["justice_social_liberty", "Dreptate si libertate sociala"],
+  ["existentialism_absurd", "Existentialism si absurd"], ["stoicism", "Stoicism"], ["free_will_determinism", "Liber arbitru si determinism"], ["deontology", "Deontologie"], ["consequentialism", "Consecintialism"], ["virtue_ethics", "Etica virtutii"], ["skepticism_knowledge", "Scepticism si cunoastere"], ["justice_social_liberty", "Dreptate si libertate sociala"], ["general_ethics", "Etica generala · arie editoriala"],
 ]);
 
 export default async function AdminReportsPage({ searchParams }: PageProps<"/admin/reports">) {

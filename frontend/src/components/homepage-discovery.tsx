@@ -69,17 +69,17 @@ export function HomepageDiscovery({ onUseStarter }: HomepageDiscoveryProps) {
         <section id="explore-directions" className="mt-6" aria-labelledby="explore-title">
           <div>
             <p className="text-xs font-bold uppercase tracking-[0.14em] text-[#9b4f3f]">Harta filosofica</p>
-            <h3 id="explore-title" className="mt-2 font-serif text-2xl font-semibold text-[#2f4557]">Exploreaza opt directii</h3>
-            <p className="mt-2 text-sm text-stone-600">Alege o ramura pentru concepte, delimitare si cele trei lecturi editoriale.</p>
+            <h3 id="explore-title" className="mt-2 font-serif text-2xl font-semibold text-[#2f4557]">Exploreaza noua directii si arii</h3>
+            <p className="mt-2 text-sm text-stone-600">Alege o ramura pentru concepte, delimitare si lecturile editoriale disponibile.</p>
           </div>
 
           <nav className="mt-6 hidden grid-cols-[1fr_8rem_1fr] items-stretch gap-x-4 md:grid" aria-label="Harta directiilor filosofice">
             <div className="grid gap-3 border-r border-[#c9b69b] pr-4">
-              {editorialDirections.slice(0, 4).map((direction) => <DirectionButton key={direction.id} direction={direction} selected={selectedId === direction.id} onSelect={setSelectedId} />)}
+              {editorialDirections.slice(0, 5).map((direction) => <DirectionButton key={direction.id} direction={direction} selected={selectedId === direction.id} onSelect={setSelectedId} />)}
             </div>
             <div className="flex items-center justify-center"><span className="rounded-full border border-[#b58a49] bg-[#f7f0e3] px-4 py-6 text-center font-serif font-semibold text-[#405f78]">Filosofie<br />ghidata</span></div>
             <div className="grid gap-3 border-l border-[#c9b69b] pl-4">
-              {editorialDirections.slice(4).map((direction) => <DirectionButton key={direction.id} direction={direction} selected={selectedId === direction.id} onSelect={setSelectedId} />)}
+              {editorialDirections.slice(5).map((direction) => <DirectionButton key={direction.id} direction={direction} selected={selectedId === direction.id} onSelect={setSelectedId} />)}
             </div>
           </nav>
 
@@ -100,20 +100,21 @@ export function HomepageDiscovery({ onUseStarter }: HomepageDiscoveryProps) {
 }
 
 function DirectionButton({ direction, selected, onSelect }: { direction: EditorialDirection; selected: boolean; onSelect: (id: PhilosophicalDirection) => void }) {
-  return <button type="button" className={`relative rounded-xl border px-4 py-3 text-left text-sm font-semibold ${selected ? "border-[#405f78] bg-[#405f78] text-white" : "border-[#d9c7ad] bg-[#fffdf8] text-[#2f4557] hover:bg-[#f3e7d5]"}`} aria-pressed={selected} onClick={() => onSelect(direction.id)}>{direction.title}</button>;
+  return <button type="button" className={`relative rounded-xl border px-4 py-3 text-left text-sm font-semibold ${selected ? "border-[#405f78] bg-[#405f78] text-white" : "border-[#d9c7ad] bg-[#fffdf8] text-[#2f4557] hover:bg-[#f3e7d5]"}`} aria-pressed={selected} onClick={() => onSelect(direction.id)}>{direction.title}{direction.kind === "editorialProblemArea" ? <span className="mt-1 block text-xs font-normal opacity-80">Arie editoriala · nu este o scoala filosofica</span> : null}</button>;
 }
 
 function DirectionDetails({ direction, books }: { direction: EditorialDirection; books: typeof sourceCatalog }) {
   return (
     <section className="mt-7 rounded-2xl border border-[#d9c7ad] bg-[#f8f1e6]/90 p-5 sm:p-6" aria-labelledby={`direction-${direction.id}`}>
       <h4 id={`direction-${direction.id}`} className="font-serif text-2xl font-semibold text-[#2f4557]">{direction.title}</h4>
+      {direction.kind === "editorialProblemArea" ? <p className="mt-2 text-xs font-bold uppercase tracking-[0.12em] text-[#9b4f3f]">Arie editoriala de orientare</p> : null}
       <p className="mt-3 text-sm leading-6 text-stone-700">{direction.summary}</p>
       <ul className="mt-4 flex flex-wrap gap-2" aria-label="Concepte cheie">
         {direction.concepts.map((concept) => <li key={concept} className="rounded-full border border-[#c9b69b] bg-[#fffaf0] px-3 py-1 text-xs font-semibold text-[#704134]">{concept}</li>)}
       </ul>
       <p className="mt-4 border-l-4 border-[#9b4f3f] pl-4 text-sm text-stone-600"><strong>Delimitare:</strong> {direction.boundary}</p>
       <a className="mt-4 inline-block text-sm font-semibold text-[#9b4f3f] underline underline-offset-4" href={direction.academicUrl} target="_blank" rel="noreferrer">Vezi articolul academic SEP</a>
-      <h5 className="mt-7 font-serif text-xl font-semibold text-[#2f4557]">Trei lecturi pentru aceasta directie</h5>
+      <h5 className="mt-7 font-serif text-xl font-semibold text-[#2f4557]">{books.length === 1 ? "Lectura recomandata" : `${books.length} lecturi recomandate`}</h5>
       <ul className="mt-4 space-y-4">
         {books.map((source) => <li key={source.id}><BookCard source={source} direction={direction.id} descriptionMode="editorial" trackingContext="explore" /></li>)}
       </ul>

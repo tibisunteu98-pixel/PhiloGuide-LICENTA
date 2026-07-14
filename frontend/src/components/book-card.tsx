@@ -27,6 +27,7 @@ const directionThemes: Record<string, { from: string; to: string; accent: string
   virtue_ethics: { from: "#536b48", to: "#a36d45", accent: "#f0ddb7" },
   skepticism_knowledge: { from: "#3f536c", to: "#81705d", accent: "#e8d6b5" },
   justice_social_liberty: { from: "#514d72", to: "#9a5949", accent: "#efd2ae" },
+  general_ethics: { from: "#6b3f4f", to: "#a06a57", accent: "#f5d9b7" },
 };
 
 type BookCardProps = {

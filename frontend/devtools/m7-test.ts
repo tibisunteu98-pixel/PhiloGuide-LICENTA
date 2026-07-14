@@ -1,6 +1,6 @@
 // DEVTOOLS: teste M7 pe DB temporara izolata; nu atinge baza demo.
 import assert from "node:assert/strict";
-import { mkdtempSync, rmSync } from "node:fs";
+import { mkdtempSync, readFileSync, rmSync } from "node:fs";
 import { tmpdir } from "node:os";
 import path from "node:path";
 import Database from "better-sqlite3";
@@ -97,11 +97,54 @@ try {
   assert.equal(backfillLegacyDirections(db), 0);
   assert.equal(db.select().from(recommendationRuns).where(eq(recommendationRuns.id, unresolvedRunId)).get()?.direction, null);
 
+  const geRun = saveFinalRecommendation(db, { userId: userA, requestId: "general-ethics-run", question: "GE", sourceIds: ["general-ethics-blackburn-ethics-vsi"], direction: "general_ethics", analyticsIdentityHash: identity, now });
+  assert.equal(geRun.inserted, true);
+  assert.equal(db.select().from(recommendationRuns).where(eq(recommendationRuns.id, geRun.runId!)).get()?.direction, "general_ethics");
+  assert.equal(db.select().from(analyticsEvents).where(and(eq(analyticsEvents.requestId, "general-ethics-run"), eq(analyticsEvents.direction, "general_ethics"))).all().length, 1);
+  assert(getAdminReport(db, reportPeriod("all", new Date(now.getTime() + 1))).directions.some((item) => item.direction === "general_ethics" && item.value >= 1), "raportul trebuie sa grupeze GE distinct");
+
+  const geLegacyId = newId();
+  db.insert(recommendationRuns).values({ id: geLegacyId, userId: userA, requestId: "legacy-ge", firstQuestion: "Legacy GE", createdAt: now }).run();
+  sqlite.prepare("INSERT INTO recommendation_run_books (run_id,source_id,position) VALUES (?,?,?)").run(geLegacyId, "general-ethics-blackburn-ethics-vsi", 0);
+  const generalLegacyId = newId();
+  db.insert(recommendationRuns).values({ id: generalLegacyId, userId: userA, requestId: "legacy-general", firstQuestion: "General", createdAt: now }).run();
+  sqlite.prepare("INSERT INTO recommendation_run_books (run_id,source_id,position) VALUES (?,?,?)").run(generalLegacyId, "general-plato-five-dialogues", 0);
+  assert.equal(backfillLegacyDirections(db), 1, "numai cartea GE cu direction trebuie dedusa");
+  assert.equal(db.select().from(recommendationRuns).where(eq(recommendationRuns.id, geLegacyId)).get()?.direction, "general_ethics");
+  assert.equal(db.select().from(recommendationRuns).where(eq(recommendationRuns.id, generalLegacyId)).get()?.direction, null, "fallback-ul general fara direction ramane null");
+  assert.throws(() => sqlite.prepare("INSERT INTO recommendation_runs (id,user_id,request_id,direction,first_question,created_at) VALUES (?,?,?,?,?,?)").run(newId(), userA, "foreign-direction", "foreign", "x", Date.now()));
+  assert.throws(() => sqlite.prepare("INSERT INTO analytics_events (id,event_key,type,direction,occurred_at) VALUES (?,?,?,?,?)").run(newId(), "foreign-event", "analysis_finalized", "foreign", Date.now()));
+
+  const legacy = new Database(path.join(folder, "pre-general-ethics.sqlite"));
+  try {
+    legacy.pragma("foreign_keys = ON");
+    const migrationSql = (name: string) => readFileSync(path.resolve(process.cwd(), "drizzle", name), "utf8").replaceAll("--> statement-breakpoint", "");
+    for (const name of ["0000_cloudy_caretaker.sql", "0001_bent_reptil.sql", "0002_gifted_talos.sql", "0003_m8_security.sql"]) legacy.exec(migrationSql(name));
+  legacy.prepare("INSERT INTO users (id,email,email_normalized,password_hash,role,created_at,updated_at) VALUES (?,?,?,?,?,?,?)").run("legacy-user", "legacy@example.ro", "legacy@example.ro", "hash", "user", 1, 1);
+  legacy.prepare("INSERT INTO profiles (user_id,display_name,created_at,updated_at) VALUES (?,?,?,?)").run("legacy-user", "Legacy", 1, 1);
+  legacy.prepare("INSERT INTO sessions (id,token_hash,user_id,expires_at,created_at) VALUES (?,?,?,?,?)").run("legacy-session", "legacy-token", "legacy-user", 999999, 1);
+  legacy.prepare("INSERT INTO recommendation_runs (id,user_id,request_id,direction,first_question,created_at) VALUES (?,?,?,?,?,?)").run("legacy-run-ge-migration", "legacy-user", "legacy-request", "stoicism", "Legacy question", 1);
+  legacy.prepare("INSERT INTO recommendation_run_books (run_id,source_id,position) VALUES (?,?,?)").run("legacy-run-ge-migration", "stoicism-epictetus-discourses", 0);
+  legacy.prepare("INSERT INTO analytics_events (id,event_key,type,user_id,direction,occurred_at) VALUES (?,?,?,?,?,?)").run("legacy-event", "legacy-event-key", "analysis_finalized", "legacy-user", "stoicism", 1);
+  legacy.exec(migrationSql("0004_married_chameleon.sql"));
+  assert.equal((legacy.prepare("SELECT count(*) AS value FROM users").get() as { value: number }).value, 1);
+  assert.equal((legacy.prepare("SELECT count(*) AS value FROM sessions").get() as { value: number }).value, 1);
+  assert.equal((legacy.prepare("SELECT direction FROM recommendation_runs WHERE id='legacy-run-ge-migration'").get() as { direction: string }).direction, "stoicism");
+  assert.equal((legacy.prepare("SELECT count(*) AS value FROM recommendation_run_books").get() as { value: number }).value, 1);
+  assert.equal((legacy.prepare("SELECT direction FROM analytics_events WHERE id='legacy-event'").get() as { direction: string }).direction, "stoicism");
+  legacy.prepare("INSERT INTO recommendation_runs (id,user_id,request_id,direction,first_question,created_at) VALUES (?,?,?,?,?,?)").run("new-ge-run", "legacy-user", "new-ge", "general_ethics", "GE", 2);
+  legacy.prepare("INSERT INTO analytics_events (id,event_key,type,user_id,direction,occurred_at) VALUES (?,?,?,?,?,?)").run("new-ge-event", "new-ge-key", "analysis_finalized", "legacy-user", "general_ethics", 2);
+  assert.throws(() => legacy.prepare("INSERT INTO analytics_events (id,event_key,type,direction,occurred_at) VALUES (?,?,?,?,?)").run("bad", "bad-key", "analysis_finalized", "foreign", 2));
+    assert.equal((legacy.pragma("foreign_key_check") as unknown[]).length, 0);
+  } finally {
+    legacy.close();
+  }
+
   const columns = sqlite.prepare("PRAGMA table_info(analytics_events)").all() as Array<{ name: string }>;
   for (const forbidden of ["question", "email", "display_name", "ip", "user_agent"]) assert(!columns.some((column) => column.name === forbidden));
   assert.throws(() => recordAnalyticsEvent(db, { eventKey: "bad-count", type: "analysis_finalized", recommendationCount: 4 }));
   console.log("DEVTOOLS: M7 PASS (events reale, guest/user, dedupe, filtre, outbound, telemetrie, tranzactie, anonimizare, legacy si DB goala). ");
 } finally {
   sqlite.close();
-  rmSync(folder, { recursive: true, force: true });
+  rmSync(folder, { recursive: true, force: true, maxRetries: 5, retryDelay: 100 });
 }

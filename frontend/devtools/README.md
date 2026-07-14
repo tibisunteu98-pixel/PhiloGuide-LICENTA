@@ -27,9 +27,9 @@ fallback fara cheie si cazul fara surse. Nu consuma API-ul real.
 pnpm dev:catalog-test
 ```
 
-Verifica exact 24 de carti, ID-urile unice, triadele pe cele 8 directii,
-rolurile editoriale, campurile obligatorii si fallback-ul copertelor fara
-drepturi validate.
+Verifica ID-urile unice, triadele celor 8 directii clasice, recomandarea unica
+`general_ethics`, cele doua carti ale fallback-ului general, rolurile editoriale,
+campurile obligatorii si fallback-ul copertelor fara drepturi validate.
 
 ## Verificare continut Homepage si Explore
 
@@ -37,9 +37,9 @@ drepturi validate.
 pnpm dev:editorial-directions-test
 ```
 
-Verifica exact 8 directii editoriale, 16 startere distincte, rezumatele de
-60–100 de cuvinte, campurile obligatorii si maparea exacta la cate 3 carti cu
-roluri editoriale complete. Nu apeleaza AI si nu porneste o ruta publica.
+Verifica exact 9 noduri editoriale, 18 startere distincte, rezumatele de
+60–100 de cuvinte, marcarea GE ca arie editoriala si maparea asertiva la
+8×3 carti plus recomandarea unica GE. Nu apeleaza AI si nu porneste o ruta publica.
 
 ## Runner SMS
 
