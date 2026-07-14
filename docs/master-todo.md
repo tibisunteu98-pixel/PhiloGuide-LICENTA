@@ -172,6 +172,7 @@ Acces vizual permanent: dupa orice modificare a ordinii sau verdictelor, actuali
 
 - Costurile AI, comparatia modelelor, traficul, conversia si protectia consumului se trateaza in analiza economica/tehnica.
 - Structura finala Word se definitiveaza dupa stabilizarea functiilor aplicatiei.
+- Research punctual finalizat pentru subtema economica `book discovery si sisteme de recomandare`: auditul surselor, corectiile cifrelor si bibliografia reutilizabila sunt pastrate in `frontend/devtools/word-economic-research-sources.md`. Acesta este material de fundamentare pentru o subsectiune, nu structura intregului capitol economic si nu a fost inca introdus in Word.
 - Idee aprobata pentru redactare ulterioara — `Roadmap retrospectiv si plan de dezvoltare`:
   - reconstruim si etapele deja realizate, folosind codul, checkpoint-urile si documentele existente drept dovezi;
   - reorganizam retrospectiv munca intr-o succesiune tehnica logica: fundament/nucleu SMS, clarificare, recomandari, AI cloud, UI, date persistente si hardening;
