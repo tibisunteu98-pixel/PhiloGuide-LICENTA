@@ -1,7 +1,6 @@
 "use client";
 
 import { SourceRef } from "@/lib/analysis-types";
-import { trackAffiliateClick } from "@/lib/analytics-local";
 import { BookStatusControls } from "@/components/book-status-controls";
 import type { BookStatus } from "@/lib/recommendation-store";
 
@@ -34,12 +33,12 @@ type BookCardProps = {
   source: Omit<SourceRef, "why"> & { why?: string };
   direction?: string;
   descriptionMode?: "contextual" | "editorial";
-  onAffiliateClick?: () => void;
+  trackingContext: "analysis" | "explore" | "profile";
   bookStatus?: BookStatus | null;
   allowRemove?: boolean;
 };
 
-export function BookCard({ source, direction, descriptionMode = "contextual", onAffiliateClick, bookStatus = null, allowRemove = false }: BookCardProps) {
+export function BookCard({ source, direction, descriptionMode = "contextual", trackingContext, bookStatus = null, allowRemove = false }: BookCardProps) {
   const description = descriptionMode === "editorial"
     ? source.descriptionSourceBased ?? ""
     : source.contextualDescription ?? source.descriptionSourceBased ?? "";
@@ -48,11 +47,6 @@ export function BookCard({ source, direction, descriptionMode = "contextual", on
     to: "#9b4f3f",
     accent: "#f0d9b5",
   };
-
-  function handleAffiliateClick() {
-    trackAffiliateClick();
-    onAffiliateClick?.();
-  }
 
   return (
     <article className="grid overflow-hidden rounded-2xl border border-[#d9c7ad] bg-[#fffdf8] shadow-sm shadow-stone-300/40 sm:grid-cols-[10rem_1fr]">
@@ -113,12 +107,11 @@ export function BookCard({ source, direction, descriptionMode = "contextual", on
         {source.sourceUrl ? (
           <a
             className="mt-5 inline-flex w-fit items-center justify-center rounded-xl bg-indigo-700 px-4 py-2.5 text-sm font-semibold text-white shadow-sm hover:bg-indigo-800"
-            href={source.sourceUrl}
+            href={`/out/books/${encodeURIComponent(source.id)}?context=${trackingContext}`}
             target="_blank"
             rel="noreferrer"
-            onClick={handleAffiliateClick}
           >
-            Cumpara cartea
+            Deschide sursa cartii
           </a>
         ) : null}
         <BookStatusControls sourceId={source.id} initialStatus={bookStatus} allowRemove={allowRemove} />

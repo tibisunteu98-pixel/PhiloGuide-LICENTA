@@ -39,7 +39,7 @@ export default async function ProfilePage({ searchParams }: PageProps<"/profile"
           <h2 id="history-title" className="font-serif text-3xl font-semibold text-[#2f4557]">Istoric general</h2>
           <p className="mt-2 text-sm text-slate-600">Cartile recomandate sunt unice; se pastreaza prima intrebare care a condus la fiecare.</p>
           {history.length === 0 ? <p className="mt-3 text-sm text-slate-500">Istoricul este gol. Finalizeaza o analiza pentru a primi recomandari.</p> : (
-            <ul className="mt-5 space-y-5">{history.map(({ row, source }) => <li key={row.id}><BookCard source={source} direction={source.direction} descriptionMode="editorial" bookStatus={savedRows.find((item) => item.sourceId === source.id)?.status ?? null} allowRemove={savedRows.some((item) => item.sourceId === source.id)} /><p className="mt-2 rounded-xl bg-slate-50 px-4 py-3 text-sm text-slate-700"><b>Prima intrebare:</b> {row.firstQuestion}</p></li>)}</ul>
+            <ul className="mt-5 space-y-5">{history.map(({ row, source }) => <li key={row.id}><BookCard source={source} direction={source.direction} descriptionMode="editorial" trackingContext="profile" bookStatus={savedRows.find((item) => item.sourceId === source.id)?.status ?? null} allowRemove={savedRows.some((item) => item.sourceId === source.id)} /><p className="mt-2 rounded-xl bg-slate-50 px-4 py-3 text-sm text-slate-700"><b>Prima intrebare:</b> {row.firstQuestion}</p></li>)}</ul>
           )}
         </section>
       </div>
@@ -49,5 +49,5 @@ export default async function ProfilePage({ searchParams }: PageProps<"/profile"
 
 function BookSection({ title, items }: { title: string; items: Array<{ row: typeof userBooks.$inferSelect; source: (typeof sourceCatalog)[number] }> }) {
   if (items.length === 0) return null;
-  return <section className="mt-6"><h3 className="text-lg font-semibold text-slate-800">{title}</h3><ul className="mt-3 space-y-4">{items.map(({ row, source }) => <li key={row.id}><BookCard source={source} direction={source.direction} descriptionMode="editorial" bookStatus={row.status} allowRemove /></li>)}</ul></section>;
+  return <section className="mt-6"><h3 className="text-lg font-semibold text-slate-800">{title}</h3><ul className="mt-3 space-y-4">{items.map(({ row, source }) => <li key={row.id}><BookCard source={source} direction={source.direction} descriptionMode="editorial" trackingContext="profile" bookStatus={row.status} allowRemove /></li>)}</ul></section>;
 }

@@ -7,6 +7,8 @@ import { db } from "@/lib/db/client";
 import { saveFinalRecommendation } from "@/lib/recommendation-store";
 import { isFinalAnalysis } from "@/lib/analysis-finality";
 import { sourceCatalog } from "@/data/sources";
+import { getAnalyticsIdentityHash } from "@/lib/analytics-identity";
+import { recordAnalyticsEvent, type AnalyticsDirection } from "@/lib/analytics-store";
 
 const MAX_THOUGHT_LENGTH = 1_500;
 
@@ -92,19 +94,24 @@ export async function POST(request: NextRequest) {
     : response;
 
   if (shouldEnhance) {
+    if (typeof body.requestId !== "string") return NextResponse.json({ error: "Missing analysis request id." }, { status: 400 });
     const user = await getCurrentUser();
+    const identityHash = await getAnalyticsIdentityHash();
+    const directionCandidate = finalResponse.confirmedDirection ?? finalResponse.directionScores.find((item) => item.score >= 2)?.direction;
+    const direction = directionCandidate && DIRECTIONS.has(directionCandidate as PhilosophicalDirection) ? directionCandidate as AnalyticsDirection : undefined;
+    const sourceIds = finalResponse.sources.map((source) => source.id);
+    if (sourceIds.length > 3 || new Set(sourceIds).size !== sourceIds.length || sourceIds.some((id) => !SOURCE_IDS.has(id))) return NextResponse.json({ error: "Invalid final recommendation sources." }, { status: 500 });
     if (user) {
-      if (typeof body.requestId !== "string") return NextResponse.json({ error: "Missing analysis request id." }, { status: 400 });
-      const sourceIds = finalResponse.sources.map((source) => source.id);
-      if (sourceIds.length > 3 || new Set(sourceIds).size !== sourceIds.length || sourceIds.some((id) => !SOURCE_IDS.has(id))) {
-        return NextResponse.json({ error: "Invalid final recommendation sources." }, { status: 500 });
-      }
       saveFinalRecommendation(db, {
         userId: user.id,
         requestId: body.requestId,
         question: thought,
         sourceIds,
+        direction,
+        analyticsIdentityHash: identityHash,
       });
+    } else {
+      recordAnalyticsEvent(db, { eventKey: `analysis:${identityHash}:${body.requestId}`, type: "analysis_finalized", anonymousIdHash: identityHash, requestId: body.requestId, direction, recommendationCount: sourceIds.length });
     }
   }
 

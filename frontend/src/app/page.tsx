@@ -5,13 +5,6 @@ import { AnalysisResponse } from "@/lib/analysis-types";
 import { hasPermission } from "@/lib/auth-roles";
 import Link from "next/link";
 import { useAuth } from "@/components/auth-provider";
-import {
-  trackAnalysisRequest,
-  trackPageView,
-  trackRecommendationView,
-  trackSessionMinutes,
-} from "@/lib/analytics-local";
-import { useEffect } from "react";
 import { BookCard } from "@/components/book-card";
 import { HomepageDiscovery } from "@/components/homepage-discovery";
 import { logoutAction } from "@/app/auth-actions";
@@ -23,19 +16,9 @@ export default function Home() {
   const [analysis, setAnalysis] = useState<AnalysisResponse | null>(null);
   const [clarificationIndex, setClarificationIndex] = useState(0);
   const [clarificationFinished, setClarificationFinished] = useState(false);
-  const [eventNote, setEventNote] = useState("");
   const thoughtInputRef = useRef<HTMLTextAreaElement>(null);
   const analysisRequestRef = useRef<{ id: string; thought: string } | null>(null);
   const { user, role } = useAuth();
-
-  useEffect(() => {
-    trackPageView("/");
-    const start = Date.now();
-    return () => {
-      const minutes = Math.max(0, (Date.now() - start) / 60000);
-      trackSessionMinutes(minutes);
-    };
-  }, []);
 
   async function onAnalyze() {
     if (!thought.trim()) {
@@ -64,8 +47,6 @@ export default function Home() {
       setAnalysis(data);
       setClarificationIndex(0);
       setClarificationFinished(data.clarificationCandidates.length === 0);
-      trackAnalysisRequest();
-      trackRecommendationView(data.sources.length);
     } catch {
       setError("A aparut o problema. Incearca din nou.");
     } finally {
@@ -121,11 +102,6 @@ export default function Home() {
     } finally {
       setLoading(false);
     }
-  }
-
-  function note(message: string) {
-    setEventNote(message);
-    setTimeout(() => setEventNote(""), 1200);
   }
 
   return (
@@ -212,7 +188,6 @@ export default function Home() {
         </button>
 
         {error ? <p className="text-sm text-red-600">{error}</p> : null}
-        {eventNote ? <p className="text-sm text-green-700">{eventNote}</p> : null}
 
         <HomepageDiscovery onUseStarter={(starter) => {
           setThought(starter);
@@ -309,7 +284,7 @@ export default function Home() {
                     <BookCard
                       source={source}
                       direction={analysis.confirmedDirection ?? analysis.directionScores.find((item) => item.score >= 2)?.direction}
-                      onAffiliateClick={() => note("Click afiliat inregistrat.")}
+                      trackingContext="analysis"
                     />
                   </li>
                 ))}

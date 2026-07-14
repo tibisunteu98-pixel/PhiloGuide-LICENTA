@@ -115,7 +115,7 @@ function DirectionDetails({ direction, books }: { direction: EditorialDirection;
       <a className="mt-4 inline-block text-sm font-semibold text-[#9b4f3f] underline underline-offset-4" href={direction.academicUrl} target="_blank" rel="noreferrer">Vezi articolul academic SEP</a>
       <h5 className="mt-7 font-serif text-xl font-semibold text-[#2f4557]">Trei lecturi pentru aceasta directie</h5>
       <ul className="mt-4 space-y-4">
-        {books.map((source) => <li key={source.id}><BookCard source={source} direction={direction.id} descriptionMode="editorial" /></li>)}
+        {books.map((source) => <li key={source.id}><BookCard source={source} direction={direction.id} descriptionMode="editorial" trackingContext="explore" /></li>)}
       </ul>
     </section>
   );

@@ -95,7 +95,7 @@ run-uri. UUID-ul cererii face retry-ul idempotent, iar tranzactia salveaza run-u
 cele 0–3 surse si istoricul unic. `Cartile mele` este separat de istoric, astfel
 incat eliminarea unei stari nu sterge recomandarea primita.
 
-### M7 — Rapoarte si conversie
+### M7 — Rapoarte reale `[COMPLET 2026-07-14]`
 
 Task principal: hub/UI dupa audit. Dependente: M5–M6.
 
@@ -104,6 +104,11 @@ Task principal: hub/UI dupa audit. Dependente: M5–M6.
 - autorizare admin server-side;
 - clickul afiliat, atribuirea si conversia au definitii testabile;
 - nu se inventeaza achizitii ori venituri.
+
+Implementare: agregari server-side din SQLite, evenimente pseudonime pentru
+analize finale, deschideri externe, stari si page-view telemetry allowlisted.
+Linkurile sunt surse editoriale, nu afiliere contractuala; cumpararile si venitul
+raman explicit indisponibile pana la un callback verificabil de la un partener.
 
 ### M8 — Siguranta si validare finala
 

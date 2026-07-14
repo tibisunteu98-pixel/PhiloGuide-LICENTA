@@ -49,7 +49,7 @@ Acces vizual permanent: dupa orice modificare a ordinii sau verdictelor, actuali
 5. Login real + baza de date pentru profiluri: `NECESARE PENTRU RELEASE`; infrastructura si tehnologia exacta se proiecteaza ulterior.
 6. `[COMPLET 2026-07-14]` Profil + istoric unic + `Cartile mele`; salvare finala tranzactionala si idempotenta, stari mutabile si eliminare fara stergerea istoricului.
 6.1. `[COMPLET 2026-07-14]` Prima intrebare asociata cartii unice ramane stabila; nu exista jurnal complex.
-7. Rapoarte si conversie; se auditeaza dupa ce stim ce date reale exista in baza de date.
+7. `[COMPLET 2026-07-14]` Rapoarte DB reale: utilizatori, analize finale, recomandari, directii, stari, deschideri externe si page-view telemetry separata; cumpararile si venitul sunt indisponibile fara callback partener.
 8. Siguranta si controlul abuzului: `NECESARE PENTRU RELEASE`; hardening final dupa AI, autentificare si baza de date. Pachetul minim este stabilit prin ET-006.
 
 ### A. Functionalitati noi si valoare vizibila

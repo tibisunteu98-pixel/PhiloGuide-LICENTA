@@ -11,6 +11,7 @@ pnpm dev:db:migrate
 pnpm dev:db:seed
 pnpm dev:auth-test
 pnpm dev:m6-test
+pnpm dev:m7-test
 ```
 
 Conturile implicite sunt `user@philoguide.local` si
@@ -29,6 +30,19 @@ M6. Un rezultat final al analizei este salvat automat numai pentru utilizatorul
 autentificat. Istoricul pastreaza cartile unice si prima intrebare; starile
 `Vreau sa citesc`/`Am citit` sunt separate, iar eliminarea din `Cartile mele` nu
 sterge istoricul. Datele cartii sunt rezolvate din catalog, nu copiate in DB.
+
+## Rapoarte reale M7
+
+Ruleaza `pnpm dev:db:migrate` pentru tabela `analytics_events`, coloana de
+directie si backfill-ul determinist al run-urilor legacy. `/admin/reports` este
+server-side si accepta intervalele 7/30/90 zile sau total. KPI-urile provin din
+DB; page views sunt marcate ca telemetrie client allowlisted.
+
+CTA-ul cartii deschide ruta validata `/out/books/[sourceId]`, apoi sursa
+editoriala din catalog. Nu este link afiliat contractual. Cumpararile atribuite,
+conversia si venitul raman indisponibile pana exista integrare si callback
+verificabil de la un partener. Datele vechi `philo_analytics_v1` din localStorage
+nu sunt citite sau importate.
 
 ## Getting Started
 

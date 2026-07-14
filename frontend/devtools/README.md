@@ -75,6 +75,7 @@ pnpm dev:db:migrate
 pnpm dev:db:seed
 pnpm dev:auth-test
 pnpm dev:m6-test
+pnpm dev:m7-test
 ```
 
 Migrarea foloseste `PHILOGUIDE_DATABASE_PATH` sau implicit
@@ -86,3 +87,8 @@ creeaza si sterge numai propria baza temporara din directorul sistemului.
 Testul M6 verifica distinct iesirile finale ale clarificarii, retry idempotent,
 tranzactie, carti unice, prima intrebare stabila, cele doua stari, eliminare fara
 stergerea istoricului, izolarea utilizatorilor si cascadele FK.
+
+Testul M7 verifica DB goala, analiza finala guest/user, idempotency, filtrele
+UTC, redirectul rezolvat numai din catalog, page-view allowlist, mutatia de
+status atomica impreuna cu eventul, anonimizarea la stergerea userului, surse
+legacy/disparute, backfill determinist si absenta datelor sensibile din schema.
