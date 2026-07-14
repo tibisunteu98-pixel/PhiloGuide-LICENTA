@@ -138,7 +138,7 @@ export default function Home() {
             <p>
               Analiza: {hasPermission(role, "analyze:use") ? "activa" : "inactiva"}
             </p>
-            <p className="mt-2">
+            <div className="mt-2">
               {user ? (
                 <>
                   <span className="font-semibold text-slate-900">{user.email}</span>{" "}
@@ -152,7 +152,7 @@ export default function Home() {
                   login
                 </Link>
               )}
-            </p>
+            </div>
             {hasPermission(role, "admin:dashboard:read") ? (
               <Link className="mt-2 inline-block text-blue-700 underline" href="/admin/reports">
                 rapoarte admin
