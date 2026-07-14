@@ -22,7 +22,7 @@ Un milestone este complet numai daca:
 
 ## Ordine si criterii
 
-### M1 — Contract si catalog editorial
+### M1 — Contract si catalog editorial `[COMPLET 2026-07-14]`
 
 Task principal: Research general. Dependente: niciuna.
 
@@ -107,4 +107,3 @@ Dependente: M1–M7.
   cont, istoric si admin;
 - QA vizual cu `pnpm dev:safe`, urmat obligatoriu de `pnpm dev:stop`;
 - lint, build si toate DEVTOOLS trec.
-

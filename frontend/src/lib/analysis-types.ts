@@ -5,13 +5,21 @@ export type SourceRef = {
   author: string;
   why: string;
   originalYear?: string;
-  sourceType?: "primary" | "academic_introduction" | "commentary";
+  sourceType?:
+    | "primary"
+    | "academic_introduction"
+    | "commentary"
+    | "intellectual_history"
+    | "applied_ethics";
   descriptionSourceBased?: string;
+  editorialDifference?: string;
   sourceUrl?: string;
   coverUrl?: string;
   coverSourceUrl?: string;
   coverAlt?: string;
+  coverFallback?: "generic-direction-cover";
   limitations?: string;
+  confidence?: "high" | "medium";
 };
 
 export type AnalysisResponse = {

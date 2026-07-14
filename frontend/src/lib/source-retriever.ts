@@ -22,10 +22,13 @@ export function getSourcesForDirection(
       originalYear: item.originalYear,
       sourceType: item.sourceType,
       descriptionSourceBased: item.descriptionSourceBased,
+      editorialDifference: item.editorialDifference,
       sourceUrl: item.sourceUrl,
       coverUrl: item.coverUrl,
       coverSourceUrl: item.coverSourceUrl,
       coverAlt: item.coverAlt,
+      coverFallback: item.coverFallback,
       limitations: item.limitations,
+      confidence: item.confidence,
     }));
 }

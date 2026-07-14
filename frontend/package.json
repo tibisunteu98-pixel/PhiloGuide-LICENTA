@@ -11,6 +11,7 @@
     "lint": "eslint",
     "dev:sms-test": "tsx devtools/sms-test.ts",
     "dev:clarification-test": "tsx devtools/clarification-flow-test.ts",
+    "dev:catalog-test": "tsx devtools/source-catalog-test.ts",
     "dev:philosophy-keywords": "tsx devtools/philosophy-keywords.ts",
     "dev:philosophy-weights": "tsx devtools/philosophy-weighting.ts"
   },

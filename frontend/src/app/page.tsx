@@ -18,6 +18,8 @@ const sourceTypeLabels = {
   primary: "Sursa primara",
   academic_introduction: "Introducere academica",
   commentary: "Comentariu",
+  intellectual_history: "Istorie intelectuala",
+  applied_ethics: "Etica aplicata",
 } as const;
 
 export default function Home() {

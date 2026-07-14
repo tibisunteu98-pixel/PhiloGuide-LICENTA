@@ -11,6 +11,16 @@ Conventii:
 - orice interfata interna viitoare trebuie dezactivata in build-ul public;
 - inainte de livrare verificam separarea, nu stergem automat uneltele.
 
+## Verificare catalog editorial
+
+```powershell
+pnpm dev:catalog-test
+```
+
+Verifica exact 24 de carti, ID-urile unice, triadele pe cele 8 directii,
+rolurile editoriale, campurile obligatorii si fallback-ul copertelor fara
+drepturi validate.
+
 ## Runner SMS
 
 ```powershell
