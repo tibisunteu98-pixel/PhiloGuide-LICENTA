@@ -21,7 +21,9 @@
     "dev:db:seed": "tsx devtools/db-seed.ts",
     "dev:auth-test": "tsx devtools/auth-test.ts",
     "dev:m6-test": "tsx devtools/m6-test.ts",
-    "dev:m7-test": "tsx devtools/m7-test.ts"
+    "dev:m7-test": "tsx devtools/m7-test.ts",
+    "dev:security-test": "tsx devtools/security-test.ts",
+    "dev:retention-cleanup": "tsx devtools/retention-cleanup.ts"
   },
   "dependencies": {
     "bcryptjs": "^3.0.3",

@@ -122,3 +122,9 @@ Dependente: M1–M7.
   cont, istoric si admin;
 - QA vizual cu `pnpm dev:safe`, urmat obligatoriu de `pnpm dev:stop`;
 - lint, build si toate DEVTOOLS trec.
+
+Checkpoint 2026-07-14: `COMPLET`. Rate limiter SQLite/HMAC, request guards,
+sesiuni/login, Groq caps, headers/CSP, flag-ul SMS debug, retentia si migrarea
+`0003_m8_security` sunt implementate. Toate testele cumulative, lint si build
+trec; auditul are zero high/critical si trei moderate tranzitive documentate.
+Serverul dev nu a fost pornit in validarea M8, conform constrangerii PC-ului.

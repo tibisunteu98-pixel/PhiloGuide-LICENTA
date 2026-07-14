@@ -61,7 +61,10 @@ export const recommendationRunBooks = sqliteTable("recommendation_run_books", {
   runId: text("run_id").notNull().references(() => recommendationRuns.id, { onDelete: "cascade" }),
   sourceId: text("source_id").notNull(),
   position: integer("position").notNull(),
-}, (table) => [primaryKey({ columns: [table.runId, table.sourceId] })]);
+}, (table) => [
+  primaryKey({ columns: [table.runId, table.sourceId] }),
+  check("recommendation_run_books_position_check", sql`${table.position} >= 0 and ${table.position} <= 2`),
+]);
 
 export const recommendationHistory = sqliteTable("recommendation_history", {
   id: text("id").primaryKey(),
@@ -97,4 +100,17 @@ export const analyticsEvents = sqliteTable("analytics_events", {
   check("analytics_events_type_check", sql`${table.type} in ('analysis_finalized','outbound_book_open','page_view','book_status_changed','book_removed')`),
   check("analytics_events_recommendation_count_check", sql`${table.recommendationCount} is null or (${table.recommendationCount} >= 0 and ${table.recommendationCount} <= 3)`),
   check("analytics_events_book_status_check", sql`${table.bookStatus} is null or ${table.bookStatus} in ('want_to_read','read')`),
+  check("analytics_events_direction_check", sql`${table.direction} is null or ${table.direction} in ('existentialism_absurd','stoicism','free_will_determinism','deontology','consequentialism','virtue_ethics','skepticism_knowledge','justice_social_liberty')`),
+  check("analytics_events_context_check", sql`${table.context} is null or ${table.context} in ('analysis','explore','profile')`),
+]);
+
+// M8: buckets fixed-window. Cheile contin numai identificatori HMAC, niciodata IP brut.
+export const rateLimitBuckets = sqliteTable("rate_limit_buckets", {
+  bucketKey: text("bucket_key").primaryKey(),
+  windowStartMs: integer("window_start_ms").notNull(),
+  count: integer("count").notNull(),
+  updatedAtMs: integer("updated_at_ms").notNull(),
+}, (table) => [
+  check("rate_limit_buckets_count_check", sql`${table.count} >= 0`),
+  index("rate_limit_buckets_updated_at_index").on(table.updatedAtMs),
 ]);

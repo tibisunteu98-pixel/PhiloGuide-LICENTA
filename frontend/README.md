@@ -44,6 +44,38 @@ conversia si venitul raman indisponibile pana exista integrare si callback
 verificabil de la un partener. Datele vechi `philo_analytics_v1` din localStorage
 nu sunt citite sau importate.
 
+## Securitate si validare M8
+
+Ruleaza migrarea M8 inaintea aplicatiei: aceasta adauga buckets SQLite pentru
+rate limiting si validari DB pentru enumurile analytics si pozitia cartilor.
+Identitatile limiterului sunt HMAC; IP-ul brut nu este persistat. In rularea
+directa locala se foloseste o cota de retea comuna. `PHILOGUIDE_TRUST_PROXY=true`
+se activeaza numai dupa ce un proxy controlat rescrie headerele forwarded. Un
+deploy multi-instanta trebuie sa foloseasca PostgreSQL si limiter distribuit.
+
+`PHILOGUIDE_RATE_LIMIT_SECRET` trebuie sa fie un secret aleator de minimum 32
+bytes in productie. `NEXT_PUBLIC_SHOW_SMS_DEBUG=true` afiseaza diagnosticul SMS
+numai pentru prezentarea tehnica; implicit acesta este ascuns.
+
+Retentia demo este: analytics brute 90 zile, buckets 48 ore si sesiuni revocate
+30 zile; intrebarile raman pana la stergerea contului si nu sunt eliminate de
+cleanup. Auditul este dry-run implicit:
+
+```powershell
+pnpm dev:retention-cleanup
+pnpm dev:retention-cleanup -- --apply
+pnpm dev:security-test
+```
+
+Checklist release local: `dev:db:migrate`, toate testele `dev:*test`, `lint`,
+`build` si `audit`. Nu se accepta advisories high/critical.
+
+Auditul M8 pastreaza fara upgrade automat trei advisories moderate tranzitive:
+`GHSA-67mh-4wv8-2f99` (esbuild din drizzle-kit, tooling),
+`GHSA-h67p-54hq-rp68` (js-yaml din ESLint, tooling) si
+`GHSA-qx2v-qp2m-jg93` (PostCSS inclus de Next). Se reevalueaza la urmatorul
+upgrade controlat Next/Drizzle/ESLint; nu exista high sau critical la checkpoint.
+
 ## Getting Started
 
 First, run the development server:

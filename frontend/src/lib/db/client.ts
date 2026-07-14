@@ -14,7 +14,7 @@ function databasePath() {
 const globalDatabase = globalThis as typeof globalThis & { philoSqlite?: Database.Database };
 const resolvedPath = databasePath();
 mkdirSync(path.dirname(resolvedPath), { recursive: true });
-const sqlite = globalDatabase.philoSqlite ?? new Database(resolvedPath);
+export const sqlite = globalDatabase.philoSqlite ?? new Database(resolvedPath);
 sqlite.pragma("foreign_keys = ON");
 sqlite.pragma("journal_mode = WAL");
 sqlite.pragma("busy_timeout = 5000");

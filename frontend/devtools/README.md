@@ -92,3 +92,17 @@ Testul M7 verifica DB goala, analiza finala guest/user, idempotency, filtrele
 UTC, redirectul rezolvat numai din catalog, page-view allowlist, mutatia de
 status atomica impreuna cu eventul, anonimizarea la stergerea userului, surse
 legacy/disparute, backfill determinist si absenta datelor sensibile din schema.
+
+## M8 — securitate si retentie
+
+```powershell
+pnpm dev:security-test
+pnpm dev:retention-cleanup
+```
+
+Testul M8 foloseste exclusiv o baza temporara si verifica body/origin guards,
+rate limiting atomic, identitati HMAC fara IP brut, trust proxy explicit,
+constrangerile DB, ruta outbound, flag-ul de diagnostic SMS si limita raspunsului
+cloud. Cleanup-ul este dry-run implicit; `-- --apply` sterge numai telemetria
+mai veche de 90 zile, buckets mai vechi de 48 ore si sesiunile expirate/revocate.
+Nu sterge intrebarile sau istoricul utilizatorului.

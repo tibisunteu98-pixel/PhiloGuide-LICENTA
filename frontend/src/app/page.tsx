@@ -10,6 +10,7 @@ import { HomepageDiscovery } from "@/components/homepage-discovery";
 import { logoutAction } from "@/app/auth-actions";
 
 export default function Home() {
+  const showSmsDebug = process.env.NEXT_PUBLIC_SHOW_SMS_DEBUG === "true";
   const [thought, setThought] = useState("");
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState("");
@@ -152,9 +153,11 @@ export default function Home() {
                 </Link>
               )}
             </p>
-            <Link className="mt-2 inline-block text-blue-700 underline" href="/admin/reports">
-              rapoarte admin
-            </Link>
+            {hasPermission(role, "admin:dashboard:read") ? (
+              <Link className="mt-2 inline-block text-blue-700 underline" href="/admin/reports">
+                rapoarte admin
+              </Link>
+            ) : null}
           </div>
         </header>
 
@@ -198,7 +201,7 @@ export default function Home() {
 
         {analysis && !clarificationFinished ? (
           <section className="space-y-5 rounded-3xl border border-indigo-200 bg-indigo-50/70 p-5 sm:p-6">
-            {/* PREZENTARE: analiza SMS ramane vizibila pentru demonstratie; eliminati acest bloc in versiunea publica finala. */}
+            {/* Clarificarea ramane publica; diagnosticul SMS este controlat separat mai jos. */}
             <div>
               <p className="text-xs font-semibold uppercase tracking-wide text-blue-700">
                 Clarificare {clarificationIndex + 1} din {analysis.clarificationCandidates.length}
@@ -230,7 +233,7 @@ export default function Home() {
 
         {analysis && clarificationFinished ? (
           <section className="space-y-6 rounded-3xl border border-slate-200 bg-slate-50/70 p-5 sm:p-7">
-            <div>
+            {showSmsDebug ? <div>
               <h2 className="text-sm font-semibold uppercase tracking-wide text-slate-700">
                 Analiza sistemului semantic
               </h2>
@@ -260,7 +263,7 @@ export default function Home() {
               <p className="mt-1 text-sm">
                 intent: {analysis.intent} - {analysis.intentReason}
               </p>
-            </div>
+            </div> : null}
 
             <div>
               <h2 className="text-sm font-semibold uppercase tracking-wide text-slate-700">

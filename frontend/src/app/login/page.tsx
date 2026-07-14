@@ -16,6 +16,7 @@ export default async function LoginPage({ searchParams }: PageProps<"/login">) {
           <label className="block"><span className="mb-1 block text-sm font-medium">Email</span><input name="email" type="email" required autoComplete="email" className="w-full rounded-xl border border-slate-300 bg-slate-50 px-3 py-2.5 text-sm" /></label>
           <label className="block"><span className="mb-1 block text-sm font-medium">Parola</span><input name="password" type="password" required minLength={8} autoComplete="current-password" className="w-full rounded-xl border border-slate-300 bg-slate-50 px-3 py-2.5 text-sm" /></label>
           {error === "credentials" ? <p className="text-sm text-red-600">Email sau parola incorecta.</p> : null}
+          {error === "rate" ? <p className="text-sm text-red-600">Prea multe incercari. Incearca din nou mai tarziu.</p> : null}
           <button type="submit" className="w-full rounded-xl bg-indigo-700 px-4 py-2.5 text-sm font-semibold text-white">Intra in cont</button>
         </form>
         <Link href="/" className="mt-5 inline-block text-sm font-medium text-indigo-700 underline">Inapoi la aplicatie</Link>

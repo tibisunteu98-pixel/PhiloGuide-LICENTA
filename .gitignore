@@ -3,6 +3,8 @@
 **/node_modules/
 **/.next/
 **/out/
+!frontend/src/app/out/
+!frontend/src/app/out/**
 **/build/
 
 # Secrets and local provider configuration

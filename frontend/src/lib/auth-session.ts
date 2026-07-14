@@ -1,6 +1,6 @@
 import "server-only";
 
-import { and, eq, gt, isNull } from "drizzle-orm";
+import { and, desc, eq, gt, isNull, lt, or } from "drizzle-orm";
 import { cookies } from "next/headers";
 import { redirect } from "next/navigation";
 import { db } from "@/lib/db/client";
@@ -19,10 +19,25 @@ export async function createSession(userId: string) {
   const token = createOpaqueToken();
   const now = new Date();
   const expiresAt = new Date(now.getTime() + SESSION_DURATION_MS);
-  db.insert(sessions).values({
-    id: newId(), tokenHash: hashSessionToken(token), userId, createdAt: now, expiresAt,
-  }).run();
-  (await cookies()).set(SESSION_COOKIE, token, sessionCookieOptions(expiresAt, process.env.NODE_ENV === "production"));
+  const store = await cookies();
+  const previousToken = store.get(SESSION_COOKIE)?.value;
+  db.transaction((tx) => {
+    if (previousToken) {
+      tx.update(sessions).set({ revokedAt: now }).where(and(eq(sessions.tokenHash, hashSessionToken(previousToken)), isNull(sessions.revokedAt))).run();
+    }
+    tx.delete(sessions).where(or(
+      lt(sessions.expiresAt, now),
+      lt(sessions.revokedAt, new Date(now.getTime() - 30 * 24 * 3_600_000)),
+    )).run();
+    tx.insert(sessions).values({
+      id: newId(), tokenHash: hashSessionToken(token), userId, createdAt: now, expiresAt,
+    }).run();
+    const excess = tx.select({ id: sessions.id }).from(sessions).where(and(
+      eq(sessions.userId, userId), isNull(sessions.revokedAt), gt(sessions.expiresAt, now),
+    )).orderBy(desc(sessions.createdAt)).all().slice(5);
+    for (const row of excess) tx.update(sessions).set({ revokedAt: now }).where(eq(sessions.id, row.id)).run();
+  });
+  store.set(SESSION_COOKIE, token, sessionCookieOptions(expiresAt, process.env.NODE_ENV === "production"));
 }
 
 export async function revokeCurrentSession() {

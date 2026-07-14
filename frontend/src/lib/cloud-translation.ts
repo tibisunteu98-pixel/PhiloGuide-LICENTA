@@ -6,6 +6,8 @@ const TIMEOUT_MS = 8_000;
 const MAX_REFORMULATION_LENGTH = 500;
 const MAX_EXPLANATION_LENGTH = 1_200;
 const MAX_BOOK_CONNECTION_LENGTH = 900;
+const MAX_PROVIDER_RESPONSE_BYTES = 32 * 1024;
+const MAX_COMPLETION_TOKENS = 1_400;
 
 type CloudTranslation = {
   reformulatedQuestion: string;
@@ -67,6 +69,31 @@ function activeDirections(analysis: AnalysisResponse) {
     }));
 }
 
+async function readLimitedResponseText(response: Response, maxBytes: number) {
+  const declared = response.headers.get("content-length");
+  if (declared && Number(declared) > maxBytes) return null;
+  if (!response.body) return "";
+  const reader = response.body.getReader();
+  const decoder = new TextDecoder();
+  let total = 0;
+  let text = "";
+  while (true) {
+    const { done, value } = await reader.read();
+    if (done) break;
+    total += value.byteLength;
+    if (total > maxBytes) {
+      await reader.cancel();
+      return null;
+    }
+    text += decoder.decode(value, { stream: true });
+  }
+  return text + decoder.decode();
+}
+
+function logCloudFallback(reason: string) {
+  console.warn(`[PhiloGuide cloud fallback] ${reason}`);
+}
+
 export async function enhanceTranslation(
   analysis: AnalysisResponse,
   options: CloudTranslationOptions = {},
@@ -94,6 +121,7 @@ export async function enhanceTranslation(
       body: JSON.stringify({
         model: options.model ?? process.env.GROQ_MODEL ?? DEFAULT_MODEL,
         temperature: 0.2,
+        max_completion_tokens: MAX_COMPLETION_TOKENS,
         messages: [
           {
             role: "system",
@@ -181,16 +209,30 @@ export async function enhanceTranslation(
       }),
     });
 
-    if (!response.ok) return analysis;
+    if (!response.ok) {
+      logCloudFallback("provider-status");
+      return analysis;
+    }
 
-    const payload = (await response.json()) as {
+    const responseText = await readLimitedResponseText(response, MAX_PROVIDER_RESPONSE_BYTES);
+    if (responseText === null) {
+      logCloudFallback("provider-response-too-large");
+      return analysis;
+    }
+    const payload = JSON.parse(responseText) as {
       choices?: Array<{ message?: { content?: string } }>;
     };
     const content = payload.choices?.[0]?.message?.content;
-    if (!content) return analysis;
+    if (!content) {
+      logCloudFallback("provider-empty-content");
+      return analysis;
+    }
 
     const parsed: unknown = JSON.parse(content);
-    if (!isCloudTranslation(parsed, expectedBookIds)) return analysis;
+    if (!isCloudTranslation(parsed, expectedBookIds)) {
+      logCloudFallback("provider-schema-invalid");
+      return analysis;
+    }
 
     return {
       ...analysis,
@@ -204,6 +246,7 @@ export async function enhanceTranslation(
       }),
     };
   } catch {
+    logCloudFallback("provider-error-or-timeout");
     return analysis;
   } finally {
     clearTimeout(timeout);
