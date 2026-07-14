@@ -40,7 +40,6 @@ export const userBooks = sqliteTable("user_books", {
   id: text("id").primaryKey(),
   userId: text("user_id").notNull().references(() => users.id, { onDelete: "cascade" }),
   sourceId: text("source_id").notNull(),
-  firstQuestion: text("first_question").notNull(),
   status: text("status", { enum: ["want_to_read", "read"] }).notNull(),
   firstRecommendedAt: integer("first_recommended_at", { mode: "timestamp_ms" }).notNull(),
   updatedAt: integer("updated_at", { mode: "timestamp_ms" }).notNull(),
@@ -52,12 +51,24 @@ export const userBooks = sqliteTable("user_books", {
 export const recommendationRuns = sqliteTable("recommendation_runs", {
   id: text("id").primaryKey(),
   userId: text("user_id").notNull().references(() => users.id, { onDelete: "cascade" }),
+  requestId: text("request_id").notNull(),
   firstQuestion: text("first_question").notNull(),
   createdAt: integer("created_at", { mode: "timestamp_ms" }).notNull(),
-});
+}, (table) => [uniqueIndex("recommendation_runs_user_request_unique").on(table.userId, table.requestId)]);
 
 export const recommendationRunBooks = sqliteTable("recommendation_run_books", {
   runId: text("run_id").notNull().references(() => recommendationRuns.id, { onDelete: "cascade" }),
   sourceId: text("source_id").notNull(),
   position: integer("position").notNull(),
 }, (table) => [primaryKey({ columns: [table.runId, table.sourceId] })]);
+
+export const recommendationHistory = sqliteTable("recommendation_history", {
+  id: text("id").primaryKey(),
+  userId: text("user_id").notNull().references(() => users.id, { onDelete: "cascade" }),
+  sourceId: text("source_id").notNull(),
+  firstQuestion: text("first_question").notNull(),
+  firstRecommendedAt: integer("first_recommended_at", { mode: "timestamp_ms" }).notNull(),
+}, (table) => [
+  uniqueIndex("recommendation_history_user_source_unique").on(table.userId, table.sourceId),
+  index("recommendation_history_user_date_index").on(table.userId, table.firstRecommendedAt),
+]);

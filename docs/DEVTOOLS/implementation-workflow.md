@@ -80,7 +80,7 @@ hash-uite si sesiuni opace server-side. PostgreSQL managed ramane migrarea
 obligatorie pentru deploy serverless sau scenariul B2B; fisierul SQLite local nu
 este stocare persistenta compatibila cu Vercel.
 
-### M6 — Profil, istoric si Cartile mele
+### M6 — Profil, istoric si Cartile mele `[COMPLET 2026-07-14]`
 
 Task principal: UI si prezentare + infrastructura M5. Dependenta: M5.
 
@@ -89,6 +89,11 @@ Task principal: UI si prezentare + infrastructura M5. Dependenta: M5.
 - `Vreau sa citesc` si `Citite`, cu mutare determinista intre stari;
 - `Cartile mele` apare dupa prima selectie;
 - istoric general separat si persistent.
+
+Implementare: numai rezultatele finale ale utilizatorilor autentificati creeaza
+run-uri. UUID-ul cererii face retry-ul idempotent, iar tranzactia salveaza run-ul,
+cele 0–3 surse si istoricul unic. `Cartile mele` este separat de istoric, astfel
+incat eliminarea unei stari nu sterge recomandarea primita.
 
 ### M7 — Rapoarte si conversie
 

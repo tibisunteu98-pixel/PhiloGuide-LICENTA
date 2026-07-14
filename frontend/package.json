@@ -19,7 +19,8 @@
     "dev:db:generate": "drizzle-kit generate",
     "dev:db:migrate": "tsx devtools/db-migrate.ts",
     "dev:db:seed": "tsx devtools/db-seed.ts",
-    "dev:auth-test": "tsx devtools/auth-test.ts"
+    "dev:auth-test": "tsx devtools/auth-test.ts",
+    "dev:m6-test": "tsx devtools/m6-test.ts"
   },
   "dependencies": {
     "bcryptjs": "^3.0.3",

@@ -74,6 +74,7 @@ pnpm dev:db:generate
 pnpm dev:db:migrate
 pnpm dev:db:seed
 pnpm dev:auth-test
+pnpm dev:m6-test
 ```
 
 Migrarea foloseste `PHILOGUIDE_DATABASE_PATH` sau implicit
@@ -81,3 +82,7 @@ Migrarea foloseste `PHILOGUIDE_DATABASE_PATH` sau implicit
 parolele `PHILOGUIDE_DEMO_USER_PASSWORD` si
 `PHILOGUIDE_DEMO_ADMIN_PASSWORD` lipsesc ori nu au 8–72 bytes UTF-8. Testul auth
 creeaza si sterge numai propria baza temporara din directorul sistemului.
+
+Testul M6 verifica distinct iesirile finale ale clarificarii, retry idempotent,
+tranzactie, carti unice, prima intrebare stabila, cele doua stari, eliminare fara
+stergerea istoricului, izolarea utilizatorilor si cascadele FK.

@@ -2,6 +2,8 @@
 
 import { SourceRef } from "@/lib/analysis-types";
 import { trackAffiliateClick } from "@/lib/analytics-local";
+import { BookStatusControls } from "@/components/book-status-controls";
+import type { BookStatus } from "@/lib/recommendation-store";
 
 const editorialRoleLabels: Record<SourceRef["editorialRole"], string> = {
   foundational: "Reper fundamental",
@@ -33,9 +35,11 @@ type BookCardProps = {
   direction?: string;
   descriptionMode?: "contextual" | "editorial";
   onAffiliateClick?: () => void;
+  bookStatus?: BookStatus | null;
+  allowRemove?: boolean;
 };
 
-export function BookCard({ source, direction, descriptionMode = "contextual", onAffiliateClick }: BookCardProps) {
+export function BookCard({ source, direction, descriptionMode = "contextual", onAffiliateClick, bookStatus = null, allowRemove = false }: BookCardProps) {
   const description = descriptionMode === "editorial"
     ? source.descriptionSourceBased ?? ""
     : source.contextualDescription ?? source.descriptionSourceBased ?? "";
@@ -117,6 +121,7 @@ export function BookCard({ source, direction, descriptionMode = "contextual", on
             Cumpara cartea
           </a>
         ) : null}
+        <BookStatusControls sourceId={source.id} initialStatus={bookStatus} allowRemove={allowRemove} />
       </div>
     </article>
   );

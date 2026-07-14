@@ -50,8 +50,8 @@ try {
   assert.deepEqual({ httpOnly: options.httpOnly, sameSite: options.sameSite, secure: options.secure, path: options.path }, { httpOnly: true, sameSite: "lax", secure: false, path: "/" });
 
   const sourceId = "book-test";
-  db.insert(userBooks).values({ id: newId(), userId, sourceId, firstQuestion: "Prima intrebare", status: "want_to_read", firstRecommendedAt: now, updatedAt: now }).run();
-  assert.throws(() => db.insert(userBooks).values({ id: newId(), userId, sourceId, firstQuestion: "Alta", status: "read", firstRecommendedAt: now, updatedAt: now }).run());
+  db.insert(userBooks).values({ id: newId(), userId, sourceId, status: "want_to_read", firstRecommendedAt: now, updatedAt: now }).run();
+  assert.throws(() => db.insert(userBooks).values({ id: newId(), userId, sourceId, status: "read", firstRecommendedAt: now, updatedAt: now }).run());
   db.delete(users).where(eq(users.id, userId)).run();
   assert.equal(db.select().from(profiles).where(eq(profiles.userId, userId)).get(), undefined);
   assert.equal(db.select().from(sessions).where(eq(sessions.userId, userId)).all().length, 0);

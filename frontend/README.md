@@ -10,6 +10,7 @@ cele doua parole demo (8–72 bytes UTF-8), apoi ruleaza:
 pnpm dev:db:migrate
 pnpm dev:db:seed
 pnpm dev:auth-test
+pnpm dev:m6-test
 ```
 
 Conturile implicite sunt `user@philoguide.local` si
@@ -20,6 +21,14 @@ SQLite este alegerea pentru demo local pe un singur calculator/proces. Nu este
 stocare persistenta pentru Vercel/serverless si nu partajeaza date intre instante;
 un deploy public sau B2B trebuie sa mute adaptorul si migrarile la PostgreSQL
 managed, cu backup, pooling si disponibilitate adecvata.
+
+## Istoric si Cartile mele M6
+
+Dupa actualizarea codului ruleaza din nou `pnpm dev:db:migrate` pentru migrarea
+M6. Un rezultat final al analizei este salvat automat numai pentru utilizatorul
+autentificat. Istoricul pastreaza cartile unice si prima intrebare; starile
+`Vreau sa citesc`/`Am citit` sunt separate, iar eliminarea din `Cartile mele` nu
+sterge istoricul. Datele cartii sunt rezolvate din catalog, nu copiate in DB.
 
 ## Getting Started
 

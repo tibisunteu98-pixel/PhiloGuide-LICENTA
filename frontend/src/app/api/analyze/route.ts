@@ -2,6 +2,11 @@ import { NextRequest, NextResponse } from "next/server";
 import { analyzeThought } from "@/lib/analyzer";
 import { PhilosophicalDirection } from "@/lib/philosophical-directions";
 import { enhanceTranslation } from "@/lib/cloud-translation";
+import { getCurrentUser } from "@/lib/auth-session";
+import { db } from "@/lib/db/client";
+import { saveFinalRecommendation } from "@/lib/recommendation-store";
+import { isFinalAnalysis } from "@/lib/analysis-finality";
+import { sourceCatalog } from "@/data/sources";
 
 const MAX_THOUGHT_LENGTH = 1_500;
 
@@ -15,12 +20,14 @@ const DIRECTIONS = new Set<PhilosophicalDirection>([
   "skepticism_knowledge",
   "justice_social_liberty",
 ]);
+const SOURCE_IDS = new Set(sourceCatalog.map((source) => source.id));
 
 export async function POST(request: NextRequest) {
   let body: {
     thought?: unknown;
     confirmedDirection?: unknown;
     finalize?: unknown;
+    requestId?: unknown;
   };
   try {
     body = (await request.json()) as typeof body;
@@ -61,6 +68,9 @@ export async function POST(request: NextRequest) {
   if (body.finalize !== undefined && typeof body.finalize !== "boolean") {
     return NextResponse.json({ error: "Invalid finalize flag." }, { status: 400 });
   }
+  if (body.requestId !== undefined && (typeof body.requestId !== "string" || !/^[0-9a-f]{8}-[0-9a-f]{4}-4[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/i.test(body.requestId))) {
+    return NextResponse.json({ error: "Invalid analysis request id." }, { status: 400 });
+  }
 
   const response = await analyzeThought(
     thought,
@@ -72,13 +82,31 @@ export async function POST(request: NextRequest) {
       { status: 400 },
     );
   }
-  const shouldEnhance =
-    body.finalize === true ||
-    response.confirmedDirection !== undefined ||
-    response.clarificationCandidates.length === 0;
+  const shouldEnhance = isFinalAnalysis({
+    finalize: body.finalize === true,
+    confirmed: response.confirmedDirection !== undefined,
+    clarificationCount: response.clarificationCandidates.length,
+  });
   const finalResponse = shouldEnhance
     ? await enhanceTranslation(response)
     : response;
+
+  if (shouldEnhance) {
+    const user = await getCurrentUser();
+    if (user) {
+      if (typeof body.requestId !== "string") return NextResponse.json({ error: "Missing analysis request id." }, { status: 400 });
+      const sourceIds = finalResponse.sources.map((source) => source.id);
+      if (sourceIds.length > 3 || new Set(sourceIds).size !== sourceIds.length || sourceIds.some((id) => !SOURCE_IDS.has(id))) {
+        return NextResponse.json({ error: "Invalid final recommendation sources." }, { status: 500 });
+      }
+      saveFinalRecommendation(db, {
+        userId: user.id,
+        requestId: body.requestId,
+        question: thought,
+        sourceIds,
+      });
+    }
+  }
 
   return NextResponse.json(finalResponse);
 }

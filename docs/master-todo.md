@@ -47,8 +47,8 @@ Acces vizual permanent: dupa orice modificare a ordinii sau verdictelor, actuali
 4. `[COMPLET 2026-07-14]` Homepage extins: chat principal, inspiratie locala si explorare, construite peste continutul si componentele reutilizabile din pasii 1–3.
 4.1. `[COMPLET 2026-07-14]` `Explore`: arbore interactiv desktop si lista/accordion mobil cu cele 8 directii, rezumate, concepte si cate 3 carti per directie.
 5. Login real + baza de date pentru profiluri: `NECESARE PENTRU RELEASE`; infrastructura si tehnologia exacta se proiecteaza ulterior.
-6. Profil + istoric unic + `Cartile mele`; depinde de pasul 5.
-6.1. Prima intrebare asociata cartii; se include ca subfunctie in pasul 6, nu ca proiect separat.
+6. `[COMPLET 2026-07-14]` Profil + istoric unic + `Cartile mele`; salvare finala tranzactionala si idempotenta, stari mutabile si eliminare fara stergerea istoricului.
+6.1. `[COMPLET 2026-07-14]` Prima intrebare asociata cartii unice ramane stabila; nu exista jurnal complex.
 7. Rapoarte si conversie; se auditeaza dupa ce stim ce date reale exista in baza de date.
 8. Siguranta si controlul abuzului: `NECESARE PENTRU RELEASE`; hardening final dupa AI, autentificare si baza de date. Pachetul minim este stabilit prin ET-006.
 
@@ -113,6 +113,7 @@ Acces vizual permanent: dupa orice modificare a ordinii sau verdictelor, actuali
   - interesul comercial/cumpararea nu devine o stare separata; CTA-ul de cumparare ramane independent.
 - Limita aprobata: nu schimbam algoritmul, nu excludem repetitiile si nu adaugam recomandari adaptive.
 - Eficienta: `8/10 — MERITA` in milestone-ul login + baza de date.
+- Stare: implementat; istoricul automat primeste numai rezultatele finale, iar Explore poate marca o carte fara a crea un run fals. Metadata cartii continua sa provina exclusiv din catalog.
 - Intrebarea asociata: `8/10 — MERITA CONDITIONAT`, numai ca subfunctie a istoricului.
 - Solutia minima recomandata: pastram prima intrebare asociata entry-ului unic al cartii. Nu pastram lista tuturor intrebarilor si nu adaugam o tabela separata de evenimente in MVP.
 - Motiv: aplicatia trebuie sa ofere valoare vizibila si unui utilizator care nu vine cu o intrebare formulata.

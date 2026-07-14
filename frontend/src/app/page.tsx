@@ -25,6 +25,7 @@ export default function Home() {
   const [clarificationFinished, setClarificationFinished] = useState(false);
   const [eventNote, setEventNote] = useState("");
   const thoughtInputRef = useRef<HTMLTextAreaElement>(null);
+  const analysisRequestRef = useRef<{ id: string; thought: string } | null>(null);
   const { user, role } = useAuth();
 
   useEffect(() => {
@@ -42,6 +43,9 @@ export default function Home() {
       return;
     }
 
+    const originalThought = thought.trim();
+    const requestId = crypto.randomUUID();
+    analysisRequestRef.current = { id: requestId, thought: originalThought };
     setLoading(true);
     setError("");
 
@@ -49,7 +53,7 @@ export default function Home() {
       const response = await fetch("/api/analyze", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ thought }),
+        body: JSON.stringify({ thought: originalThought, requestId }),
       });
 
       if (!response.ok) {
@@ -71,6 +75,8 @@ export default function Home() {
 
   async function answerClarification(answer: "yes" | "no") {
     if (!analysis) return;
+    const request = analysisRequestRef.current;
+    if (!request) return;
     const candidate = analysis.clarificationCandidates[clarificationIndex];
     if (!candidate) return setClarificationFinished(true);
 
@@ -83,7 +89,7 @@ export default function Home() {
           const response = await fetch("/api/analyze", {
             method: "POST",
             headers: { "Content-Type": "application/json" },
-            body: JSON.stringify({ thought, finalize: true }),
+            body: JSON.stringify({ thought: request.thought, finalize: true, requestId: request.id }),
           });
           if (!response.ok) throw new Error("Cererea a esuat.");
           setAnalysis((await response.json()) as AnalysisResponse);
@@ -105,7 +111,7 @@ export default function Home() {
       const response = await fetch("/api/analyze", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ thought, confirmedDirection: candidate.direction }),
+        body: JSON.stringify({ thought: request.thought, confirmedDirection: candidate.direction, requestId: request.id }),
       });
       if (!response.ok) throw new Error("Cererea a esuat.");
       setAnalysis((await response.json()) as AnalysisResponse);
