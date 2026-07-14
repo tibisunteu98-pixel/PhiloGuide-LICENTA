@@ -1,0 +1,11 @@
+# DEVTOOLS: date de lucru pentru documentația Word PhiloGuide; nu este fișier public al aplicației.
+indicator,scope,start_date,start_value,end_date,end_value,change,source_start,source_end,status
+YouTube Alex O'Connor,global,2020-08-08,350000,2026-07-09,1990000,"+468.6% minimum",https://theoxfordblue.co.uk/cosmic-skeptic-interview/,https://socialblade.com/youtube/handle/cosmicskeptic,verified
+YouTube Pursuit of Wonder,global,2020-06-03,1000000,2026-07-09,3450000,+245.0%,https://youtube.fandom.com/wiki/Pursuit_of_Wonder,https://socialblade.com/youtube/handle/pursuitofwonder,secondary_historical_source
+YouTube Philosophy Tube,global,2021-01-30,1000000,2026-07-10,1670000,+67.0%,https://en.wikipedia.org/wiki/Abigail_Thorn,https://socialblade.com/youtube/handle/philosophytube,secondary_historical_source
+YouTube Theories of Everything,global,2021-11-13,100000,2026-07-06,550000,+450.0%,https://www.reddit.com/r/TheoriesOfEverything/comments/qt6opw/,https://socialblade.com/youtube/handle/theoriesofeverything,dated_community_snapshot
+Reddit r/philosophy,global,2019-07-03,13906827,2026-07-10,18512617,+33.1%,https://www.reddit.com/r/Serendipity/comments/c8kj3a,https://redpulse.io/subreddit-search/r/philosophy/,dated_snapshots_legacy_default_subreddit
+Reddit r/askphilosophy,global,2020-07-08,144773,2026-07-10,570300,+293.9%,https://www.reddit.com/r/Serendipity/comments/hnqxu8,https://redpulse.io/subreddit-search/r/askphilosophy/,dated_snapshots
+Reddit r/Stoicism,global,2021-01-23,367504,2026-07-10,803640,+118.7%,https://www.reddit.com/r/Serendipity/comments/l3kvi9,https://redpulse.io/subreddit-search/r/stoicism/,dated_snapshots
+Weekly book reading,Romania,2019,22%,2020,34%,"+12 percentage points; +54.5% relative",https://www.culturadata.ro/wp-content/uploads/2022/03/Barometrul-de-consum-cultural-2019-EN-web.pdf,https://www.culturadata.ro/wp-content/uploads/2021/12/TendinteConsumCulturalEd2020VolumEN.pdf,secondary_context_excluded_from_global_verdict
+Google Trends Philosophy Topic Romania,Romania,2019-01-01,not_exported,2026-07-13,not_exported,not_calculable,https://trends.google.com/trends/explore?date=2019-01-01%202026-07-13&geo=RO&q=%2Fm%2F037mh8,https://trends.google.com/trends/explore?date=2019-01-01%202026-07-13&geo=RO&q=%2Fm%2F037mh8,secondary_methodological_limit_excluded_from_global_verdict

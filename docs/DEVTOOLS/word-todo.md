@@ -23,6 +23,10 @@ Acest fișier este varianta sigură, fără JavaScript și fără server, a tabl
 - ruta `book discovery → information overload → recommender systems → Goodreads → PhiloGuide` a fost verificată;
 - auditul și bibliografia sunt în `frontend/devtools/word-economic-research-sources.md`;
 - materialul nu a fost încă introdus în Word și nu reprezintă întregul capitol economic.
+- creșterea este susținută pentru eșantionul selectat de audiențe digitale globale: Alex O'Connor și comunitățile Reddit oferă cele mai clare serii;
+- rezultatul nu reprezintă interesul filosofic global total și nu este un eșantion reprezentativ; Google Trends și lectura din România rămân numai context secundar;
+- auditul, sursele și calculele sunt în `frontend/devtools/word-philosophy-interest-research.md` și `word-philosophy-interest-indicators.csv`;
+- aceste date susțin creșterea unor audiențe culturale digitale, nu piață plătitoare și nu un efect cauzal al pandemiei.
 
 ## 3. Costuri, finanțare, scenarii și break-even
 
