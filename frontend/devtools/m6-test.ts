@@ -11,7 +11,7 @@ import { migrate } from "drizzle-orm/better-sqlite3/migrator";
 import * as schema from "../src/lib/db/schema";
 import { profiles, recommendationHistory, recommendationRunBooks, recommendationRuns, userBooks, users } from "../src/lib/db/schema";
 import { newId } from "../src/lib/auth-core";
-import { removeUserBook, saveFinalRecommendation, setUserBookStatus } from "../src/lib/recommendation-store";
+import { countFinalRecommendationsToday, getLocalDayRange, removeUserBook, saveFinalRecommendation, setUserBookStatus } from "../src/lib/recommendation-store";
 import { isFinalAnalysis } from "../src/lib/analysis-finality";
 
 const folder = mkdtempSync(path.join(tmpdir(), "philoguide-m6-"));
@@ -32,6 +32,11 @@ try {
   const userA = addUser("a@example.ro");
   const userB = addUser("b@example.ro");
   const first = new Date("2026-07-14T10:00:00Z");
+  const summerDay = getLocalDayRange(new Date("2026-07-14T12:00:00Z"));
+  assert.equal(summerDay.start.toISOString(), "2026-07-13T21:00:00.000Z", "Bucuresti: inceput zi vara incorect");
+  assert.equal(summerDay.end.toISOString(), "2026-07-14T21:00:00.000Z", "Bucuresti: sfarsit zi vara incorect");
+  const winterDay = getLocalDayRange(new Date("2026-01-14T12:00:00Z"));
+  assert.equal(winterDay.start.toISOString(), "2026-01-13T22:00:00.000Z", "Bucuresti: inceput zi iarna incorect");
   assert.equal(isFinalAnalysis({ finalize: false, confirmed: false, clarificationCount: 2 }), false, "raspunsul intermediar nu este final");
   assert.equal(isFinalAnalysis({ finalize: false, confirmed: false, clarificationCount: 0 }), true, "analiza fara clarificare este finala");
   assert.equal(isFinalAnalysis({ finalize: false, confirmed: true, clarificationCount: 2 }), true, "raspunsul Da este final");
@@ -48,6 +53,9 @@ try {
   assert.equal(db.select().from(recommendationHistory).where(eq(recommendationHistory.userId, userA)).all().length, 2);
 
   saveFinalRecommendation(db, { userId: userA, requestId: "22222222-2222-4222-8222-222222222222", question: "A doua intrebare?", sourceIds: ["book-a", "book-c"], now: new Date(first.getTime() + 1000) });
+  saveFinalRecommendation(db, { userId: userB, requestId: "66666666-6666-4666-8666-666666666666", question: "Intrebarea B in aceeasi zi", sourceIds: ["book-z"], now: new Date(first.getTime() + 2000) });
+  assert.equal(countFinalRecommendationsToday(db, userA, first), 2, "contorul zilnic userA trebuie sa includa numai run-urile sale");
+  assert.equal(countFinalRecommendationsToday(db, userB, first), 1, "contorul zilnic userB trebuie izolat de userA");
   const historyA = db.select().from(recommendationHistory).where(and(eq(recommendationHistory.userId, userA), eq(recommendationHistory.sourceId, "book-a"))).get();
   assert.equal(historyA?.firstQuestion, "Prima intrebare?");
   assert.equal(db.select().from(recommendationHistory).where(eq(recommendationHistory.userId, userA)).all().length, 3);

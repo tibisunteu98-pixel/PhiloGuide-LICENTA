@@ -128,6 +128,7 @@ Acces vizual permanent: dupa orice modificare a ordinii sau verdictelor, actuali
 - Extensie provizorie: aceeasi baza de date poate sustine profiluri, istoric si rapoarte.
 - Stare: `COMPLET 2026-07-14`; login/logout real, parole hash-uite, sesiuni opace in cookie HttpOnly, rol server-side si profil persistent.
 - Decizie implementata: SQLite + Drizzle pentru demo local Windows. PostgreSQL managed (inclusiv Supabase ca optiune) ramane obligatoriu pentru deploy serverless/Vercel sau B2B, deoarece fisierul SQLite local nu este partajat ori persistent intre instante.
+- Backlog pentru lansare publica: inregistrare de cont, verificarea adresei de email si recuperarea parolei. Arhitectura actuala permite extensia, dar release-ul demo ramane intentionat inchis, cu utilizatori creati prin seed.
 
 ### C. Rapoarte si conversie
 
