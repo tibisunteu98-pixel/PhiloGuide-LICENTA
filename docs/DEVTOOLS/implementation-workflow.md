@@ -29,6 +29,7 @@ Task principal: Research general. Dependente: niciuna.
 - contract comun: ID stabil, directie, rol editorial, tip, descriere, justificare,
   limitare, sursa si date optionale pentru coperta;
 - exact 24 de intrari, cate 3 per directie;
+- exact 3 introduceri generale separate, folosite numai cand nicio directie nu este eligibila;
 - exact un rol `foundational`, unul `alternative` si unul `complementary` per directie;
 - descrieri parafrazate, URL-uri verificabile, fara scraping/branding neautorizat;
 - test DEVTOOLS de integritate a catalogului.

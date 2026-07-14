@@ -10,7 +10,7 @@ export type SourceType =
 
 export type SourceItem = {
   id: string;
-  direction: PhilosophicalDirection;
+  direction?: PhilosophicalDirection;
   editorialRole: EditorialRole;
   title: string;
   author: string;
@@ -411,6 +411,51 @@ export const sourceCatalog: SourceItem[] = [
     sourceUrl: "https://books.google.com/books?id=OM4RBAAAQBAJ",
     coverFallback: "generic-direction-cover",
     limitations: "Cuprinde mai mult decât tema libertății și presupune contact cu teoria alegerii sociale.",
+    confidence: "high",
+  },
+  {
+    id: "general-nagel-what-does-it-all-mean",
+    editorialRole: "foundational",
+    title: "What Does It All Mean? A Very Short Introduction to Philosophy",
+    author: "Thomas Nagel",
+    originalYear: "1987",
+    sourceType: "academic_introduction",
+    descriptionSourceBased: "Nagel introduce filosofia direct prin probleme despre cunoastere, alte minti, raportul minte-corp, liberul arbitru, moralitate, moarte, sensul vietii si limbaj. Cartea evita o istorie incarcata de nume si il invita pe cititor sa compare raspunsuri posibile si argumentele care le sustin. Formatul scurt si vocabularul accesibil o fac cea mai sigura prima recomandare atunci cand intrebarea utilizatorului nu indica o directie SMS suficient de precisa.",
+    recommendationRationale: "Ofera cea mai accesibila acoperire transversala si cel mai sigur punct general de pornire.",
+    editorialDifference: "Nagel porneste de la intrebari; Blackburn dezvolta instrumentele argumentarii, iar Russell aprofundeaza probleme clasice ale cunoasterii.",
+    sourceUrl: "https://books.google.com/books/about/What_Does_it_All_Mean.html?id=DYw0EQAAQBAJ",
+    coverFallback: "generic-direction-cover",
+    limitations: "Este foarte scurta, predominant occidentala si analitica; temele sociale si politice sunt putin reprezentate.",
+    confidence: "high",
+  },
+  {
+    id: "general-blackburn-think",
+    editorialRole: "alternative",
+    title: "Think: A Compelling Introduction to Philosophy",
+    author: "Simon Blackburn",
+    originalYear: "1999",
+    sourceType: "academic_introduction",
+    descriptionSourceBased: "Blackburn prezinta intrebari despre cunoastere, constiinta, identitate, libertate, Dumnezeu, adevar, bine si dreptate, explicand totodata cum se construieste si se verifica un argument filosofic. Discutia aduce in dialog autori precum Descartes, Hume si Kant fara a transforma volumul intr-o simpla cronologie. Este mai ampla decat introducerea lui Nagel si ofera atat orientare tematica, cat si un model practic pentru evaluarea motivelor pro si contra unei pozitii.",
+    recommendationRationale: "Este alternativa mai ampla pentru cititorul care vrea sa invete si cum se argumenteaza filosofic.",
+    editorialDifference: "Adauga metoda, contexte si autori; Nagel este mai scurt si direct, iar Russell este mai concentrat istoric si epistemologic.",
+    sourceUrl: "https://books.google.com/books/about/Think_A_Compelling_Introduction_to_Philo.html?id=bphpapf53Y8C",
+    coverFallback: "generic-direction-cover",
+    limitations: "Este mai lunga si predominant occidentala si analitica; poate fi solicitanta pentru orientare foarte rapida.",
+    confidence: "high",
+  },
+  {
+    id: "general-russell-problems-philosophy",
+    editorialRole: "complementary",
+    title: "The Problems of Philosophy",
+    author: "Bertrand Russell",
+    originalYear: "1912",
+    sourceType: "primary",
+    descriptionSourceBased: "Russell examineaza ce putem cunoaste despre lumea exterioara, diferenta dintre aparenta si realitate, justificarea inductiei, adevarul si valoarea reflectiei filosofice. Textul arata filosofia practicata de un autor major, nu doar rezumata pentru incepatori, iar dimensiunea redusa il mentine abordabil. In triada generala functioneaza ca legatura spre un clasic autentic si ca demonstratie a analizei conceptuale, completand panorama mai larga oferita de Nagel si Blackburn.",
+    recommendationRationale: "Ofera contact direct cu o lucrare filosofica primara si cu metoda analitica clasica.",
+    editorialDifference: "Este mai concentrata pe epistemologie si analiza decat cele doua introduceri contemporane.",
+    sourceUrl: "https://philpapers.org/rec/RUSTPO-102",
+    coverFallback: "generic-direction-cover",
+    limitations: "Perspectiva din 1912 si terminologia pot fi datate; acoperirea este disproportionat epistemologica si nu reprezinta singura o harta neutra a filosofiei.",
     confidence: "high",
   },
 ];

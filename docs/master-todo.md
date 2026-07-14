@@ -41,7 +41,7 @@ Acces vizual permanent: dupa orice modificare a ordinii sau verdictelor, actuali
 
 ### Ordine curenta de implementare (provizorie)
 
-1. `[COMPLET 2026-07-14]` Extinderea catalogului de recomandari de la 8 la 24 de carti; 3 roluri editoriale per directie, contract stabil si validare DEVTOOLS.
+1. `[COMPLET 2026-07-14]` Catalog cu 24 de carti directionale si 3 introduceri generale; 3 roluri editoriale per selectie, contract stabil si validare DEVTOOLS.
 2. `[COMPLET 2026-07-14]` Legatura AI dintre analiza SMS si cele trei carti; acelasi apel cloud produce trei descrieri contextualizate si distincte, cu validare stricta si fallback editorial atomic. Depinde de pasul 1.
 3. `[COMPLET 2026-07-14]` Carduri UI reutilizabile pentru recomandari: coperta/fallback local in stanga si descrierea contextualizata in dreapta. Depinde de contractele editoriale si AI ale pasilor 1–2.
 4. `[COMPLET 2026-07-14]` Homepage extins: chat principal, inspiratie locala si explorare, construite peste continutul si componentele reutilizabile din pasii 1–3.
@@ -82,7 +82,7 @@ Acces vizual permanent: dupa orice modificare a ordinii sau verdictelor, actuali
 - Research-ul trebuie sa verifice si utilitatea tehnica a surselor: pentru fiecare carte avem nevoie de titlu, autor, an original, tip, descriere care poate fi parafrazata, URL verificabil, justificarea recomandarii si limitari. Sursele trebuie sa permita folosirea metadatelor in mod licentiat/deschis ori prin parafraza si nu trebuie sa impuna scraping neautorizat.
 - Implementarea reutilizeaza catalogul, retriever-ul si randarea listelor existente. Un task UI asociat va stabili separat prezentarea celor trei recomandari; research-ul nu decide layout-ul.
 - Eficienta: `9/10 — MERITA`; calculul complet este ET-003. Costul principal este editorial, nu restructurarea codului.
-- Stare: selectia si catalogul public cu 24 de carti sunt implementate si validate; copertele raman fallback generic pana la identificarea unor drepturi uniforme de reutilizare. UI-ul final nu este inca implementat.
+- Stare: catalogul public are 24 de carti pentru cele 8 directii si o triada generala Nagel–Blackburn–Russell. Cand nicio directie nu este eligibila, retriever-ul livreaza triada generala fara a inventa o clasificare SMS. Copertele raman fallback generic.
 - Submilestone AI aprobat conditionat — legatura dintre analiza SMS si cele trei recomandari:
   - ruleaza numai dupa ce directia este confirmata ori fluxul de clarificare s-a incheiat, in acelasi apel cloud folosit deja pentru reformulare/explicatie;
   - apelul primeste inputul utilizatorului, snapshot-ul SMS, directia finala si pentru fiecare carte ID-ul stabil, rolul editorial si descrierea documentata;

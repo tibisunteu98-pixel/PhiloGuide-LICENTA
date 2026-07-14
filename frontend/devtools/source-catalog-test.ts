@@ -3,6 +3,7 @@
 import assert from "node:assert/strict";
 import { sourceCatalog } from "../src/data/sources";
 import { PhilosophicalDirection } from "../src/lib/philosophical-directions";
+import { getSourcesForDirection } from "../src/lib/source-retriever";
 
 const roles = ["foundational", "alternative", "complementary"] as const;
 const directions: PhilosophicalDirection[] = [
@@ -17,7 +18,7 @@ const directions: PhilosophicalDirection[] = [
 ];
 const ids = new Set<string>();
 
-assert.equal(sourceCatalog.length, 24, "Catalogul trebuie sa aiba exact 24 de carti.");
+assert.equal(sourceCatalog.length, 27, "Catalogul trebuie sa aiba 24 de carti directionale si 3 generale.");
 
 for (const item of sourceCatalog) {
   assert(!ids.has(item.id), `ID duplicat: ${item.id}`);
@@ -43,4 +44,17 @@ for (const direction of directions) {
   );
 }
 
-console.log("Catalog valid: 24 carti, 8 directii, 3 roluri editoriale per directie.");
+const generalBooks = sourceCatalog.filter((item) => item.direction === undefined);
+assert.equal(generalBooks.length, 3, "Fallback-ul general trebuie sa aiba exact 3 carti.");
+assert.deepEqual(
+  generalBooks.map((item) => item.editorialRole),
+  roles,
+  "Fallback-ul general trebuie sa pastreze ordinea rolurilor editoriale.",
+);
+assert.deepEqual(
+  getSourcesForDirection(undefined).map((item) => item.id),
+  generalBooks.map((item) => item.id),
+  "Retriever-ul trebuie sa livreze triada generala cand nu exista directie eligibila.",
+);
+
+console.log("Catalog valid: 24 carti directionale + 3 carti generale, cu roluri editoriale complete.");

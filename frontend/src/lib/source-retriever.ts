@@ -8,8 +8,6 @@ export function getSourcesForDirection(
   direction: PhilosophicalDirection | undefined,
   limit = 3,
 ): SourceRef[] {
-  if (!direction) return [];
-
   return sourceCatalog
     .filter((item) => item.direction === direction)
     .slice(0, limit)
