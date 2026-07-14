@@ -44,7 +44,7 @@ Task principal: Integrare AI cloud. Dependenta: M1.
 - fallback atomic la descrierile editoriale daca raspunsul comun este invalid;
 - DEVTOOLS cu succes, timeout, HTTP invalid, JSON invalid si ID-uri invalide.
 
-### M3 — Componenta reutilizabila de carte
+### M3 — Componenta reutilizabila de carte `[COMPLET 2026-07-14]`
 
 Task principal: UI si prezentare. Dependente: M1–M2.
 

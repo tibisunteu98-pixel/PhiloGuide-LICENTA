@@ -6,21 +6,13 @@ import { hasPermission } from "@/lib/auth-roles";
 import Link from "next/link";
 import { useAuth } from "@/components/auth-provider";
 import {
-  trackAffiliateClick,
   trackAnalysisRequest,
   trackPageView,
   trackRecommendationView,
   trackSessionMinutes,
 } from "@/lib/analytics-local";
 import { useEffect } from "react";
-
-const sourceTypeLabels = {
-  primary: "Sursa primara",
-  academic_introduction: "Introducere academica",
-  commentary: "Comentariu",
-  intellectual_history: "Istorie intelectuala",
-  applied_ethics: "Etica aplicata",
-} as const;
+import { BookCard } from "@/components/book-card";
 
 export default function Home() {
   const [thought, setThought] = useState("");
@@ -287,58 +279,16 @@ export default function Home() {
 
             <div>
               <h2 className="text-sm font-semibold uppercase tracking-wide text-slate-700">
-                Surse recomandate (mock)
+                Carti recomandate
               </h2>
-              <ul className="mt-1 space-y-2 text-sm">
+              <ul className="mt-3 space-y-4">
                 {analysis.sources.map((source) => (
-                  <li
-                    key={`${source.title}-${source.author}`}
-                    className="rounded-2xl border border-slate-200 bg-white p-5 shadow-sm shadow-slate-200/60"
-                  >
-                    <p className="font-medium">
-                      {source.title} - {source.author}
-                    </p>
-                    {source.originalYear ? (
-                      <p className="text-xs text-slate-500">
-                        Publicata initial in {source.originalYear}
-                        {source.sourceType ? ` · ${sourceTypeLabels[source.sourceType]}` : ""}
-                      </p>
-                    ) : null}
-                    {source.descriptionSourceBased ? (
-                      <p className="mt-2 text-slate-700">
-                        {source.descriptionSourceBased}
-                      </p>
-                    ) : null}
-                    <p className="text-slate-600">{source.why}</p>
-                    {source.limitations ? (
-                      <p className="mt-1 text-xs text-slate-500">
-                        Limita: {source.limitations}
-                      </p>
-                    ) : null}
-                    {source.sourceUrl ? (
-                      <a
-                        className="mt-2 inline-block text-xs text-blue-700 underline"
-                        href={source.sourceUrl}
-                        target="_blank"
-                        rel="noreferrer"
-                      >
-                        Sursa descrierii
-                      </a>
-                    ) : null}
-                    {source.sourceUrl ? (
-                      <a
-                        className="mt-3 inline-block cursor-pointer rounded-xl bg-indigo-700 px-4 py-2 text-xs font-semibold text-white shadow-sm hover:bg-indigo-800"
-                        href={source.sourceUrl}
-                        target="_blank"
-                        rel="noreferrer"
-                        onClick={() => {
-                          trackAffiliateClick();
-                          note("Click afiliat inregistrat.");
-                        }}
-                      >
-                        Cumpara cartea
-                      </a>
-                    ) : null}
+                  <li key={source.id}>
+                    <BookCard
+                      source={source}
+                      direction={analysis.confirmedDirection ?? analysis.directionScores.find((item) => item.score >= 2)?.direction}
+                      onAffiliateClick={() => note("Click afiliat inregistrat.")}
+                    />
                   </li>
                 ))}
               </ul>

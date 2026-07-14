@@ -43,7 +43,7 @@ Acces vizual permanent: dupa orice modificare a ordinii sau verdictelor, actuali
 
 1. `[COMPLET 2026-07-14]` Extinderea catalogului de recomandari de la 8 la 24 de carti; 3 roluri editoriale per directie, contract stabil si validare DEVTOOLS.
 2. `[COMPLET 2026-07-14]` Legatura AI dintre analiza SMS si cele trei carti; acelasi apel cloud produce trei descrieri contextualizate si distincte, cu validare stricta si fallback editorial atomic. Depinde de pasul 1.
-3. Carduri UI pentru recomandari: coperta in stanga si descrierea contextualizata in dreapta. Depinde de contractele editoriale si AI ale pasilor 1–2.
+3. `[COMPLET 2026-07-14]` Carduri UI reutilizabile pentru recomandari: coperta/fallback local in stanga si descrierea contextualizata in dreapta. Depinde de contractele editoriale si AI ale pasilor 1–2.
 4. Homepage extins: `NECESAR PENTRU RELEASE`; chat principal, inspiratie si explorare. Se construieste dupa continutul si componentele reutilizabile din pasii 1–3.
 4.1. `Explore`: arbore interactiv cu cele 8 directii, rezumate/concepte si cate 3 carti per directie. Este subfunctie a homepage-ului, nu milestone independent.
 5. Login real + baza de date pentru profiluri: `NECESARE PENTRU RELEASE`; infrastructura si tehnologia exacta se proiecteaza ulterior.
@@ -103,7 +103,7 @@ Acces vizual permanent: dupa orice modificare a ordinii sau verdictelor, actuali
   - textele celor trei carduri evidentiaza diferentele dintre abordarile documentate ale cartilor, fara a pretinde diferente pe care research-ul nu le sustine;
   - research-ul catalogului trebuie sa livreze si o sursa permisa pentru coperta ori un fallback; task-ul UI implementeaza numai prezentarea si legatura cu datele existente.
 - Eficienta UI editorial: `9/10 — MERITA`; calculul complet este ET-004.
-- Stare: cardul UI si folosirea descrierii AI validate sunt aprobate conceptual; nu este implementat nimic in acest task principal.
+- Stare: componenta reutilizabila este implementata in rezultatul analizei; foloseste descrierea AI validata cu fallback editorial, layout responsive, fallback grafic local si CTA cu tracking.
 - Idee utilizator — profil cu istoric si `Cartile mele`:
   - fiecare recomandare primita se salveaza automat in `Istoric general`, chiar daca utilizatorul nu selecteaza nimic;
   - istoricul contine carti unice per utilizator: aceeasi carte nu apare ca entry duplicat daca este recomandata din nou;
