@@ -1,0 +1,25 @@
+# Workspace caches and dependencies
+.pnpm-store/
+**/node_modules/
+**/.next/
+**/out/
+**/build/
+
+# Secrets and local provider configuration
+**/.env*
+!**/.env*.example
+
+# Local runtime state
+*.pid
+*.log
+*.tsbuildinfo
+
+# Large legacy archive; the live files are versioned separately
+docs.zip
+
+# OS files
+.DS_Store
+Thumbs.db
+
+# Microsoft Office temporary lock files
+~$*

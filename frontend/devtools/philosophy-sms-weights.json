@@ -1,0 +1,2354 @@
+{
+  "generatedAt": "2026-07-11T19:53:25.893Z",
+  "scale": {
+    "1": "semnal ambiguu; necesita context",
+    "2": "semnal secundar",
+    "3": "termen direct",
+    "4": "expresie academica specifica sau context boost",
+    "5": "expresie colocviala puternica"
+  },
+  "directions": {
+    "existentialism_absurd": {
+      "label": "Existentialism si absurd",
+      "academicType": "curent filosofic + problema inrudita",
+      "signals": [
+        {
+          "signal": "sens",
+          "kind": "direct-term",
+          "weight": 1,
+          "family": "meaning",
+          "ambiguity": "poate fi semantic, directional sau existential",
+          "conversationalAlternatives": []
+        },
+        {
+          "signal": "rost",
+          "kind": "direct-term",
+          "weight": 3,
+          "family": "meaning",
+          "ambiguity": null,
+          "conversationalAlternatives": []
+        },
+        {
+          "signal": "semnificatie",
+          "kind": "direct-term",
+          "weight": 3,
+          "family": "meaning",
+          "ambiguity": null,
+          "conversationalAlternatives": []
+        },
+        {
+          "signal": "lipsit de sens",
+          "kind": "direct-term",
+          "weight": 4,
+          "family": "meaning",
+          "ambiguity": null,
+          "conversationalAlternatives": []
+        },
+        {
+          "signal": "ce rost are",
+          "kind": "colloquial-phrase",
+          "weight": 5,
+          "family": "meaning",
+          "ambiguity": null,
+          "conversationalAlternatives": []
+        },
+        {
+          "signal": "nimic nu conteaza",
+          "kind": "colloquial-phrase",
+          "weight": 5,
+          "family": "meaning",
+          "ambiguity": null,
+          "conversationalAlternatives": []
+        },
+        {
+          "signal": "la ce bun",
+          "kind": "colloquial-phrase",
+          "weight": 5,
+          "family": "meaning",
+          "ambiguity": null,
+          "conversationalAlternatives": []
+        },
+        {
+          "signal": "existenta",
+          "kind": "direct-term",
+          "weight": 3,
+          "family": "existence",
+          "ambiguity": null,
+          "conversationalAlternatives": []
+        },
+        {
+          "signal": "existential",
+          "kind": "direct-term",
+          "weight": 3,
+          "family": "existence",
+          "ambiguity": null,
+          "conversationalAlternatives": []
+        },
+        {
+          "signal": "conditie umana",
+          "kind": "academic-term",
+          "weight": 4,
+          "family": "existence",
+          "ambiguity": null,
+          "conversationalAlternatives": [
+            "cum este sa fii om",
+            "lucrurile prin care trecem cu totii"
+          ]
+        },
+        {
+          "signal": "de ce exist",
+          "kind": "colloquial-phrase",
+          "weight": 5,
+          "family": "existence",
+          "ambiguity": null,
+          "conversationalAlternatives": []
+        },
+        {
+          "signal": "pentru ce traiesc",
+          "kind": "colloquial-phrase",
+          "weight": 5,
+          "family": "existence",
+          "ambiguity": null,
+          "conversationalAlternatives": []
+        },
+        {
+          "signal": "cum este sa fii om",
+          "kind": "colloquial-phrase",
+          "weight": 5,
+          "family": "existence",
+          "ambiguity": null,
+          "conversationalAlternatives": []
+        },
+        {
+          "signal": "lucrurile prin care trecem cu totii",
+          "kind": "colloquial-phrase",
+          "weight": 5,
+          "family": "existence",
+          "ambiguity": null,
+          "conversationalAlternatives": []
+        },
+        {
+          "signal": "autenticitate",
+          "kind": "academic-term",
+          "weight": 3,
+          "family": "authenticity",
+          "ambiguity": null,
+          "conversationalAlternatives": [
+            "sa fiu eu insumi",
+            "sa traiesc cum simt eu",
+            "nu vreau sa ma prefac"
+          ]
+        },
+        {
+          "signal": "autentic",
+          "kind": "direct-term",
+          "weight": 3,
+          "family": "authenticity",
+          "ambiguity": null,
+          "conversationalAlternatives": []
+        },
+        {
+          "signal": "neautentic",
+          "kind": "direct-term",
+          "weight": 3,
+          "family": "authenticity",
+          "ambiguity": null,
+          "conversationalAlternatives": []
+        },
+        {
+          "signal": "autoamagire",
+          "kind": "academic-term",
+          "weight": 3,
+          "family": "authenticity",
+          "ambiguity": null,
+          "conversationalAlternatives": [
+            "ma mint singur",
+            "nu vreau sa recunosc adevarul"
+          ]
+        },
+        {
+          "signal": "nu traiesc viata mea",
+          "kind": "colloquial-phrase",
+          "weight": 5,
+          "family": "authenticity",
+          "ambiguity": null,
+          "conversationalAlternatives": []
+        },
+        {
+          "signal": "ma prefac",
+          "kind": "colloquial-phrase",
+          "weight": 5,
+          "family": "authenticity",
+          "ambiguity": null,
+          "conversationalAlternatives": []
+        },
+        {
+          "signal": "fac ce asteapta ceilalti",
+          "kind": "colloquial-phrase",
+          "weight": 5,
+          "family": "authenticity",
+          "ambiguity": null,
+          "conversationalAlternatives": []
+        },
+        {
+          "signal": "sa fiu eu insumi",
+          "kind": "colloquial-phrase",
+          "weight": 5,
+          "family": "authenticity",
+          "ambiguity": null,
+          "conversationalAlternatives": []
+        },
+        {
+          "signal": "sa traiesc cum simt eu",
+          "kind": "colloquial-phrase",
+          "weight": 5,
+          "family": "authenticity",
+          "ambiguity": null,
+          "conversationalAlternatives": []
+        },
+        {
+          "signal": "nu vreau sa ma prefac",
+          "kind": "colloquial-phrase",
+          "weight": 5,
+          "family": "authenticity",
+          "ambiguity": null,
+          "conversationalAlternatives": []
+        },
+        {
+          "signal": "ma mint singur",
+          "kind": "colloquial-phrase",
+          "weight": 5,
+          "family": "authenticity",
+          "ambiguity": null,
+          "conversationalAlternatives": []
+        },
+        {
+          "signal": "nu vreau sa recunosc adevarul",
+          "kind": "colloquial-phrase",
+          "weight": 5,
+          "family": "authenticity",
+          "ambiguity": null,
+          "conversationalAlternatives": []
+        },
+        {
+          "signal": "libertate",
+          "kind": "direct-term",
+          "weight": 1,
+          "family": "freedom-choice",
+          "ambiguity": "poate fi metafizica, politica, juridica sau practica",
+          "conversationalAlternatives": []
+        },
+        {
+          "signal": "alegere",
+          "kind": "direct-term",
+          "weight": 1,
+          "family": "freedom-choice",
+          "ambiguity": "apare in multe contexte nefilosofice",
+          "conversationalAlternatives": []
+        },
+        {
+          "signal": "angajament",
+          "kind": "direct-term",
+          "weight": 2,
+          "family": "freedom-choice",
+          "ambiguity": null,
+          "conversationalAlternatives": []
+        },
+        {
+          "signal": "responsabilitate",
+          "kind": "direct-term",
+          "weight": 2,
+          "family": "freedom-choice",
+          "ambiguity": null,
+          "conversationalAlternatives": []
+        },
+        {
+          "signal": "eu aleg cine devin",
+          "kind": "colloquial-phrase",
+          "weight": 5,
+          "family": "freedom-choice",
+          "ambiguity": null,
+          "conversationalAlternatives": []
+        },
+        {
+          "signal": "alegerile mele ma definesc",
+          "kind": "colloquial-phrase",
+          "weight": 5,
+          "family": "freedom-choice",
+          "ambiguity": null,
+          "conversationalAlternatives": []
+        },
+        {
+          "signal": "moarte",
+          "kind": "direct-term",
+          "weight": 2,
+          "family": "finitude-anxiety",
+          "ambiguity": null,
+          "conversationalAlternatives": []
+        },
+        {
+          "signal": "finitudine",
+          "kind": "academic-term",
+          "weight": 2,
+          "family": "finitude-anxiety",
+          "ambiguity": null,
+          "conversationalAlternatives": [
+            "viata se termina",
+            "nu avem timp infinit",
+            "oricum o sa mor"
+          ]
+        },
+        {
+          "signal": "anxietate",
+          "kind": "direct-term",
+          "weight": 2,
+          "family": "finitude-anxiety",
+          "ambiguity": null,
+          "conversationalAlternatives": []
+        },
+        {
+          "signal": "angoasa",
+          "kind": "direct-term",
+          "weight": 2,
+          "family": "finitude-anxiety",
+          "ambiguity": null,
+          "conversationalAlternatives": []
+        },
+        {
+          "signal": "absurd",
+          "kind": "direct-term",
+          "weight": 2,
+          "family": "finitude-anxiety",
+          "ambiguity": null,
+          "conversationalAlternatives": []
+        },
+        {
+          "signal": "alienare",
+          "kind": "academic-term",
+          "weight": 2,
+          "family": "finitude-anxiety",
+          "ambiguity": null,
+          "conversationalAlternatives": [
+            "nu ma mai regasesc",
+            "ma simt strain de viata mea"
+          ]
+        },
+        {
+          "signal": "neant",
+          "kind": "direct-term",
+          "weight": 2,
+          "family": "finitude-anxiety",
+          "ambiguity": null,
+          "conversationalAlternatives": []
+        },
+        {
+          "signal": "oricum o sa mor",
+          "kind": "colloquial-phrase",
+          "weight": 5,
+          "family": "finitude-anxiety",
+          "ambiguity": null,
+          "conversationalAlternatives": []
+        },
+        {
+          "signal": "ma simt strain de viata mea",
+          "kind": "colloquial-phrase",
+          "weight": 5,
+          "family": "finitude-anxiety",
+          "ambiguity": null,
+          "conversationalAlternatives": []
+        },
+        {
+          "signal": "viata se termina",
+          "kind": "colloquial-phrase",
+          "weight": 5,
+          "family": "finitude-anxiety",
+          "ambiguity": null,
+          "conversationalAlternatives": []
+        },
+        {
+          "signal": "nu avem timp infinit",
+          "kind": "colloquial-phrase",
+          "weight": 5,
+          "family": "finitude-anxiety",
+          "ambiguity": null,
+          "conversationalAlternatives": []
+        },
+        {
+          "signal": "nu ma mai regasesc",
+          "kind": "colloquial-phrase",
+          "weight": 5,
+          "family": "finitude-anxiety",
+          "ambiguity": null,
+          "conversationalAlternatives": []
+        }
+      ]
+    },
+    "stoicism": {
+      "label": "Stoicism",
+      "academicType": "scoala filosofica elenistica",
+      "signals": [
+        {
+          "signal": "virtute",
+          "kind": "direct-term",
+          "weight": 3,
+          "family": "virtue-reason",
+          "ambiguity": null,
+          "conversationalAlternatives": []
+        },
+        {
+          "signal": "ratiune",
+          "kind": "direct-term",
+          "weight": 3,
+          "family": "virtue-reason",
+          "ambiguity": null,
+          "conversationalAlternatives": []
+        },
+        {
+          "signal": "rational",
+          "kind": "direct-term",
+          "weight": 3,
+          "family": "virtue-reason",
+          "ambiguity": null,
+          "conversationalAlternatives": []
+        },
+        {
+          "signal": "intelepciune",
+          "kind": "direct-term",
+          "weight": 3,
+          "family": "virtue-reason",
+          "ambiguity": null,
+          "conversationalAlternatives": []
+        },
+        {
+          "signal": "sa fac ce tine de mine",
+          "kind": "colloquial-phrase",
+          "weight": 5,
+          "family": "virtue-reason",
+          "ambiguity": null,
+          "conversationalAlternatives": []
+        },
+        {
+          "signal": "sa judec limpede",
+          "kind": "colloquial-phrase",
+          "weight": 5,
+          "family": "virtue-reason",
+          "ambiguity": null,
+          "conversationalAlternatives": []
+        },
+        {
+          "signal": "judecata",
+          "kind": "direct-term",
+          "weight": 3,
+          "family": "judgment-impression",
+          "ambiguity": null,
+          "conversationalAlternatives": []
+        },
+        {
+          "signal": "impresie",
+          "kind": "direct-term",
+          "weight": 3,
+          "family": "judgment-impression",
+          "ambiguity": null,
+          "conversationalAlternatives": []
+        },
+        {
+          "signal": "asentiment",
+          "kind": "direct-term",
+          "weight": 3,
+          "family": "judgment-impression",
+          "ambiguity": null,
+          "conversationalAlternatives": []
+        },
+        {
+          "signal": "interpretare",
+          "kind": "direct-term",
+          "weight": 3,
+          "family": "judgment-impression",
+          "ambiguity": null,
+          "conversationalAlternatives": []
+        },
+        {
+          "signal": "nu faptul ma tulbura ci cum il vad",
+          "kind": "colloquial-phrase",
+          "weight": 5,
+          "family": "judgment-impression",
+          "ambiguity": null,
+          "conversationalAlternatives": []
+        },
+        {
+          "signal": "natura",
+          "kind": "direct-term",
+          "weight": 2,
+          "family": "nature-fate",
+          "ambiguity": null,
+          "conversationalAlternatives": []
+        },
+        {
+          "signal": "natural",
+          "kind": "direct-term",
+          "weight": 1,
+          "family": "nature-fate",
+          "ambiguity": "poate descrie natura, normalitatea sau lipsa artificialului",
+          "conversationalAlternatives": []
+        },
+        {
+          "signal": "destin",
+          "kind": "direct-term",
+          "weight": 2,
+          "family": "nature-fate",
+          "ambiguity": null,
+          "conversationalAlternatives": []
+        },
+        {
+          "signal": "ordine",
+          "kind": "direct-term",
+          "weight": 2,
+          "family": "nature-fate",
+          "ambiguity": null,
+          "conversationalAlternatives": []
+        },
+        {
+          "signal": "nu pot schimba ce s-a intamplat",
+          "kind": "colloquial-phrase",
+          "weight": 5,
+          "family": "nature-fate",
+          "ambiguity": null,
+          "conversationalAlternatives": []
+        },
+        {
+          "signal": "emotie",
+          "kind": "direct-term",
+          "weight": 2,
+          "family": "emotion-control",
+          "ambiguity": null,
+          "conversationalAlternatives": []
+        },
+        {
+          "signal": "pasiune",
+          "kind": "direct-term",
+          "weight": 2,
+          "family": "emotion-control",
+          "ambiguity": null,
+          "conversationalAlternatives": []
+        },
+        {
+          "signal": "control",
+          "kind": "direct-term",
+          "weight": 1,
+          "family": "emotion-control",
+          "ambiguity": "poate indica stoicism, constrangere externa sau liber arbitru",
+          "conversationalAlternatives": []
+        },
+        {
+          "signal": "indiferent",
+          "kind": "direct-term",
+          "weight": 2,
+          "family": "emotion-control",
+          "ambiguity": null,
+          "conversationalAlternatives": []
+        },
+        {
+          "signal": "de ce ma consum",
+          "kind": "colloquial-phrase",
+          "weight": 5,
+          "family": "emotion-control",
+          "ambiguity": null,
+          "conversationalAlternatives": []
+        },
+        {
+          "signal": "cum imi controlez reactia",
+          "kind": "colloquial-phrase",
+          "weight": 5,
+          "family": "emotion-control",
+          "ambiguity": null,
+          "conversationalAlternatives": []
+        },
+        {
+          "signal": "cum raman calm",
+          "kind": "colloquial-phrase",
+          "weight": 5,
+          "family": "emotion-control",
+          "ambiguity": null,
+          "conversationalAlternatives": []
+        }
+      ]
+    },
+    "free_will_determinism": {
+      "label": "Libertate si determinism",
+      "academicType": "problema metafizica si morala",
+      "signals": [
+        {
+          "signal": "liber arbitru",
+          "kind": "academic-term",
+          "weight": 4,
+          "family": "free-will",
+          "ambiguity": null,
+          "conversationalAlternatives": [
+            "chiar aleg eu",
+            "puteam face altfel",
+            "decizia a fost a mea"
+          ]
+        },
+        {
+          "signal": "libertate",
+          "kind": "direct-term",
+          "weight": 1,
+          "family": "free-will",
+          "ambiguity": "poate fi metafizica, politica, juridica sau practica",
+          "conversationalAlternatives": []
+        },
+        {
+          "signal": "actiune libera",
+          "kind": "direct-term",
+          "weight": 4,
+          "family": "free-will",
+          "ambiguity": null,
+          "conversationalAlternatives": []
+        },
+        {
+          "signal": "autodeterminare",
+          "kind": "academic-term",
+          "weight": 3,
+          "family": "free-will",
+          "ambiguity": null,
+          "conversationalAlternatives": [
+            "decid singur",
+            "eu hotarasc",
+            "depinde de mine"
+          ]
+        },
+        {
+          "signal": "chiar aleg eu",
+          "kind": "colloquial-phrase",
+          "weight": 5,
+          "family": "free-will",
+          "ambiguity": null,
+          "conversationalAlternatives": []
+        },
+        {
+          "signal": "depinde de mine",
+          "kind": "colloquial-phrase",
+          "weight": 5,
+          "family": "free-will",
+          "ambiguity": null,
+          "conversationalAlternatives": []
+        },
+        {
+          "signal": "puteam face altfel",
+          "kind": "colloquial-phrase",
+          "weight": 5,
+          "family": "free-will",
+          "ambiguity": null,
+          "conversationalAlternatives": []
+        },
+        {
+          "signal": "decizia a fost a mea",
+          "kind": "colloquial-phrase",
+          "weight": 5,
+          "family": "free-will",
+          "ambiguity": null,
+          "conversationalAlternatives": []
+        },
+        {
+          "signal": "decid singur",
+          "kind": "colloquial-phrase",
+          "weight": 5,
+          "family": "free-will",
+          "ambiguity": null,
+          "conversationalAlternatives": []
+        },
+        {
+          "signal": "eu hotarasc",
+          "kind": "colloquial-phrase",
+          "weight": 5,
+          "family": "free-will",
+          "ambiguity": null,
+          "conversationalAlternatives": []
+        },
+        {
+          "signal": "determinism",
+          "kind": "academic-term",
+          "weight": 3,
+          "family": "determinism-causation",
+          "ambiguity": null,
+          "conversationalAlternatives": [
+            "totul este deja cauzat",
+            "nu puteam ajunge la alt rezultat"
+          ]
+        },
+        {
+          "signal": "cauza",
+          "kind": "direct-term",
+          "weight": 3,
+          "family": "determinism-causation",
+          "ambiguity": null,
+          "conversationalAlternatives": []
+        },
+        {
+          "signal": "cauzalitate",
+          "kind": "academic-term",
+          "weight": 3,
+          "family": "determinism-causation",
+          "ambiguity": null,
+          "conversationalAlternatives": [
+            "totul are o cauza",
+            "s-a intamplat din cauza"
+          ]
+        },
+        {
+          "signal": "necesitate",
+          "kind": "academic-term",
+          "weight": 3,
+          "family": "determinism-causation",
+          "ambiguity": null,
+          "conversationalAlternatives": [
+            "nu se putea altfel",
+            "era inevitabil"
+          ]
+        },
+        {
+          "signal": "tot ce fac are o cauza",
+          "kind": "colloquial-phrase",
+          "weight": 5,
+          "family": "determinism-causation",
+          "ambiguity": null,
+          "conversationalAlternatives": []
+        },
+        {
+          "signal": "era inevitabil",
+          "kind": "colloquial-phrase",
+          "weight": 5,
+          "family": "determinism-causation",
+          "ambiguity": null,
+          "conversationalAlternatives": []
+        },
+        {
+          "signal": "totul este deja cauzat",
+          "kind": "colloquial-phrase",
+          "weight": 5,
+          "family": "determinism-causation",
+          "ambiguity": null,
+          "conversationalAlternatives": []
+        },
+        {
+          "signal": "nu puteam ajunge la alt rezultat",
+          "kind": "colloquial-phrase",
+          "weight": 5,
+          "family": "determinism-causation",
+          "ambiguity": null,
+          "conversationalAlternatives": []
+        },
+        {
+          "signal": "totul are o cauza",
+          "kind": "colloquial-phrase",
+          "weight": 5,
+          "family": "determinism-causation",
+          "ambiguity": null,
+          "conversationalAlternatives": []
+        },
+        {
+          "signal": "s-a intamplat din cauza",
+          "kind": "colloquial-phrase",
+          "weight": 5,
+          "family": "determinism-causation",
+          "ambiguity": null,
+          "conversationalAlternatives": []
+        },
+        {
+          "signal": "nu se putea altfel",
+          "kind": "colloquial-phrase",
+          "weight": 5,
+          "family": "determinism-causation",
+          "ambiguity": null,
+          "conversationalAlternatives": []
+        },
+        {
+          "signal": "alternativa",
+          "kind": "direct-term",
+          "weight": 3,
+          "family": "alternatives-control",
+          "ambiguity": null,
+          "conversationalAlternatives": []
+        },
+        {
+          "signal": "posibilitate",
+          "kind": "direct-term",
+          "weight": 3,
+          "family": "alternatives-control",
+          "ambiguity": null,
+          "conversationalAlternatives": []
+        },
+        {
+          "signal": "control",
+          "kind": "direct-term",
+          "weight": 1,
+          "family": "alternatives-control",
+          "ambiguity": "poate indica stoicism, constrangere externa sau liber arbitru",
+          "conversationalAlternatives": []
+        },
+        {
+          "signal": "alegere",
+          "kind": "direct-term",
+          "weight": 1,
+          "family": "alternatives-control",
+          "ambiguity": "apare in multe contexte nefilosofice",
+          "conversationalAlternatives": []
+        },
+        {
+          "signal": "puteam face altfel",
+          "kind": "colloquial-phrase",
+          "weight": 5,
+          "family": "alternatives-control",
+          "ambiguity": null,
+          "conversationalAlternatives": []
+        },
+        {
+          "signal": "nu am avut de ales",
+          "kind": "colloquial-phrase",
+          "weight": 5,
+          "family": "alternatives-control",
+          "ambiguity": null,
+          "conversationalAlternatives": []
+        },
+        {
+          "signal": "responsabilitate morala",
+          "kind": "academic-term",
+          "weight": 3,
+          "family": "responsibility-blame",
+          "ambiguity": null,
+          "conversationalAlternatives": [
+            "este vina mea",
+            "pot fi tras la raspundere"
+          ]
+        },
+        {
+          "signal": "vina",
+          "kind": "direct-term",
+          "weight": 2,
+          "family": "responsibility-blame",
+          "ambiguity": null,
+          "conversationalAlternatives": []
+        },
+        {
+          "signal": "lauda",
+          "kind": "direct-term",
+          "weight": 2,
+          "family": "responsibility-blame",
+          "ambiguity": null,
+          "conversationalAlternatives": []
+        },
+        {
+          "signal": "raspundere",
+          "kind": "direct-term",
+          "weight": 2,
+          "family": "responsibility-blame",
+          "ambiguity": null,
+          "conversationalAlternatives": []
+        },
+        {
+          "signal": "merit",
+          "kind": "direct-term",
+          "weight": 2,
+          "family": "responsibility-blame",
+          "ambiguity": null,
+          "conversationalAlternatives": []
+        },
+        {
+          "signal": "mai e vina mea",
+          "kind": "colloquial-phrase",
+          "weight": 5,
+          "family": "responsibility-blame",
+          "ambiguity": null,
+          "conversationalAlternatives": []
+        },
+        {
+          "signal": "pot fi tras la raspundere",
+          "kind": "colloquial-phrase",
+          "weight": 5,
+          "family": "responsibility-blame",
+          "ambiguity": null,
+          "conversationalAlternatives": []
+        },
+        {
+          "signal": "este vina mea",
+          "kind": "colloquial-phrase",
+          "weight": 5,
+          "family": "responsibility-blame",
+          "ambiguity": null,
+          "conversationalAlternatives": []
+        }
+      ]
+    },
+    "deontology": {
+      "label": "Etica datoriei",
+      "academicType": "familie de teorii etice normative",
+      "signals": [
+        {
+          "signal": "datorie",
+          "kind": "direct-term",
+          "weight": 3,
+          "family": "duty-obligation",
+          "ambiguity": null,
+          "conversationalAlternatives": []
+        },
+        {
+          "signal": "obligatie",
+          "kind": "direct-term",
+          "weight": 3,
+          "family": "duty-obligation",
+          "ambiguity": null,
+          "conversationalAlternatives": []
+        },
+        {
+          "signal": "obligatoriu",
+          "kind": "direct-term",
+          "weight": 3,
+          "family": "duty-obligation",
+          "ambiguity": null,
+          "conversationalAlternatives": []
+        },
+        {
+          "signal": "cerinta",
+          "kind": "direct-term",
+          "weight": 3,
+          "family": "duty-obligation",
+          "ambiguity": null,
+          "conversationalAlternatives": []
+        },
+        {
+          "signal": "trebuie sa",
+          "kind": "colloquial-phrase",
+          "weight": 5,
+          "family": "duty-obligation",
+          "ambiguity": null,
+          "conversationalAlternatives": []
+        },
+        {
+          "signal": "sunt dator sa",
+          "kind": "colloquial-phrase",
+          "weight": 5,
+          "family": "duty-obligation",
+          "ambiguity": null,
+          "conversationalAlternatives": []
+        },
+        {
+          "signal": "permisiune",
+          "kind": "direct-term",
+          "weight": 3,
+          "family": "permission-prohibition",
+          "ambiguity": null,
+          "conversationalAlternatives": []
+        },
+        {
+          "signal": "permis",
+          "kind": "direct-term",
+          "weight": 3,
+          "family": "permission-prohibition",
+          "ambiguity": null,
+          "conversationalAlternatives": []
+        },
+        {
+          "signal": "interzis",
+          "kind": "direct-term",
+          "weight": 3,
+          "family": "permission-prohibition",
+          "ambiguity": null,
+          "conversationalAlternatives": []
+        },
+        {
+          "signal": "interdictie",
+          "kind": "direct-term",
+          "weight": 3,
+          "family": "permission-prohibition",
+          "ambiguity": null,
+          "conversationalAlternatives": []
+        },
+        {
+          "signal": "am voie sa",
+          "kind": "colloquial-phrase",
+          "weight": 5,
+          "family": "permission-prohibition",
+          "ambiguity": null,
+          "conversationalAlternatives": []
+        },
+        {
+          "signal": "este interzis sa",
+          "kind": "colloquial-phrase",
+          "weight": 5,
+          "family": "permission-prohibition",
+          "ambiguity": null,
+          "conversationalAlternatives": []
+        },
+        {
+          "signal": "regula",
+          "kind": "direct-term",
+          "weight": 1,
+          "family": "rule-norm",
+          "ambiguity": "poate fi morala, juridica, sociala sau pur procedurala",
+          "conversationalAlternatives": []
+        },
+        {
+          "signal": "norma",
+          "kind": "direct-term",
+          "weight": 3,
+          "family": "rule-norm",
+          "ambiguity": null,
+          "conversationalAlternatives": []
+        },
+        {
+          "signal": "principiu",
+          "kind": "direct-term",
+          "weight": 3,
+          "family": "rule-norm",
+          "ambiguity": null,
+          "conversationalAlternatives": []
+        },
+        {
+          "signal": "corect",
+          "kind": "direct-term",
+          "weight": 1,
+          "family": "rule-norm",
+          "ambiguity": "poate insemna adevarat, exact sau moralmente just",
+          "conversationalAlternatives": []
+        },
+        {
+          "signal": "gresit",
+          "kind": "direct-term",
+          "weight": 3,
+          "family": "rule-norm",
+          "ambiguity": null,
+          "conversationalAlternatives": []
+        },
+        {
+          "signal": "pot incalca regula",
+          "kind": "colloquial-phrase",
+          "weight": 5,
+          "family": "rule-norm",
+          "ambiguity": null,
+          "conversationalAlternatives": []
+        },
+        {
+          "signal": "este gresit chiar daca",
+          "kind": "colloquial-phrase",
+          "weight": 5,
+          "family": "rule-norm",
+          "ambiguity": null,
+          "conversationalAlternatives": []
+        },
+        {
+          "signal": "intentie",
+          "kind": "direct-term",
+          "weight": 2,
+          "family": "intention-agent",
+          "ambiguity": null,
+          "conversationalAlternatives": []
+        },
+        {
+          "signal": "agent",
+          "kind": "direct-term",
+          "weight": 2,
+          "family": "intention-agent",
+          "ambiguity": null,
+          "conversationalAlternatives": []
+        },
+        {
+          "signal": "actiune",
+          "kind": "direct-term",
+          "weight": 2,
+          "family": "intention-agent",
+          "ambiguity": null,
+          "conversationalAlternatives": []
+        },
+        {
+          "signal": "respect",
+          "kind": "direct-term",
+          "weight": 2,
+          "family": "intention-agent",
+          "ambiguity": null,
+          "conversationalAlternatives": []
+        },
+        {
+          "signal": "conteaza ce am intentionat",
+          "kind": "colloquial-phrase",
+          "weight": 5,
+          "family": "intention-agent",
+          "ambiguity": null,
+          "conversationalAlternatives": []
+        }
+      ]
+    },
+    "consequentialism": {
+      "label": "Etica consecintelor",
+      "academicType": "familie de teorii etice normative",
+      "signals": [
+        {
+          "signal": "consecinta",
+          "kind": "direct-term",
+          "weight": 3,
+          "family": "consequence-result",
+          "ambiguity": null,
+          "conversationalAlternatives": []
+        },
+        {
+          "signal": "rezultat",
+          "kind": "direct-term",
+          "weight": 3,
+          "family": "consequence-result",
+          "ambiguity": null,
+          "conversationalAlternatives": []
+        },
+        {
+          "signal": "efect",
+          "kind": "direct-term",
+          "weight": 3,
+          "family": "consequence-result",
+          "ambiguity": null,
+          "conversationalAlternatives": []
+        },
+        {
+          "signal": "ce se intampla dupa",
+          "kind": "colloquial-phrase",
+          "weight": 5,
+          "family": "consequence-result",
+          "ambiguity": null,
+          "conversationalAlternatives": []
+        },
+        {
+          "signal": "conteaza rezultatul",
+          "kind": "colloquial-phrase",
+          "weight": 5,
+          "family": "consequence-result",
+          "ambiguity": null,
+          "conversationalAlternatives": []
+        },
+        {
+          "signal": "bine",
+          "kind": "direct-term",
+          "weight": 1,
+          "family": "good-welfare",
+          "ambiguity": "poate descrie o stare personala, sanatatea sau binele moral",
+          "conversationalAlternatives": []
+        },
+        {
+          "signal": "rau",
+          "kind": "direct-term",
+          "weight": 1,
+          "family": "good-welfare",
+          "ambiguity": "poate descrie o stare, un rezultat sau o judecata morala",
+          "conversationalAlternatives": []
+        },
+        {
+          "signal": "bunastare",
+          "kind": "direct-term",
+          "weight": 3,
+          "family": "good-welfare",
+          "ambiguity": null,
+          "conversationalAlternatives": []
+        },
+        {
+          "signal": "beneficiu",
+          "kind": "direct-term",
+          "weight": 3,
+          "family": "good-welfare",
+          "ambiguity": null,
+          "conversationalAlternatives": []
+        },
+        {
+          "signal": "prejudiciu",
+          "kind": "direct-term",
+          "weight": 3,
+          "family": "good-welfare",
+          "ambiguity": null,
+          "conversationalAlternatives": []
+        },
+        {
+          "signal": "face mai mult bine decat rau",
+          "kind": "colloquial-phrase",
+          "weight": 5,
+          "family": "good-welfare",
+          "ambiguity": null,
+          "conversationalAlternatives": []
+        },
+        {
+          "signal": "cine are de suferit",
+          "kind": "colloquial-phrase",
+          "weight": 5,
+          "family": "good-welfare",
+          "ambiguity": null,
+          "conversationalAlternatives": []
+        },
+        {
+          "signal": "maximizare",
+          "kind": "academic-term",
+          "weight": 3,
+          "family": "maximize-utility",
+          "ambiguity": null,
+          "conversationalAlternatives": [
+            "cel mai mult bine posibil",
+            "sa ajute cat mai multi"
+          ]
+        },
+        {
+          "signal": "utilitate",
+          "kind": "academic-term",
+          "weight": 3,
+          "family": "maximize-utility",
+          "ambiguity": null,
+          "conversationalAlternatives": [
+            "la ce ajuta",
+            "ce folos are",
+            "cat bine produce"
+          ]
+        },
+        {
+          "signal": "utilitarism",
+          "kind": "direct-term",
+          "weight": 3,
+          "family": "maximize-utility",
+          "ambiguity": null,
+          "conversationalAlternatives": []
+        },
+        {
+          "signal": "bine net",
+          "kind": "direct-term",
+          "weight": 4,
+          "family": "maximize-utility",
+          "ambiguity": null,
+          "conversationalAlternatives": []
+        },
+        {
+          "signal": "binele cel mai mare",
+          "kind": "colloquial-phrase",
+          "weight": 5,
+          "family": "maximize-utility",
+          "ambiguity": null,
+          "conversationalAlternatives": []
+        },
+        {
+          "signal": "ajuta cei mai multi",
+          "kind": "colloquial-phrase",
+          "weight": 5,
+          "family": "maximize-utility",
+          "ambiguity": null,
+          "conversationalAlternatives": []
+        },
+        {
+          "signal": "cel mai mult bine posibil",
+          "kind": "colloquial-phrase",
+          "weight": 5,
+          "family": "maximize-utility",
+          "ambiguity": null,
+          "conversationalAlternatives": []
+        },
+        {
+          "signal": "sa ajute cat mai multi",
+          "kind": "colloquial-phrase",
+          "weight": 5,
+          "family": "maximize-utility",
+          "ambiguity": null,
+          "conversationalAlternatives": []
+        },
+        {
+          "signal": "la ce ajuta",
+          "kind": "colloquial-phrase",
+          "weight": 5,
+          "family": "maximize-utility",
+          "ambiguity": null,
+          "conversationalAlternatives": []
+        },
+        {
+          "signal": "ce folos are",
+          "kind": "colloquial-phrase",
+          "weight": 5,
+          "family": "maximize-utility",
+          "ambiguity": null,
+          "conversationalAlternatives": []
+        },
+        {
+          "signal": "cat bine produce",
+          "kind": "colloquial-phrase",
+          "weight": 5,
+          "family": "maximize-utility",
+          "ambiguity": null,
+          "conversationalAlternatives": []
+        },
+        {
+          "signal": "placere",
+          "kind": "direct-term",
+          "weight": 2,
+          "family": "pleasure-suffering",
+          "ambiguity": null,
+          "conversationalAlternatives": []
+        },
+        {
+          "signal": "durere",
+          "kind": "direct-term",
+          "weight": 2,
+          "family": "pleasure-suffering",
+          "ambiguity": null,
+          "conversationalAlternatives": []
+        },
+        {
+          "signal": "fericire",
+          "kind": "direct-term",
+          "weight": 2,
+          "family": "pleasure-suffering",
+          "ambiguity": null,
+          "conversationalAlternatives": []
+        },
+        {
+          "signal": "suferinta",
+          "kind": "direct-term",
+          "weight": 2,
+          "family": "pleasure-suffering",
+          "ambiguity": null,
+          "conversationalAlternatives": []
+        },
+        {
+          "signal": "impartialitate",
+          "kind": "academic-term",
+          "weight": 2,
+          "family": "pleasure-suffering",
+          "ambiguity": null,
+          "conversationalAlternatives": [
+            "fara sa favorizez pe cineva",
+            "aceeasi masura pentru toti"
+          ]
+        },
+        {
+          "signal": "cat rau produce",
+          "kind": "colloquial-phrase",
+          "weight": 5,
+          "family": "pleasure-suffering",
+          "ambiguity": null,
+          "conversationalAlternatives": []
+        },
+        {
+          "signal": "e mai bine pentru toti",
+          "kind": "colloquial-phrase",
+          "weight": 5,
+          "family": "pleasure-suffering",
+          "ambiguity": null,
+          "conversationalAlternatives": []
+        },
+        {
+          "signal": "fara sa favorizez pe cineva",
+          "kind": "colloquial-phrase",
+          "weight": 5,
+          "family": "pleasure-suffering",
+          "ambiguity": null,
+          "conversationalAlternatives": []
+        },
+        {
+          "signal": "aceeasi masura pentru toti",
+          "kind": "colloquial-phrase",
+          "weight": 5,
+          "family": "pleasure-suffering",
+          "ambiguity": null,
+          "conversationalAlternatives": []
+        }
+      ]
+    },
+    "virtue_ethics": {
+      "label": "Etica virtutii",
+      "academicType": "familie de teorii etice normative",
+      "signals": [
+        {
+          "signal": "virtute",
+          "kind": "direct-term",
+          "weight": 3,
+          "family": "virtue-character",
+          "ambiguity": null,
+          "conversationalAlternatives": []
+        },
+        {
+          "signal": "caracter",
+          "kind": "direct-term",
+          "weight": 1,
+          "family": "virtue-character",
+          "ambiguity": "poate insemna personalitate, simbol tipografic sau personaj",
+          "conversationalAlternatives": []
+        },
+        {
+          "signal": "trasatura",
+          "kind": "direct-term",
+          "weight": 3,
+          "family": "virtue-character",
+          "ambiguity": null,
+          "conversationalAlternatives": []
+        },
+        {
+          "signal": "viciu",
+          "kind": "direct-term",
+          "weight": 3,
+          "family": "virtue-character",
+          "ambiguity": null,
+          "conversationalAlternatives": []
+        },
+        {
+          "signal": "ce fel de om sunt",
+          "kind": "colloquial-phrase",
+          "weight": 5,
+          "family": "virtue-character",
+          "ambiguity": null,
+          "conversationalAlternatives": []
+        },
+        {
+          "signal": "ce spune asta despre mine",
+          "kind": "colloquial-phrase",
+          "weight": 5,
+          "family": "virtue-character",
+          "ambiguity": null,
+          "conversationalAlternatives": []
+        },
+        {
+          "signal": "intelepciune practica",
+          "kind": "direct-term",
+          "weight": 4,
+          "family": "practical-wisdom",
+          "ambiguity": null,
+          "conversationalAlternatives": []
+        },
+        {
+          "signal": "intelepciune",
+          "kind": "direct-term",
+          "weight": 3,
+          "family": "practical-wisdom",
+          "ambiguity": null,
+          "conversationalAlternatives": []
+        },
+        {
+          "signal": "judecata",
+          "kind": "direct-term",
+          "weight": 3,
+          "family": "practical-wisdom",
+          "ambiguity": null,
+          "conversationalAlternatives": []
+        },
+        {
+          "signal": "experienta",
+          "kind": "direct-term",
+          "weight": 3,
+          "family": "practical-wisdom",
+          "ambiguity": null,
+          "conversationalAlternatives": []
+        },
+        {
+          "signal": "cum stiu ce e potrivit aici",
+          "kind": "colloquial-phrase",
+          "weight": 5,
+          "family": "practical-wisdom",
+          "ambiguity": null,
+          "conversationalAlternatives": []
+        },
+        {
+          "signal": "inflorire umana",
+          "kind": "academic-term",
+          "weight": 4,
+          "family": "flourishing-good-life",
+          "ambiguity": null,
+          "conversationalAlternatives": [
+            "o viata implinita",
+            "sa imi mearga bine ca om"
+          ]
+        },
+        {
+          "signal": "eudaimonia",
+          "kind": "academic-term",
+          "weight": 3,
+          "family": "flourishing-good-life",
+          "ambiguity": null,
+          "conversationalAlternatives": [
+            "o viata buna",
+            "sa traiesc bine",
+            "sa devin un om implinit"
+          ]
+        },
+        {
+          "signal": "fericire",
+          "kind": "direct-term",
+          "weight": 3,
+          "family": "flourishing-good-life",
+          "ambiguity": null,
+          "conversationalAlternatives": []
+        },
+        {
+          "signal": "viata buna",
+          "kind": "direct-term",
+          "weight": 4,
+          "family": "flourishing-good-life",
+          "ambiguity": null,
+          "conversationalAlternatives": []
+        },
+        {
+          "signal": "cum traiesc bine",
+          "kind": "colloquial-phrase",
+          "weight": 5,
+          "family": "flourishing-good-life",
+          "ambiguity": null,
+          "conversationalAlternatives": []
+        },
+        {
+          "signal": "cum devin mai bun",
+          "kind": "colloquial-phrase",
+          "weight": 5,
+          "family": "flourishing-good-life",
+          "ambiguity": null,
+          "conversationalAlternatives": []
+        },
+        {
+          "signal": "o viata implinita",
+          "kind": "colloquial-phrase",
+          "weight": 5,
+          "family": "flourishing-good-life",
+          "ambiguity": null,
+          "conversationalAlternatives": []
+        },
+        {
+          "signal": "sa imi mearga bine ca om",
+          "kind": "colloquial-phrase",
+          "weight": 5,
+          "family": "flourishing-good-life",
+          "ambiguity": null,
+          "conversationalAlternatives": []
+        },
+        {
+          "signal": "o viata buna",
+          "kind": "colloquial-phrase",
+          "weight": 5,
+          "family": "flourishing-good-life",
+          "ambiguity": null,
+          "conversationalAlternatives": []
+        },
+        {
+          "signal": "sa traiesc bine",
+          "kind": "colloquial-phrase",
+          "weight": 5,
+          "family": "flourishing-good-life",
+          "ambiguity": null,
+          "conversationalAlternatives": []
+        },
+        {
+          "signal": "sa devin un om implinit",
+          "kind": "colloquial-phrase",
+          "weight": 5,
+          "family": "flourishing-good-life",
+          "ambiguity": null,
+          "conversationalAlternatives": []
+        },
+        {
+          "signal": "obicei",
+          "kind": "direct-term",
+          "weight": 2,
+          "family": "moral-development",
+          "ambiguity": null,
+          "conversationalAlternatives": []
+        },
+        {
+          "signal": "educatie",
+          "kind": "direct-term",
+          "weight": 2,
+          "family": "moral-development",
+          "ambiguity": null,
+          "conversationalAlternatives": []
+        },
+        {
+          "signal": "dezvoltare",
+          "kind": "direct-term",
+          "weight": 2,
+          "family": "moral-development",
+          "ambiguity": null,
+          "conversationalAlternatives": []
+        },
+        {
+          "signal": "curaj",
+          "kind": "direct-term",
+          "weight": 2,
+          "family": "moral-development",
+          "ambiguity": null,
+          "conversationalAlternatives": []
+        },
+        {
+          "signal": "onestitate",
+          "kind": "direct-term",
+          "weight": 2,
+          "family": "moral-development",
+          "ambiguity": null,
+          "conversationalAlternatives": []
+        },
+        {
+          "signal": "generozitate",
+          "kind": "direct-term",
+          "weight": 2,
+          "family": "moral-development",
+          "ambiguity": null,
+          "conversationalAlternatives": []
+        },
+        {
+          "signal": "compasiune",
+          "kind": "direct-term",
+          "weight": 2,
+          "family": "moral-development",
+          "ambiguity": null,
+          "conversationalAlternatives": []
+        },
+        {
+          "signal": "cum imi schimb caracterul",
+          "kind": "colloquial-phrase",
+          "weight": 5,
+          "family": "moral-development",
+          "ambiguity": null,
+          "conversationalAlternatives": []
+        },
+        {
+          "signal": "este curaj sau inconstienta",
+          "kind": "colloquial-phrase",
+          "weight": 5,
+          "family": "moral-development",
+          "ambiguity": null,
+          "conversationalAlternatives": []
+        }
+      ]
+    },
+    "skepticism_knowledge": {
+      "label": "Scepticism si cunoastere",
+      "academicType": "pozitie si familie de argumente epistemologice",
+      "signals": [
+        {
+          "signal": "cunoastere",
+          "kind": "direct-term",
+          "weight": 3,
+          "family": "knowledge-doubt",
+          "ambiguity": null,
+          "conversationalAlternatives": []
+        },
+        {
+          "signal": "a sti",
+          "kind": "direct-term",
+          "weight": 4,
+          "family": "knowledge-doubt",
+          "ambiguity": null,
+          "conversationalAlternatives": []
+        },
+        {
+          "signal": "scepticism",
+          "kind": "direct-term",
+          "weight": 3,
+          "family": "knowledge-doubt",
+          "ambiguity": null,
+          "conversationalAlternatives": []
+        },
+        {
+          "signal": "sceptic",
+          "kind": "direct-term",
+          "weight": 3,
+          "family": "knowledge-doubt",
+          "ambiguity": null,
+          "conversationalAlternatives": []
+        },
+        {
+          "signal": "indoiala",
+          "kind": "direct-term",
+          "weight": 3,
+          "family": "knowledge-doubt",
+          "ambiguity": null,
+          "conversationalAlternatives": []
+        },
+        {
+          "signal": "de unde stiu",
+          "kind": "colloquial-phrase",
+          "weight": 5,
+          "family": "knowledge-doubt",
+          "ambiguity": null,
+          "conversationalAlternatives": []
+        },
+        {
+          "signal": "daca ma insel",
+          "kind": "colloquial-phrase",
+          "weight": 5,
+          "family": "knowledge-doubt",
+          "ambiguity": null,
+          "conversationalAlternatives": []
+        },
+        {
+          "signal": "justificare",
+          "kind": "academic-term",
+          "weight": 3,
+          "family": "justification-evidence",
+          "ambiguity": null,
+          "conversationalAlternatives": [
+            "am motive sa cred",
+            "pot explica de ce",
+            "pe ce ma bazez"
+          ]
+        },
+        {
+          "signal": "justificat",
+          "kind": "direct-term",
+          "weight": 3,
+          "family": "justification-evidence",
+          "ambiguity": null,
+          "conversationalAlternatives": []
+        },
+        {
+          "signal": "dovada",
+          "kind": "direct-term",
+          "weight": 3,
+          "family": "justification-evidence",
+          "ambiguity": null,
+          "conversationalAlternatives": []
+        },
+        {
+          "signal": "motiv",
+          "kind": "direct-term",
+          "weight": 3,
+          "family": "justification-evidence",
+          "ambiguity": null,
+          "conversationalAlternatives": []
+        },
+        {
+          "signal": "temei",
+          "kind": "academic-term",
+          "weight": 3,
+          "family": "justification-evidence",
+          "ambiguity": null,
+          "conversationalAlternatives": [
+            "pe ce ma bazez",
+            "ce motiv am"
+          ]
+        },
+        {
+          "signal": "ce dovezi am",
+          "kind": "colloquial-phrase",
+          "weight": 5,
+          "family": "justification-evidence",
+          "ambiguity": null,
+          "conversationalAlternatives": []
+        },
+        {
+          "signal": "de ce ar trebui sa cred",
+          "kind": "colloquial-phrase",
+          "weight": 5,
+          "family": "justification-evidence",
+          "ambiguity": null,
+          "conversationalAlternatives": []
+        },
+        {
+          "signal": "am motive sa cred",
+          "kind": "colloquial-phrase",
+          "weight": 5,
+          "family": "justification-evidence",
+          "ambiguity": null,
+          "conversationalAlternatives": []
+        },
+        {
+          "signal": "pot explica de ce",
+          "kind": "colloquial-phrase",
+          "weight": 5,
+          "family": "justification-evidence",
+          "ambiguity": null,
+          "conversationalAlternatives": []
+        },
+        {
+          "signal": "pe ce ma bazez",
+          "kind": "colloquial-phrase",
+          "weight": 5,
+          "family": "justification-evidence",
+          "ambiguity": null,
+          "conversationalAlternatives": []
+        },
+        {
+          "signal": "ce motiv am",
+          "kind": "colloquial-phrase",
+          "weight": 5,
+          "family": "justification-evidence",
+          "ambiguity": null,
+          "conversationalAlternatives": []
+        },
+        {
+          "signal": "credinta",
+          "kind": "direct-term",
+          "weight": 3,
+          "family": "belief-truth",
+          "ambiguity": null,
+          "conversationalAlternatives": []
+        },
+        {
+          "signal": "convingere",
+          "kind": "direct-term",
+          "weight": 3,
+          "family": "belief-truth",
+          "ambiguity": null,
+          "conversationalAlternatives": []
+        },
+        {
+          "signal": "adevar",
+          "kind": "direct-term",
+          "weight": 1,
+          "family": "belief-truth",
+          "ambiguity": "poate fi epistemic, moral sau pur factual",
+          "conversationalAlternatives": []
+        },
+        {
+          "signal": "adevarat",
+          "kind": "direct-term",
+          "weight": 3,
+          "family": "belief-truth",
+          "ambiguity": null,
+          "conversationalAlternatives": []
+        },
+        {
+          "signal": "fals",
+          "kind": "direct-term",
+          "weight": 3,
+          "family": "belief-truth",
+          "ambiguity": null,
+          "conversationalAlternatives": []
+        },
+        {
+          "signal": "propozitie",
+          "kind": "direct-term",
+          "weight": 3,
+          "family": "belief-truth",
+          "ambiguity": null,
+          "conversationalAlternatives": []
+        },
+        {
+          "signal": "faptul ca eu cred il face adevarat",
+          "kind": "colloquial-phrase",
+          "weight": 5,
+          "family": "belief-truth",
+          "ambiguity": null,
+          "conversationalAlternatives": []
+        },
+        {
+          "signal": "suspendarea judecatii",
+          "kind": "academic-term",
+          "weight": 3,
+          "family": "suspension-appearance",
+          "ambiguity": null,
+          "conversationalAlternatives": [
+            "nu ma pronunt inca",
+            "nu stiu ce sa cred",
+            "astept mai multe dovezi"
+          ]
+        },
+        {
+          "signal": "aparenta",
+          "kind": "direct-term",
+          "weight": 2,
+          "family": "suspension-appearance",
+          "ambiguity": null,
+          "conversationalAlternatives": []
+        },
+        {
+          "signal": "perceptie",
+          "kind": "direct-term",
+          "weight": 2,
+          "family": "suspension-appearance",
+          "ambiguity": null,
+          "conversationalAlternatives": []
+        },
+        {
+          "signal": "ipoteza",
+          "kind": "direct-term",
+          "weight": 2,
+          "family": "suspension-appearance",
+          "ambiguity": null,
+          "conversationalAlternatives": []
+        },
+        {
+          "signal": "poate doar mi se pare",
+          "kind": "colloquial-phrase",
+          "weight": 5,
+          "family": "suspension-appearance",
+          "ambiguity": null,
+          "conversationalAlternatives": []
+        },
+        {
+          "signal": "nu pot decide ce sa cred",
+          "kind": "colloquial-phrase",
+          "weight": 5,
+          "family": "suspension-appearance",
+          "ambiguity": null,
+          "conversationalAlternatives": []
+        },
+        {
+          "signal": "nu ma pronunt inca",
+          "kind": "colloquial-phrase",
+          "weight": 5,
+          "family": "suspension-appearance",
+          "ambiguity": null,
+          "conversationalAlternatives": []
+        },
+        {
+          "signal": "nu stiu ce sa cred",
+          "kind": "colloquial-phrase",
+          "weight": 5,
+          "family": "suspension-appearance",
+          "ambiguity": null,
+          "conversationalAlternatives": []
+        },
+        {
+          "signal": "astept mai multe dovezi",
+          "kind": "colloquial-phrase",
+          "weight": 5,
+          "family": "suspension-appearance",
+          "ambiguity": null,
+          "conversationalAlternatives": []
+        }
+      ]
+    },
+    "justice_social_liberty": {
+      "label": "Dreptate si libertate sociala",
+      "academicType": "domeniu de filosofie sociala si politica",
+      "signals": [
+        {
+          "signal": "dreptate",
+          "kind": "direct-term",
+          "weight": 3,
+          "family": "justice-equality",
+          "ambiguity": null,
+          "conversationalAlternatives": []
+        },
+        {
+          "signal": "egalitate",
+          "kind": "direct-term",
+          "weight": 3,
+          "family": "justice-equality",
+          "ambiguity": null,
+          "conversationalAlternatives": []
+        },
+        {
+          "signal": "egal",
+          "kind": "direct-term",
+          "weight": 3,
+          "family": "justice-equality",
+          "ambiguity": null,
+          "conversationalAlternatives": []
+        },
+        {
+          "signal": "echitate",
+          "kind": "academic-term",
+          "weight": 3,
+          "family": "justice-equality",
+          "ambiguity": null,
+          "conversationalAlternatives": [
+            "sa fie corect pentru toti",
+            "sa primeasca fiecare ce merita"
+          ]
+        },
+        {
+          "signal": "corect",
+          "kind": "direct-term",
+          "weight": 1,
+          "family": "justice-equality",
+          "ambiguity": "poate insemna adevarat, exact sau moralmente just",
+          "conversationalAlternatives": []
+        },
+        {
+          "signal": "inegalitate",
+          "kind": "direct-term",
+          "weight": 3,
+          "family": "justice-equality",
+          "ambiguity": null,
+          "conversationalAlternatives": []
+        },
+        {
+          "signal": "este corect ca",
+          "kind": "colloquial-phrase",
+          "weight": 5,
+          "family": "justice-equality",
+          "ambiguity": null,
+          "conversationalAlternatives": []
+        },
+        {
+          "signal": "de ce unii au mai mult",
+          "kind": "colloquial-phrase",
+          "weight": 5,
+          "family": "justice-equality",
+          "ambiguity": null,
+          "conversationalAlternatives": []
+        },
+        {
+          "signal": "sa fie corect pentru toti",
+          "kind": "colloquial-phrase",
+          "weight": 5,
+          "family": "justice-equality",
+          "ambiguity": null,
+          "conversationalAlternatives": []
+        },
+        {
+          "signal": "sa primeasca fiecare ce merita",
+          "kind": "colloquial-phrase",
+          "weight": 5,
+          "family": "justice-equality",
+          "ambiguity": null,
+          "conversationalAlternatives": []
+        },
+        {
+          "signal": "libertate",
+          "kind": "direct-term",
+          "weight": 1,
+          "family": "liberty-constraint",
+          "ambiguity": "poate fi metafizica, politica, juridica sau practica",
+          "conversationalAlternatives": []
+        },
+        {
+          "signal": "constrangere",
+          "kind": "direct-term",
+          "weight": 3,
+          "family": "liberty-constraint",
+          "ambiguity": null,
+          "conversationalAlternatives": []
+        },
+        {
+          "signal": "obstacol",
+          "kind": "direct-term",
+          "weight": 3,
+          "family": "liberty-constraint",
+          "ambiguity": null,
+          "conversationalAlternatives": []
+        },
+        {
+          "signal": "coercitie",
+          "kind": "academic-term",
+          "weight": 3,
+          "family": "liberty-constraint",
+          "ambiguity": null,
+          "conversationalAlternatives": [
+            "sunt fortat",
+            "ma obliga",
+            "nu imi lasa de ales"
+          ]
+        },
+        {
+          "signal": "imi limiteaza libertatea",
+          "kind": "colloquial-phrase",
+          "weight": 5,
+          "family": "liberty-constraint",
+          "ambiguity": null,
+          "conversationalAlternatives": []
+        },
+        {
+          "signal": "sunt fortat de lege",
+          "kind": "colloquial-phrase",
+          "weight": 5,
+          "family": "liberty-constraint",
+          "ambiguity": null,
+          "conversationalAlternatives": []
+        },
+        {
+          "signal": "sunt fortat",
+          "kind": "colloquial-phrase",
+          "weight": 5,
+          "family": "liberty-constraint",
+          "ambiguity": null,
+          "conversationalAlternatives": []
+        },
+        {
+          "signal": "ma obliga",
+          "kind": "colloquial-phrase",
+          "weight": 5,
+          "family": "liberty-constraint",
+          "ambiguity": null,
+          "conversationalAlternatives": []
+        },
+        {
+          "signal": "nu imi lasa de ales",
+          "kind": "colloquial-phrase",
+          "weight": 5,
+          "family": "liberty-constraint",
+          "ambiguity": null,
+          "conversationalAlternatives": []
+        },
+        {
+          "signal": "distributie",
+          "kind": "direct-term",
+          "weight": 3,
+          "family": "distribution-opportunity",
+          "ambiguity": null,
+          "conversationalAlternatives": []
+        },
+        {
+          "signal": "oportunitate",
+          "kind": "direct-term",
+          "weight": 3,
+          "family": "distribution-opportunity",
+          "ambiguity": null,
+          "conversationalAlternatives": []
+        },
+        {
+          "signal": "sansa",
+          "kind": "direct-term",
+          "weight": 3,
+          "family": "distribution-opportunity",
+          "ambiguity": null,
+          "conversationalAlternatives": []
+        },
+        {
+          "signal": "beneficiu",
+          "kind": "direct-term",
+          "weight": 3,
+          "family": "distribution-opportunity",
+          "ambiguity": null,
+          "conversationalAlternatives": []
+        },
+        {
+          "signal": "povara",
+          "kind": "direct-term",
+          "weight": 3,
+          "family": "distribution-opportunity",
+          "ambiguity": null,
+          "conversationalAlternatives": []
+        },
+        {
+          "signal": "avem aceleasi sanse",
+          "kind": "colloquial-phrase",
+          "weight": 5,
+          "family": "distribution-opportunity",
+          "ambiguity": null,
+          "conversationalAlternatives": []
+        },
+        {
+          "signal": "cine ar trebui sa primeasca",
+          "kind": "colloquial-phrase",
+          "weight": 5,
+          "family": "distribution-opportunity",
+          "ambiguity": null,
+          "conversationalAlternatives": []
+        },
+        {
+          "signal": "drept",
+          "kind": "direct-term",
+          "weight": 1,
+          "family": "rights-authority",
+          "ambiguity": "poate fi juridic, moral, directional sau adjectival",
+          "conversationalAlternatives": []
+        },
+        {
+          "signal": "drepturi",
+          "kind": "direct-term",
+          "weight": 2,
+          "family": "rights-authority",
+          "ambiguity": null,
+          "conversationalAlternatives": []
+        },
+        {
+          "signal": "lege",
+          "kind": "direct-term",
+          "weight": 2,
+          "family": "rights-authority",
+          "ambiguity": null,
+          "conversationalAlternatives": []
+        },
+        {
+          "signal": "autoritate",
+          "kind": "direct-term",
+          "weight": 2,
+          "family": "rights-authority",
+          "ambiguity": null,
+          "conversationalAlternatives": []
+        },
+        {
+          "signal": "stat",
+          "kind": "direct-term",
+          "weight": 2,
+          "family": "rights-authority",
+          "ambiguity": null,
+          "conversationalAlternatives": []
+        },
+        {
+          "signal": "institutie",
+          "kind": "direct-term",
+          "weight": 2,
+          "family": "rights-authority",
+          "ambiguity": null,
+          "conversationalAlternatives": []
+        },
+        {
+          "signal": "merit",
+          "kind": "direct-term",
+          "weight": 2,
+          "family": "rights-authority",
+          "ambiguity": null,
+          "conversationalAlternatives": []
+        },
+        {
+          "signal": "de ce trebuie sa respect legea",
+          "kind": "colloquial-phrase",
+          "weight": 5,
+          "family": "rights-authority",
+          "ambiguity": null,
+          "conversationalAlternatives": []
+        },
+        {
+          "signal": "cine are dreptul sa decida",
+          "kind": "colloquial-phrase",
+          "weight": 5,
+          "family": "rights-authority",
+          "ambiguity": null,
+          "conversationalAlternatives": []
+        }
+      ]
+    }
+  },
+  "contextRules": [
+    {
+      "terms": [
+        "sens",
+        "rost"
+      ],
+      "context": [
+        "viata",
+        "existenta",
+        "traiesc",
+        "moarte",
+        "nimic nu conteaza"
+      ],
+      "direction": "existentialism_absurd",
+      "boost": 4
+    },
+    {
+      "terms": [
+        "sens"
+      ],
+      "context": [
+        "cuvant",
+        "propozitie",
+        "definitie",
+        "limbaj"
+      ],
+      "direction": "existentialism_absurd",
+      "penalty": -5
+    },
+    {
+      "terms": [
+        "control"
+      ],
+      "context": [
+        "reactie",
+        "calm",
+        "ma consum",
+        "accept"
+      ],
+      "direction": "stoicism",
+      "boost": 4
+    },
+    {
+      "terms": [
+        "control"
+      ],
+      "context": [
+        "aleg",
+        "fortat",
+        "obligat",
+        "vina"
+      ],
+      "direction": "free_will_determinism",
+      "boost": 4
+    },
+    {
+      "terms": [
+        "libertate",
+        "liber"
+      ],
+      "context": [
+        "aleg",
+        "decizie",
+        "vina",
+        "puteam face altfel"
+      ],
+      "direction": "free_will_determinism",
+      "boost": 4
+    },
+    {
+      "terms": [
+        "libertate",
+        "drept"
+      ],
+      "context": [
+        "stat",
+        "lege",
+        "guvern",
+        "drepturi",
+        "egalitate"
+      ],
+      "direction": "justice_social_liberty",
+      "boost": 4
+    },
+    {
+      "terms": [
+        "bine",
+        "rau"
+      ],
+      "context": [
+        "rezultat",
+        "consecinta",
+        "pentru toti",
+        "mai multi",
+        "suferinta"
+      ],
+      "direction": "consequentialism",
+      "boost": 4
+    },
+    {
+      "terms": [
+        "bine"
+      ],
+      "context": [
+        "ma simt",
+        "sanatate",
+        "sunt bine"
+      ],
+      "direction": "consequentialism",
+      "penalty": -4
+    },
+    {
+      "terms": [
+        "regula",
+        "trebuie",
+        "obligatie"
+      ],
+      "context": [
+        "moral",
+        "permis",
+        "interzis",
+        "promisiune",
+        "datorie"
+      ],
+      "direction": "deontology",
+      "boost": 4
+    },
+    {
+      "terms": [
+        "caracter",
+        "om bun"
+      ],
+      "context": [
+        "devin",
+        "virtute",
+        "obicei",
+        "curaj",
+        "onest"
+      ],
+      "direction": "virtue_ethics",
+      "boost": 4
+    },
+    {
+      "terms": [
+        "adevar",
+        "stiu",
+        "dovada"
+      ],
+      "context": [
+        "ma insel",
+        "pot sti",
+        "cum stiu",
+        "pe ce ma bazez"
+      ],
+      "direction": "skepticism_knowledge",
+      "boost": 4
+    }
+  ]
+}

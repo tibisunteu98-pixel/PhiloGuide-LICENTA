@@ -1,0 +1,67 @@
+<!-- DEVTOOLS: diagrama interna pentru prezentarea arhitecturii SMS. -->
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="1120" viewBox="0 0 1600 1120" role="img" aria-labelledby="title desc">
+  <title id="title">Arborele logic al sistemului de mapare semantica PhiloGuide</title>
+  <desc id="desc">Intrarea utilizatorului este analizata prin patru directii principale: sens, libertate, etica si general. Acestea se ramifica spre opt directii filosofice si criteriile lor de diferentiere.</desc>
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#f7f4ff"/><stop offset="1" stop-color="#eef6ff"/></linearGradient>
+    <filter id="shadow" x="-20%" y="-20%" width="140%" height="140%"><feDropShadow dx="0" dy="5" stdDeviation="7" flood-color="#2d2557" flood-opacity=".13"/></filter>
+    <style>
+      .title{font:700 34px Arial,sans-serif;fill:#211b3d}.subtitle{font:400 17px Arial,sans-serif;fill:#625b78}.root{fill:#2f275f}.rootText{font:700 23px Arial,sans-serif;fill:#fff}.branch{font:700 19px Arial,sans-serif;fill:#fff}.direction{font:700 16px Arial,sans-serif;fill:#292342}.criteria{font:400 13px Arial,sans-serif;fill:#514a65}.line{fill:none;stroke:#aaa2bd;stroke-width:2}.meaning{fill:#6750a4}.freedom{fill:#176b87}.ethics{fill:#9c3f63}.general{fill:#5c6573}.box{fill:#fff;stroke:#ded8ea;stroke-width:1.5}.tagMeaning{fill:#eee8ff}.tagFreedom{fill:#e4f5fa}.tagEthics{fill:#fae8ef}.tagGeneral{fill:#edf0f3}.legend{font:400 13px Arial,sans-serif;fill:#625b78}.small{font:400 12px Arial,sans-serif;fill:#625b78}
+    </style>
+  </defs>
+  <rect width="1600" height="1120" fill="url(#bg)"/>
+  <text x="800" y="52" text-anchor="middle" class="title">Arborele logic SMS — PhiloGuide</text>
+  <text x="800" y="82" text-anchor="middle" class="subtitle">De la formularea colocviala la directie filosofica, concepte si criterii de diferentiere</text>
+
+  <path class="line" d="M800 170V205 M205 205H1395 M205 205V245 M600 205V245 M1000 205V245 M1395 205V245"/>
+  <rect x="620" y="105" width="360" height="65" rx="18" class="root" filter="url(#shadow)"/>
+  <text x="800" y="133" text-anchor="middle" class="rootText">INTREBAREA UTILIZATORULUI</text>
+  <text x="800" y="157" text-anchor="middle" style="font:400 14px Arial,sans-serif;fill:#ded8ff">semnale + context + ponderi + conflicte</text>
+
+  <rect x="45" y="245" width="320" height="60" rx="15" class="meaning" filter="url(#shadow)"/><text x="205" y="281" text-anchor="middle" class="branch">MEANING · sens si existenta</text>
+  <rect x="440" y="245" width="320" height="60" rx="15" class="freedom" filter="url(#shadow)"/><text x="600" y="281" text-anchor="middle" class="branch">FREEDOM · libertate</text>
+  <rect x="840" y="245" width="320" height="60" rx="15" class="ethics" filter="url(#shadow)"/><text x="1000" y="281" text-anchor="middle" class="branch">ETHICS · evaluare morala</text>
+  <rect x="1235" y="245" width="320" height="60" rx="15" class="general" filter="url(#shadow)"/><text x="1395" y="281" text-anchor="middle" class="branch">GENERAL · fallback</text>
+
+  <path class="line" d="M205 305V340 M205 340H205 M205 340V370 M600 305V370 M1000 305V340 M880 340H1120 M880 340V370 M1000 340V370 M1120 340V370 M1395 305V340 M1305 340H1485 M1305 340V370 M1485 340V370"/>
+
+  <rect x="45" y="370" width="320" height="250" rx="16" class="box" filter="url(#shadow)"/>
+  <rect x="65" y="390" width="280" height="38" rx="10" class="tagMeaning"/><text x="205" y="414" text-anchor="middle" class="direction">Existentialism si absurd</text>
+  <text x="72" y="456" class="criteria"><tspan x="72" dy="0">• sens, rost, existenta, absurd</tspan><tspan x="72" dy="25">• „de ce exist?”, „nimic nu conteaza”</tspan><tspan x="72" dy="25">• autenticitate: eu insumi vs asteptari</tspan><tspan x="72" dy="25">• finitudine: moarte, limita vietii</tspan><tspan x="72" dy="25">• exclude sensul lingvistic sau functional</tspan></text>
+  <text x="205" y="595" text-anchor="middle" class="small">Concepte: sens existential · autenticitate · finitudine</text>
+
+  <rect x="440" y="370" width="320" height="250" rx="16" class="box" filter="url(#shadow)"/>
+  <rect x="460" y="390" width="280" height="38" rx="10" class="tagFreedom"/><text x="600" y="414" text-anchor="middle" class="direction">Libertate si determinism</text>
+  <text x="467" y="456" class="criteria"><tspan x="467" dy="0">• „chiar aleg eu?”, „puteam face altfel?”</tspan><tspan x="467" dy="25">• vointa, cauzalitate, educatie, influenta</tspan><tspan x="467" dy="25">• constrangere externa si autonomie</tspan><tspan x="467" dy="25">• legatura cu vina si responsabilitatea</tspan><tspan x="467" dy="25">• contextul politic/juridic reduce scorul</tspan></text>
+  <text x="600" y="595" text-anchor="middle" class="small">Concepte: liber arbitru · constrangere · responsabilitate</text>
+
+  <rect x="785" y="370" width="190" height="250" rx="16" class="box" filter="url(#shadow)"/>
+  <rect x="800" y="390" width="160" height="38" rx="10" class="tagEthics"/><text x="880" y="414" text-anchor="middle" class="direction">Deontologie</text>
+  <text x="802" y="456" class="criteria"><tspan x="802" dy="0">• datorie si reguli</tspan><tspan x="802" dy="25">• permis / interzis</tspan><tspan x="802" dy="25">• promisiuni</tspan><tspan x="802" dy="25">• „trebuie sa...”</tspan><tspan x="802" dy="25">• criteriul actiunii</tspan></text>
+
+  <rect x="905" y="650" width="190" height="250" rx="16" class="box" filter="url(#shadow)"/>
+  <rect x="920" y="670" width="160" height="38" rx="10" class="tagEthics"/><text x="1000" y="694" text-anchor="middle" class="direction">Consecinte</text>
+  <text x="922" y="736" class="criteria"><tspan x="922" dy="0">• rezultate si efecte</tspan><tspan x="922" dy="25">• bine vs suferinta</tspan><tspan x="922" dy="25">• cati sunt ajutati</tspan><tspan x="922" dy="25">• impactul deciziei</tspan><tspan x="922" dy="25">• „mai mult bine”</tspan></text>
+
+  <rect x="1025" y="370" width="190" height="250" rx="16" class="box" filter="url(#shadow)"/>
+  <rect x="1040" y="390" width="160" height="38" rx="10" class="tagEthics"/><text x="1120" y="414" text-anchor="middle" class="direction">Etica virtutii</text>
+  <text x="1042" y="456" class="criteria"><tspan x="1042" dy="0">• caracter si obicei</tspan><tspan x="1042" dy="25">• curaj, onestitate</tspan><tspan x="1042" dy="25">• „ce fel de om devin?”</tspan><tspan x="1042" dy="25">• viata buna</tspan><tspan x="1042" dy="25">• formarea persoanei</tspan></text>
+
+  <rect x="1210" y="370" width="190" height="250" rx="16" class="box" filter="url(#shadow)"/>
+  <rect x="1225" y="390" width="160" height="38" rx="10" class="tagGeneral"/><text x="1305" y="414" text-anchor="middle" class="direction">Stoicism</text>
+  <text x="1227" y="456" class="criteria"><tspan x="1227" dy="0">• ce tine de mine</tspan><tspan x="1227" dy="25">• reactie si judecata</tspan><tspan x="1227" dy="25">• calm si acceptare</tspan><tspan x="1227" dy="25">• control interior</tspan><tspan x="1227" dy="25">• nu constrangere externa</tspan></text>
+
+  <rect x="1390" y="650" width="190" height="250" rx="16" class="box" filter="url(#shadow)"/>
+  <rect x="1405" y="670" width="160" height="38" rx="10" class="tagGeneral"/><text x="1485" y="694" text-anchor="middle" class="direction">Scepticism</text>
+  <text x="1407" y="736" class="criteria"><tspan x="1407" dy="0">• adevar si dovada</tspan><tspan x="1407" dy="25">• „cum stiu?”</tspan><tspan x="1407" dy="25">• posibilitatea erorii</tspan><tspan x="1407" dy="25">• justificarea credintei</tspan><tspan x="1407" dy="25">• suspendarea judecatii</tspan></text>
+
+  <rect x="690" y="650" width="190" height="250" rx="16" class="box" filter="url(#shadow)"/>
+  <rect x="705" y="670" width="160" height="38" rx="10" class="tagEthics"/><text x="785" y="694" text-anchor="middle" class="direction">Dreptate sociala</text>
+  <text x="707" y="736" class="criteria"><tspan x="707" dy="0">• echitate si distributie</tspan><tspan x="707" dy="25">• drepturi si egalitate</tspan><tspan x="707" dy="25">• libertati civile</tspan><tspan x="707" dy="25">• stat si institutii</tspan><tspan x="707" dy="25">• cere criteriu normativ</tspan></text>
+  <path class="line" d="M1000 620V635 M785 635H1485 M785 635V650 M1000 635V650 M1485 635V650"/>
+
+  <rect x="85" y="960" width="1430" height="105" rx="18" fill="#ffffff" stroke="#ded8ea"/>
+  <text x="115" y="993" class="direction">Cum se citeste arborele</text>
+  <text x="115" y="1023" class="legend">Categoria principala ruteaza analiza. Directia filosofica explica mai precis tema. Criteriile diferentiaza sensurile apropiate si activeaza concepte secundare.</text>
+  <text x="115" y="1048" class="legend">„General” nu inseamna automat non-filosofic: include fallback-ul si directiile detectabile care nu au inca o categorie principala proprie in MVP.</text>
+</svg>

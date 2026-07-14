@@ -1,0 +1,46 @@
+export type SourceRef = {
+  id: string;
+  editorialRole: "foundational" | "alternative" | "complementary";
+  title: string;
+  author: string;
+  why: string;
+  originalYear?: string;
+  sourceType?: "primary" | "academic_introduction" | "commentary";
+  descriptionSourceBased?: string;
+  sourceUrl?: string;
+  coverUrl?: string;
+  coverSourceUrl?: string;
+  coverAlt?: string;
+  limitations?: string;
+};
+
+export type AnalysisResponse = {
+  original: string;
+  reformulatedQuestion?: string;
+  translation: string;
+  category: "freedom" | "meaning" | "ethics" | "general";
+  categoryReason: string;
+  confidence: "low" | "medium" | "high";
+  semanticConcepts: string[];
+  semanticConflicts: string[];
+  directionScores: Array<{
+    direction: string;
+    label: string;
+    parentCategory: "freedom" | "meaning" | "ethics" | "general";
+    score: number;
+    evidence: string[];
+  }>;
+  semanticPath: string[];
+  clarificationCandidates: Array<{
+    direction: string;
+    label: string;
+    parentCategory: "freedom" | "meaning" | "ethics" | "general";
+    score: number;
+    question: string;
+  }>;
+  confirmedDirection?: string;
+  intent: "definitional" | "normative" | "practical" | "reflective";
+  intentReason: string;
+  ethicsSubtag?: "deontic" | "consequential" | "virtue" | "general";
+  sources: SourceRef[];
+};

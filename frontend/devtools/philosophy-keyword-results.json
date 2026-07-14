@@ -1,0 +1,3833 @@
+{
+  "generatedAt": "2026-07-11T19:53:15.993Z",
+  "method": "frequency + document frequency + log2 local/background specificity",
+  "sources": [
+    {
+      "direction": "existentialism_absurd",
+      "title": "Existentialism",
+      "authors": "Kevin Aho",
+      "institution": "Stanford Encyclopedia of Philosophy",
+      "version": "current entry, substantive revision 2023",
+      "url": "https://plato.stanford.edu/entries/existentialism/",
+      "accessed": "2026-07-11",
+      "relevance": "libertate, alegere, autenticitate, anxietate, absurd si sens"
+    },
+    {
+      "direction": "stoicism",
+      "title": "Stoicism",
+      "authors": "Jacob Klein and Brad Inwood",
+      "institution": "Stanford Encyclopedia of Philosophy",
+      "version": "Spring 2024 archive",
+      "url": "https://plato.stanford.edu/archives/spr2024/entries/stoicism/",
+      "accessed": "2026-07-11",
+      "relevance": "virtute, ratiune, natura, judecata si emotii"
+    },
+    {
+      "direction": "stoicism",
+      "title": "Stoicism",
+      "authors": "David Sedley",
+      "institution": "Routledge Encyclopedia of Philosophy",
+      "version": "v1, 1998",
+      "url": "https://www.rep.routledge.com/articles/thematic/stoicism/v-1",
+      "accessed": "2026-07-11",
+      "relevance": "sistemul stoic si vocabularul sau etic"
+    },
+    {
+      "direction": "free_will_determinism",
+      "title": "Free Will",
+      "authors": "Timothy O'Connor and Christopher Franklin",
+      "institution": "Stanford Encyclopedia of Philosophy",
+      "version": "Fall 2023 archive",
+      "url": "https://plato.stanford.edu/archives/fall2023/entries/freewill/",
+      "accessed": "2026-07-11",
+      "relevance": "control, alternative, autodeterminare si responsabilitate morala"
+    },
+    {
+      "direction": "free_will_determinism",
+      "title": "Arguments for Incompatibilism",
+      "authors": "Kadri Vihvelin",
+      "institution": "Stanford Encyclopedia of Philosophy",
+      "version": "current entry, revision 2022",
+      "url": "https://plato.stanford.edu/entries/incompatibilism-arguments/",
+      "accessed": "2026-07-11",
+      "relevance": "determinism, posibilitatea de a proceda altfel si vina"
+    },
+    {
+      "direction": "deontology",
+      "title": "Deontological Ethics",
+      "authors": "Larry Alexander and Michael Moore",
+      "institution": "Stanford Encyclopedia of Philosophy",
+      "version": "current entry, revision 2024",
+      "url": "https://plato.stanford.edu/entries/ethics-deontological/",
+      "accessed": "2026-07-11",
+      "relevance": "obligatii, interdictii, permisiuni si norme"
+    },
+    {
+      "direction": "consequentialism",
+      "title": "Consequentialism",
+      "authors": "Walter Sinnott-Armstrong",
+      "institution": "Stanford Encyclopedia of Philosophy",
+      "version": "Spring 2023 archive",
+      "url": "https://plato.stanford.edu/archives/spr2023/entries/consequentialism/",
+      "accessed": "2026-07-11",
+      "relevance": "rezultate, bine net, maximizare si utilitarism"
+    },
+    {
+      "direction": "virtue_ethics",
+      "title": "Virtue Ethics",
+      "authors": "Rosalind Hursthouse and Glen Pettigrove",
+      "institution": "Stanford Encyclopedia of Philosophy",
+      "version": "Spring 2021 archive",
+      "url": "https://plato.stanford.edu/archives/spr2021/entries/ethics-virtue/",
+      "accessed": "2026-07-11",
+      "relevance": "caracter, virtuti, intelepciune practica si inflorire"
+    },
+    {
+      "direction": "skepticism_knowledge",
+      "title": "Skepticism",
+      "authors": "Peter Klein",
+      "institution": "Stanford Encyclopedia of Philosophy",
+      "version": "current entry, revision 2026",
+      "url": "https://plato.stanford.edu/entries/skepticism/",
+      "accessed": "2026-07-11",
+      "relevance": "cunoastere, justificare, indoiala si suspendarea judecatii"
+    },
+    {
+      "direction": "justice_social_liberty",
+      "title": "Distributive Justice",
+      "authors": "Julian Lamont and Christi Favor",
+      "institution": "Stanford Encyclopedia of Philosophy",
+      "version": "current entry",
+      "url": "https://plato.stanford.edu/entries/justice-distributive/",
+      "accessed": "2026-07-11",
+      "relevance": "egalitate, bunuri, poveri, oportunitati si merit"
+    },
+    {
+      "direction": "justice_social_liberty",
+      "title": "Positive and Negative Liberty",
+      "authors": "Ian Carter",
+      "institution": "Stanford Encyclopedia of Philosophy",
+      "version": "Spring 2024 archive",
+      "url": "https://plato.stanford.edu/archives/spr2024/entries/liberty-positive-negative/",
+      "accessed": "2026-07-11",
+      "relevance": "libertate, constrangeri, obstacole si autodeterminare"
+    }
+  ],
+  "directions": {
+    "existentialism_absurd": {
+      "label": "Existentialism si absurd",
+      "academicType": "curent filosofic + problema inrudita",
+      "wordCount": 7799,
+      "documents": 1,
+      "rawRanked": [
+        {
+          "term": "sartre",
+          "frequency": 44,
+          "documentFrequency": 1,
+          "specificity": 8.984
+        },
+        {
+          "term": "existentialism",
+          "frequency": 40,
+          "documentFrequency": 1,
+          "specificity": 8.847
+        },
+        {
+          "term": "beauvoir",
+          "frequency": 31,
+          "documentFrequency": 1,
+          "specificity": 8.479
+        },
+        {
+          "term": "kierkegaard",
+          "frequency": 29,
+          "documentFrequency": 1,
+          "specificity": 8.383
+        },
+        {
+          "term": "existentialist",
+          "frequency": 23,
+          "documentFrequency": 1,
+          "specificity": 7.917
+        },
+        {
+          "term": "heidegger",
+          "frequency": 45,
+          "documentFrequency": 1,
+          "specificity": 7.886
+        },
+        {
+          "term": "authenticity",
+          "frequency": 21,
+          "documentFrequency": 1,
+          "specificity": 7.786
+        },
+        {
+          "term": "anxiety",
+          "frequency": 18,
+          "documentFrequency": 1,
+          "specificity": 7.564
+        },
+        {
+          "term": "meanings",
+          "frequency": 16,
+          "documentFrequency": 1,
+          "specificity": 7.525
+        },
+        {
+          "term": "existentialists",
+          "frequency": 15,
+          "documentFrequency": 1,
+          "specificity": 7.432
+        },
+        {
+          "term": "merleau-ponty",
+          "frequency": 14,
+          "documentFrequency": 1,
+          "specificity": 7.332
+        },
+        {
+          "term": "detachment",
+          "frequency": 12,
+          "documentFrequency": 1,
+          "specificity": 7.11
+        },
+        {
+          "term": "being-in-the-world",
+          "frequency": 12,
+          "documentFrequency": 1,
+          "specificity": 7.11
+        },
+        {
+          "term": "facticity",
+          "frequency": 12,
+          "documentFrequency": 1,
+          "specificity": 7.11
+        },
+        {
+          "term": "situated",
+          "frequency": 11,
+          "documentFrequency": 1,
+          "specificity": 6.853
+        },
+        {
+          "term": "nihilism",
+          "frequency": 10,
+          "documentFrequency": 1,
+          "specificity": 6.847
+        },
+        {
+          "term": "transcendence",
+          "frequency": 10,
+          "documentFrequency": 1,
+          "specificity": 6.847
+        },
+        {
+          "term": "sect",
+          "frequency": 10,
+          "documentFrequency": 1,
+          "specificity": 6.716
+        },
+        {
+          "term": "self-deception",
+          "frequency": 9,
+          "documentFrequency": 1,
+          "specificity": 6.564
+        },
+        {
+          "term": "dostoevsky",
+          "frequency": 8,
+          "documentFrequency": 1,
+          "specificity": 6.525
+        },
+        {
+          "term": "embodiment",
+          "frequency": 8,
+          "documentFrequency": 1,
+          "specificity": 6.525
+        },
+        {
+          "term": "dasein",
+          "frequency": 8,
+          "documentFrequency": 1,
+          "specificity": 6.525
+        },
+        {
+          "term": "writes",
+          "frequency": 17,
+          "documentFrequency": 1,
+          "specificity": 6.481
+        },
+        {
+          "term": "phenomenology",
+          "frequency": 24,
+          "documentFrequency": 1,
+          "specificity": 6.394
+        },
+        {
+          "term": "lived",
+          "frequency": 8,
+          "documentFrequency": 1,
+          "specificity": 6.394
+        },
+        {
+          "term": "camus",
+          "frequency": 7,
+          "documentFrequency": 1,
+          "specificity": 6.332
+        },
+        {
+          "term": "buber",
+          "frequency": 7,
+          "documentFrequency": 1,
+          "specificity": 6.332
+        },
+        {
+          "term": "standpoint",
+          "frequency": 7,
+          "documentFrequency": 1,
+          "specificity": 6.332
+        },
+        {
+          "term": "precedes",
+          "frequency": 7,
+          "documentFrequency": 1,
+          "specificity": 6.332
+        },
+        {
+          "term": "aho",
+          "frequency": 7,
+          "documentFrequency": 1,
+          "specificity": 6.332
+        },
+        {
+          "term": "underground",
+          "frequency": 7,
+          "documentFrequency": 1,
+          "specificity": 6.332
+        },
+        {
+          "term": "moods",
+          "frequency": 7,
+          "documentFrequency": 1,
+          "specificity": 6.201
+        },
+        {
+          "term": "narrative",
+          "frequency": 7,
+          "documentFrequency": 1,
+          "specificity": 6.201
+        },
+        {
+          "term": "embodied",
+          "frequency": 7,
+          "documentFrequency": 1,
+          "specificity": 6.201
+        },
+        {
+          "term": "invariably",
+          "frequency": 7,
+          "documentFrequency": 1,
+          "specificity": 6.201
+        },
+        {
+          "term": "relational",
+          "frequency": 7,
+          "documentFrequency": 1,
+          "specificity": 6.201
+        },
+        {
+          "term": "confront",
+          "frequency": 6,
+          "documentFrequency": 1,
+          "specificity": 6.11
+        },
+        {
+          "term": "marcel",
+          "frequency": 6,
+          "documentFrequency": 1,
+          "specificity": 6.11
+        },
+        {
+          "term": "jaspers",
+          "frequency": 6,
+          "documentFrequency": 1,
+          "specificity": 6.11
+        },
+        {
+          "term": "meaning-giving",
+          "frequency": 6,
+          "documentFrequency": 1,
+          "specificity": 6.11
+        }
+      ],
+      "corpusPhrases": [
+        {
+          "phrase": "free will",
+          "frequency": 1
+        },
+        {
+          "phrase": "human flourishing",
+          "frequency": 1
+        }
+      ],
+      "filteredFamilies": [
+        {
+          "concept": "freedom-choice",
+          "english": [
+            "freedom",
+            "choice",
+            "choices",
+            "commitment",
+            "responsibility"
+          ],
+          "romanian": [
+            "libertate",
+            "alegere",
+            "angajament",
+            "responsabilitate"
+          ],
+          "colloquial": [
+            "eu aleg cine devin",
+            "alegerile mele ma definesc"
+          ],
+          "role": "secondary",
+          "frequency": 112,
+          "variants": [
+            {
+              "variant": "freedom",
+              "frequency": 75
+            },
+            {
+              "variant": "choice",
+              "frequency": 9
+            },
+            {
+              "variant": "choices",
+              "frequency": 17
+            },
+            {
+              "variant": "commitment",
+              "frequency": 4
+            },
+            {
+              "variant": "responsibility",
+              "frequency": 7
+            }
+          ]
+        },
+        {
+          "concept": "existence",
+          "english": [
+            "existence",
+            "existential",
+            "human condition"
+          ],
+          "romanian": [
+            "existenta",
+            "existential",
+            "conditie umana"
+          ],
+          "colloquial": [
+            "de ce exist",
+            "pentru ce traiesc"
+          ],
+          "role": "primary",
+          "frequency": 87,
+          "variants": [
+            {
+              "variant": "existence",
+              "frequency": 61
+            },
+            {
+              "variant": "existential",
+              "frequency": 13
+            },
+            {
+              "variant": "human condition",
+              "frequency": 13
+            }
+          ]
+        },
+        {
+          "concept": "authenticity",
+          "english": [
+            "authenticity",
+            "authentic",
+            "inauthenticity",
+            "self-deception",
+            "bad faith"
+          ],
+          "romanian": [
+            "autenticitate",
+            "autentic",
+            "neautentic",
+            "autoamagire"
+          ],
+          "colloquial": [
+            "nu traiesc viata mea",
+            "ma prefac",
+            "fac ce asteapta ceilalti"
+          ],
+          "role": "primary",
+          "frequency": 54,
+          "variants": [
+            {
+              "variant": "authenticity",
+              "frequency": 21
+            },
+            {
+              "variant": "authentic",
+              "frequency": 15
+            },
+            {
+              "variant": "inauthenticity",
+              "frequency": 4
+            },
+            {
+              "variant": "self-deception",
+              "frequency": 9
+            },
+            {
+              "variant": "bad faith",
+              "frequency": 5
+            }
+          ]
+        },
+        {
+          "concept": "finitude-anxiety",
+          "english": [
+            "death",
+            "finitude",
+            "anxiety",
+            "anguish",
+            "absurd",
+            "alienation",
+            "nothingness"
+          ],
+          "romanian": [
+            "moarte",
+            "finitudine",
+            "anxietate",
+            "angoasa",
+            "absurd",
+            "alienare",
+            "neant"
+          ],
+          "colloquial": [
+            "oricum o sa mor",
+            "ma simt strain de viata mea"
+          ],
+          "role": "secondary",
+          "frequency": 41,
+          "variants": [
+            {
+              "variant": "death",
+              "frequency": 11
+            },
+            {
+              "variant": "finitude",
+              "frequency": 3
+            },
+            {
+              "variant": "anxiety",
+              "frequency": 19
+            },
+            {
+              "variant": "absurd",
+              "frequency": 4
+            },
+            {
+              "variant": "alienation",
+              "frequency": 1
+            },
+            {
+              "variant": "nothingness",
+              "frequency": 3
+            }
+          ]
+        },
+        {
+          "concept": "meaning",
+          "english": [
+            "meaning",
+            "meaningful",
+            "meaningless",
+            "meaninglessness"
+          ],
+          "romanian": [
+            "sens",
+            "rost",
+            "semnificatie",
+            "lipsit de sens"
+          ],
+          "colloquial": [
+            "ce rost are",
+            "nimic nu conteaza",
+            "la ce bun"
+          ],
+          "role": "primary",
+          "frequency": 35,
+          "variants": [
+            {
+              "variant": "meaning",
+              "frequency": 29
+            },
+            {
+              "variant": "meaningful",
+              "frequency": 2
+            },
+            {
+              "variant": "meaningless",
+              "frequency": 2
+            },
+            {
+              "variant": "meaninglessness",
+              "frequency": 2
+            }
+          ]
+        }
+      ]
+    },
+    "stoicism": {
+      "label": "Stoicism",
+      "academicType": "scoala filosofica elenistica",
+      "wordCount": 11329,
+      "documents": 2,
+      "rawRanked": [
+        {
+          "term": "stoic",
+          "frequency": 177,
+          "documentFrequency": 2,
+          "specificity": 8.674
+        },
+        {
+          "term": "stoicism",
+          "frequency": 46,
+          "documentFrequency": 2,
+          "specificity": 8.51
+        },
+        {
+          "term": "diogenes",
+          "frequency": 43,
+          "documentFrequency": 1,
+          "specificity": 8.412
+        },
+        {
+          "term": "laertius",
+          "frequency": 38,
+          "documentFrequency": 1,
+          "specificity": 8.234
+        },
+        {
+          "term": "cicero",
+          "frequency": 37,
+          "documentFrequency": 1,
+          "specificity": 8.001
+        },
+        {
+          "term": "impressions",
+          "frequency": 31,
+          "documentFrequency": 2,
+          "specificity": 7.94
+        },
+        {
+          "term": "impression",
+          "frequency": 35,
+          "documentFrequency": 2,
+          "specificity": 7.921
+        },
+        {
+          "term": "zeno",
+          "frequency": 29,
+          "documentFrequency": 2,
+          "specificity": 7.844
+        },
+        {
+          "term": "assent",
+          "frequency": 32,
+          "documentFrequency": 1,
+          "specificity": 7.791
+        },
+        {
+          "term": "stobaeus",
+          "frequency": 26,
+          "documentFrequency": 1,
+          "specificity": 7.687
+        },
+        {
+          "term": "indifferents",
+          "frequency": 24,
+          "documentFrequency": 2,
+          "specificity": 7.571
+        },
+        {
+          "term": "inwood",
+          "frequency": 24,
+          "documentFrequency": 2,
+          "specificity": 7.571
+        },
+        {
+          "term": "hellenistic",
+          "frequency": 27,
+          "documentFrequency": 2,
+          "specificity": 7.546
+        },
+        {
+          "term": "seneca",
+          "frequency": 23,
+          "documentFrequency": 2,
+          "specificity": 7.51
+        },
+        {
+          "term": "pneuma",
+          "frequency": 23,
+          "documentFrequency": 2,
+          "specificity": 7.51
+        },
+        {
+          "term": "sedley",
+          "frequency": 19,
+          "documentFrequency": 2,
+          "specificity": 7.234
+        },
+        {
+          "term": "sextus",
+          "frequency": 21,
+          "documentFrequency": 1,
+          "specificity": 7.184
+        },
+        {
+          "term": "stoics",
+          "frequency": 139,
+          "documentFrequency": 2,
+          "specificity": 7.103
+        },
+        {
+          "term": "lekta",
+          "frequency": 17,
+          "documentFrequency": 1,
+          "specificity": 7.074
+        },
+        {
+          "term": "grammar",
+          "frequency": 16,
+          "documentFrequency": 2,
+          "specificity": 6.986
+        },
+        {
+          "term": "ecirc",
+          "frequency": 35,
+          "documentFrequency": 1,
+          "specificity": 6.921
+        },
+        {
+          "term": "non-rational",
+          "frequency": 15,
+          "documentFrequency": 1,
+          "specificity": 6.893
+        },
+        {
+          "term": "zeus",
+          "frequency": 14,
+          "documentFrequency": 1,
+          "specificity": 6.793
+        },
+        {
+          "term": "chrysippus",
+          "frequency": 30,
+          "documentFrequency": 2,
+          "specificity": 6.698
+        },
+        {
+          "term": "cosmos",
+          "frequency": 15,
+          "documentFrequency": 1,
+          "specificity": 6.698
+        },
+        {
+          "term": "plutarch",
+          "frequency": 13,
+          "documentFrequency": 1,
+          "specificity": 6.687
+        },
+        {
+          "term": "indifferent",
+          "frequency": 14,
+          "documentFrequency": 2,
+          "specificity": 6.599
+        },
+        {
+          "term": "cosmic",
+          "frequency": 12,
+          "documentFrequency": 2,
+          "specificity": 6.571
+        },
+        {
+          "term": "incorporeal",
+          "frequency": 11,
+          "documentFrequency": 1,
+          "specificity": 6.446
+        },
+        {
+          "term": "school",
+          "frequency": 24,
+          "documentFrequency": 2,
+          "specificity": 6.376
+        },
+        {
+          "term": "stoa",
+          "frequency": 10,
+          "documentFrequency": 1,
+          "specificity": 6.308
+        },
+        {
+          "term": "telos",
+          "frequency": 10,
+          "documentFrequency": 1,
+          "specificity": 6.308
+        },
+        {
+          "term": "bce",
+          "frequency": 10,
+          "documentFrequency": 1,
+          "specificity": 6.308
+        },
+        {
+          "term": "shogry",
+          "frequency": 10,
+          "documentFrequency": 1,
+          "specificity": 6.308
+        },
+        {
+          "term": "cognition",
+          "frequency": 22,
+          "documentFrequency": 1,
+          "specificity": 6.251
+        },
+        {
+          "term": "epictetus",
+          "frequency": 11,
+          "documentFrequency": 2,
+          "specificity": 6.251
+        },
+        {
+          "term": "fire",
+          "frequency": 11,
+          "documentFrequency": 2,
+          "specificity": 6.251
+        },
+        {
+          "term": "oikei",
+          "frequency": 9,
+          "documentFrequency": 2,
+          "specificity": 6.156
+        },
+        {
+          "term": "sis",
+          "frequency": 9,
+          "documentFrequency": 2,
+          "specificity": 6.156
+        },
+        {
+          "term": "posidonius",
+          "frequency": 9,
+          "documentFrequency": 2,
+          "specificity": 6.156
+        }
+      ],
+      "corpusPhrases": [
+        {
+          "phrase": "moral responsibility",
+          "frequency": 3
+        },
+        {
+          "phrase": "do otherwise",
+          "frequency": 2
+        },
+        {
+          "phrase": "free will",
+          "frequency": 1
+        },
+        {
+          "phrase": "human flourishing",
+          "frequency": 1
+        },
+        {
+          "phrase": "suspension of judgment",
+          "frequency": 1
+        }
+      ],
+      "filteredFamilies": [
+        {
+          "concept": "judgment-impression",
+          "english": [
+            "judgment",
+            "judgments",
+            "impression",
+            "impressions",
+            "assent"
+          ],
+          "romanian": [
+            "judecata",
+            "impresie",
+            "asentiment",
+            "interpretare"
+          ],
+          "colloquial": [
+            "nu faptul ma tulbura ci cum il vad"
+          ],
+          "role": "primary",
+          "frequency": 107,
+          "variants": [
+            {
+              "variant": "judgment",
+              "frequency": 4
+            },
+            {
+              "variant": "judgments",
+              "frequency": 5
+            },
+            {
+              "variant": "impression",
+              "frequency": 35
+            },
+            {
+              "variant": "impressions",
+              "frequency": 31
+            },
+            {
+              "variant": "assent",
+              "frequency": 32
+            }
+          ]
+        },
+        {
+          "concept": "nature-fate",
+          "english": [
+            "nature",
+            "natural",
+            "fate",
+            "cosmic",
+            "providential"
+          ],
+          "romanian": [
+            "natura",
+            "natural",
+            "destin",
+            "ordine"
+          ],
+          "colloquial": [
+            "nu pot schimba ce s-a intamplat"
+          ],
+          "role": "secondary",
+          "frequency": 87,
+          "variants": [
+            {
+              "variant": "nature",
+              "frequency": 53
+            },
+            {
+              "variant": "natural",
+              "frequency": 14
+            },
+            {
+              "variant": "fate",
+              "frequency": 4
+            },
+            {
+              "variant": "cosmic",
+              "frequency": 12
+            },
+            {
+              "variant": "providential",
+              "frequency": 4
+            }
+          ]
+        },
+        {
+          "concept": "virtue-reason",
+          "english": [
+            "virtue",
+            "virtues",
+            "reason",
+            "rationality",
+            "wisdom"
+          ],
+          "romanian": [
+            "virtute",
+            "ratiune",
+            "rational",
+            "intelepciune"
+          ],
+          "colloquial": [
+            "sa fac ce tine de mine",
+            "sa judec limpede"
+          ],
+          "role": "primary",
+          "frequency": 84,
+          "variants": [
+            {
+              "variant": "virtue",
+              "frequency": 38
+            },
+            {
+              "variant": "virtues",
+              "frequency": 2
+            },
+            {
+              "variant": "reason",
+              "frequency": 31
+            },
+            {
+              "variant": "rationality",
+              "frequency": 8
+            },
+            {
+              "variant": "wisdom",
+              "frequency": 5
+            }
+          ]
+        },
+        {
+          "concept": "emotion-control",
+          "english": [
+            "emotion",
+            "emotions",
+            "passion",
+            "passions",
+            "control",
+            "indifferent",
+            "indifferents"
+          ],
+          "romanian": [
+            "emotie",
+            "pasiune",
+            "control",
+            "indiferent"
+          ],
+          "colloquial": [
+            "de ce ma consum",
+            "cum imi controlez reactia",
+            "cum raman calm"
+          ],
+          "role": "secondary",
+          "frequency": 71,
+          "variants": [
+            {
+              "variant": "emotion",
+              "frequency": 4
+            },
+            {
+              "variant": "emotions",
+              "frequency": 4
+            },
+            {
+              "variant": "passion",
+              "frequency": 9
+            },
+            {
+              "variant": "passions",
+              "frequency": 15
+            },
+            {
+              "variant": "control",
+              "frequency": 1
+            },
+            {
+              "variant": "indifferent",
+              "frequency": 14
+            },
+            {
+              "variant": "indifferents",
+              "frequency": 24
+            }
+          ]
+        }
+      ]
+    },
+    "free_will_determinism": {
+      "label": "Libertate si determinism",
+      "academicType": "problema metafizica si morala",
+      "wordCount": 24847,
+      "documents": 2,
+      "rawRanked": [
+        {
+          "term": "deterministic",
+          "frequency": 63,
+          "documentFrequency": 2,
+          "specificity": 7.83
+        },
+        {
+          "term": "fischer",
+          "frequency": 62,
+          "documentFrequency": 2,
+          "specificity": 7.807
+        },
+        {
+          "term": "inwagen",
+          "frequency": 61,
+          "documentFrequency": 2,
+          "specificity": 7.784
+        },
+        {
+          "term": "incompatibilism",
+          "frequency": 56,
+          "documentFrequency": 2,
+          "specificity": 7.66
+        },
+        {
+          "term": "compatibilist",
+          "frequency": 75,
+          "documentFrequency": 2,
+          "specificity": 7.614
+        },
+        {
+          "term": "compatibilists",
+          "frequency": 48,
+          "documentFrequency": 2,
+          "specificity": 7.438
+        },
+        {
+          "term": "incompatibilist",
+          "frequency": 41,
+          "documentFrequency": 2,
+          "specificity": 7.211
+        },
+        {
+          "term": "ernie",
+          "frequency": 36,
+          "documentFrequency": 2,
+          "specificity": 7.023
+        },
+        {
+          "term": "sourcehood",
+          "frequency": 33,
+          "documentFrequency": 2,
+          "specificity": 6.897
+        },
+        {
+          "term": "mele",
+          "frequency": 31,
+          "documentFrequency": 2,
+          "specificity": 6.807
+        },
+        {
+          "term": "counterfactuals",
+          "frequency": 31,
+          "documentFrequency": 1,
+          "specificity": 6.807
+        },
+        {
+          "term": "kane",
+          "frequency": 29,
+          "documentFrequency": 2,
+          "specificity": 6.711
+        },
+        {
+          "term": "pereboom",
+          "frequency": 40,
+          "documentFrequency": 2,
+          "specificity": 6.707
+        },
+        {
+          "term": "vihvelin",
+          "frequency": 28,
+          "documentFrequency": 2,
+          "specificity": 6.66
+        },
+        {
+          "term": "frankfurt-style",
+          "frequency": 28,
+          "documentFrequency": 2,
+          "specificity": 6.66
+        },
+        {
+          "term": "mckenna",
+          "frequency": 27,
+          "documentFrequency": 2,
+          "specificity": 6.608
+        },
+        {
+          "term": "connor",
+          "frequency": 25,
+          "documentFrequency": 2,
+          "specificity": 6.497
+        },
+        {
+          "term": "mathbf",
+          "frequency": 25,
+          "documentFrequency": 1,
+          "specificity": 6.497
+        },
+        {
+          "term": "incompatibilists",
+          "frequency": 23,
+          "documentFrequency": 2,
+          "specificity": 6.377
+        },
+        {
+          "term": "agent-causal",
+          "frequency": 22,
+          "documentFrequency": 2,
+          "specificity": 6.313
+        },
+        {
+          "term": "deery",
+          "frequency": 22,
+          "documentFrequency": 2,
+          "specificity": 6.313
+        },
+        {
+          "term": "clarke",
+          "frequency": 29,
+          "documentFrequency": 2,
+          "specificity": 6.244
+        },
+        {
+          "term": "determinism",
+          "frequency": 239,
+          "documentFrequency": 2,
+          "specificity": 6.116
+        },
+        {
+          "term": "strawson",
+          "frequency": 19,
+          "documentFrequency": 2,
+          "specificity": 6.101
+        },
+        {
+          "term": "nondeterministic",
+          "frequency": 19,
+          "documentFrequency": 2,
+          "specificity": 6.101
+        },
+        {
+          "term": "ravizza",
+          "frequency": 19,
+          "documentFrequency": 2,
+          "specificity": 6.101
+        },
+        {
+          "term": "widerker",
+          "frequency": 18,
+          "documentFrequency": 2,
+          "specificity": 6.023
+        },
+        {
+          "term": "event-causal",
+          "frequency": 18,
+          "documentFrequency": 1,
+          "specificity": 6.023
+        },
+        {
+          "term": "bert",
+          "frequency": 18,
+          "documentFrequency": 1,
+          "specificity": 6.023
+        },
+        {
+          "term": "beta",
+          "frequency": 18,
+          "documentFrequency": 1,
+          "specificity": 6.023
+        },
+        {
+          "term": "box",
+          "frequency": 18,
+          "documentFrequency": 1,
+          "specificity": 6.023
+        },
+        {
+          "term": "frankfurt",
+          "frequency": 48,
+          "documentFrequency": 2,
+          "specificity": 5.971
+        },
+        {
+          "term": "campbell",
+          "frequency": 17,
+          "documentFrequency": 2,
+          "specificity": 5.941
+        },
+        {
+          "term": "franklin",
+          "frequency": 17,
+          "documentFrequency": 2,
+          "specificity": 5.941
+        },
+        {
+          "term": "luke",
+          "frequency": 17,
+          "documentFrequency": 1,
+          "specificity": 5.941
+        },
+        {
+          "term": "zygote",
+          "frequency": 17,
+          "documentFrequency": 2,
+          "specificity": 5.941
+        },
+        {
+          "term": "mechanism",
+          "frequency": 21,
+          "documentFrequency": 1,
+          "specificity": 5.778
+        },
+        {
+          "term": "supset",
+          "frequency": 15,
+          "documentFrequency": 1,
+          "specificity": 5.76
+        },
+        {
+          "term": "jones",
+          "frequency": 59,
+          "documentFrequency": 2,
+          "specificity": 5.683
+        },
+        {
+          "term": "vote",
+          "frequency": 14,
+          "documentFrequency": 2,
+          "specificity": 5.66
+        }
+      ],
+      "corpusPhrases": [
+        {
+          "phrase": "free will",
+          "frequency": 386
+        },
+        {
+          "phrase": "moral responsibility",
+          "frequency": 131
+        },
+        {
+          "phrase": "do otherwise",
+          "frequency": 129
+        }
+      ],
+      "filteredFamilies": [
+        {
+          "concept": "free-will",
+          "english": [
+            "free will",
+            "freedom",
+            "free action",
+            "self-determination",
+            "sourcehood"
+          ],
+          "romanian": [
+            "liber arbitru",
+            "libertate",
+            "actiune libera",
+            "autodeterminare"
+          ],
+          "colloquial": [
+            "chiar aleg eu",
+            "depinde de mine"
+          ],
+          "role": "primary",
+          "frequency": 678,
+          "variants": [
+            {
+              "variant": "free will",
+              "frequency": 386
+            },
+            {
+              "variant": "freedom",
+              "frequency": 216
+            },
+            {
+              "variant": "free action",
+              "frequency": 7
+            },
+            {
+              "variant": "self-determination",
+              "frequency": 36
+            },
+            {
+              "variant": "sourcehood",
+              "frequency": 33
+            }
+          ]
+        },
+        {
+          "concept": "determinism-causation",
+          "english": [
+            "determinism",
+            "deterministic",
+            "causation",
+            "cause",
+            "causes",
+            "necessity"
+          ],
+          "romanian": [
+            "determinism",
+            "cauza",
+            "cauzalitate",
+            "necesitate"
+          ],
+          "colloquial": [
+            "tot ce fac are o cauza",
+            "era inevitabil"
+          ],
+          "role": "primary",
+          "frequency": 544,
+          "variants": [
+            {
+              "variant": "determinism",
+              "frequency": 242
+            },
+            {
+              "variant": "deterministic",
+              "frequency": 72
+            },
+            {
+              "variant": "causation",
+              "frequency": 92
+            },
+            {
+              "variant": "cause",
+              "frequency": 63
+            },
+            {
+              "variant": "causes",
+              "frequency": 45
+            },
+            {
+              "variant": "necessity",
+              "frequency": 30
+            }
+          ]
+        },
+        {
+          "concept": "alternatives-control",
+          "english": [
+            "alternative",
+            "alternatives",
+            "ability",
+            "control",
+            "do otherwise",
+            "choice",
+            "choices"
+          ],
+          "romanian": [
+            "alternativa",
+            "posibilitate",
+            "control",
+            "alegere"
+          ],
+          "colloquial": [
+            "puteam face altfel",
+            "nu am avut de ales"
+          ],
+          "role": "primary",
+          "frequency": 536,
+          "variants": [
+            {
+              "variant": "alternative",
+              "frequency": 35
+            },
+            {
+              "variant": "alternatives",
+              "frequency": 16
+            },
+            {
+              "variant": "ability",
+              "frequency": 136
+            },
+            {
+              "variant": "control",
+              "frequency": 74
+            },
+            {
+              "variant": "do otherwise",
+              "frequency": 129
+            },
+            {
+              "variant": "choice",
+              "frequency": 72
+            },
+            {
+              "variant": "choices",
+              "frequency": 74
+            }
+          ]
+        },
+        {
+          "concept": "responsibility-blame",
+          "english": [
+            "moral responsibility",
+            "responsibility",
+            "blame",
+            "praise",
+            "accountability",
+            "desert"
+          ],
+          "romanian": [
+            "responsabilitate morala",
+            "vina",
+            "lauda",
+            "raspundere",
+            "merit"
+          ],
+          "colloquial": [
+            "mai e vina mea",
+            "pot fi tras la raspundere"
+          ],
+          "role": "secondary",
+          "frequency": 363,
+          "variants": [
+            {
+              "variant": "moral responsibility",
+              "frequency": 131
+            },
+            {
+              "variant": "responsibility",
+              "frequency": 186
+            },
+            {
+              "variant": "blame",
+              "frequency": 27
+            },
+            {
+              "variant": "praise",
+              "frequency": 8
+            },
+            {
+              "variant": "accountability",
+              "frequency": 4
+            },
+            {
+              "variant": "desert",
+              "frequency": 7
+            }
+          ]
+        }
+      ]
+    },
+    "deontology": {
+      "label": "Etica datoriei",
+      "academicType": "familie de teorii etice normative",
+      "wordCount": 7591,
+      "documents": 1,
+      "rawRanked": [
+        {
+          "term": "trolley",
+          "frequency": 41,
+          "documentFrequency": 1,
+          "specificity": 8.794
+        },
+        {
+          "term": "patient-centered",
+          "frequency": 26,
+          "documentFrequency": 1,
+          "specificity": 8.264
+        },
+        {
+          "term": "agent-centered",
+          "frequency": 40,
+          "documentFrequency": 1,
+          "specificity": 7.758
+        },
+        {
+          "term": "intention",
+          "frequency": 20,
+          "documentFrequency": 1,
+          "specificity": 7.758
+        },
+        {
+          "term": "deontologist",
+          "frequency": 20,
+          "documentFrequency": 1,
+          "specificity": 7.758
+        },
+        {
+          "term": "prima",
+          "frequency": 17,
+          "documentFrequency": 1,
+          "specificity": 7.524
+        },
+        {
+          "term": "facie",
+          "frequency": 17,
+          "documentFrequency": 1,
+          "specificity": 7.524
+        },
+        {
+          "term": "hurd",
+          "frequency": 14,
+          "documentFrequency": 1,
+          "specificity": 7.371
+        },
+        {
+          "term": "deontology",
+          "frequency": 97,
+          "documentFrequency": 1,
+          "specificity": 7.229
+        },
+        {
+          "term": "deontological",
+          "frequency": 94,
+          "documentFrequency": 1,
+          "specificity": 7.184
+        },
+        {
+          "term": "permissible",
+          "frequency": 10,
+          "documentFrequency": 1,
+          "specificity": 6.758
+        },
+        {
+          "term": "intending",
+          "frequency": 10,
+          "documentFrequency": 1,
+          "specificity": 6.758
+        },
+        {
+          "term": "all-out",
+          "frequency": 9,
+          "documentFrequency": 1,
+          "specificity": 6.734
+        },
+        {
+          "term": "kamm",
+          "frequency": 9,
+          "documentFrequency": 1,
+          "specificity": 6.734
+        },
+        {
+          "term": "duties",
+          "frequency": 38,
+          "documentFrequency": 1,
+          "specificity": 6.684
+        },
+        {
+          "term": "contractualist",
+          "frequency": 9,
+          "documentFrequency": 1,
+          "specificity": 6.606
+        },
+        {
+          "term": "seemingly",
+          "frequency": 9,
+          "documentFrequency": 1,
+          "specificity": 6.606
+        },
+        {
+          "term": "fat",
+          "frequency": 9,
+          "documentFrequency": 1,
+          "specificity": 6.606
+        },
+        {
+          "term": "wrongs",
+          "frequency": 8,
+          "documentFrequency": 1,
+          "specificity": 6.564
+        },
+        {
+          "term": "innocent",
+          "frequency": 17,
+          "documentFrequency": 1,
+          "specificity": 6.524
+        },
+        {
+          "term": "permissions",
+          "frequency": 8,
+          "documentFrequency": 1,
+          "specificity": 6.436
+        },
+        {
+          "term": "trapped",
+          "frequency": 7,
+          "documentFrequency": 1,
+          "specificity": 6.371
+        },
+        {
+          "term": "obligated",
+          "frequency": 7,
+          "documentFrequency": 1,
+          "specificity": 6.371
+        },
+        {
+          "term": "advantages",
+          "frequency": 7,
+          "documentFrequency": 1,
+          "specificity": 6.244
+        },
+        {
+          "term": "saved",
+          "frequency": 7,
+          "documentFrequency": 1,
+          "specificity": 6.244
+        },
+        {
+          "term": "innocents",
+          "frequency": 6,
+          "documentFrequency": 1,
+          "specificity": 6.149
+        },
+        {
+          "term": "thousand",
+          "frequency": 6,
+          "documentFrequency": 1,
+          "specificity": 6.149
+        },
+        {
+          "term": "categorically",
+          "frequency": 6,
+          "documentFrequency": 1,
+          "specificity": 6.021
+        },
+        {
+          "term": "switch",
+          "frequency": 6,
+          "documentFrequency": 1,
+          "specificity": 6.021
+        },
+        {
+          "term": "kantian",
+          "frequency": 6,
+          "documentFrequency": 1,
+          "specificity": 6.021
+        },
+        {
+          "term": "threshold",
+          "frequency": 29,
+          "documentFrequency": 1,
+          "specificity": 5.972
+        },
+        {
+          "term": "evils",
+          "frequency": 5,
+          "documentFrequency": 1,
+          "specificity": 5.886
+        },
+        {
+          "term": "causings",
+          "frequency": 5,
+          "documentFrequency": 1,
+          "specificity": 5.886
+        },
+        {
+          "term": "baby",
+          "frequency": 5,
+          "documentFrequency": 1,
+          "specificity": 5.886
+        },
+        {
+          "term": "workman",
+          "frequency": 5,
+          "documentFrequency": 1,
+          "specificity": 5.886
+        },
+        {
+          "term": "workmen",
+          "frequency": 5,
+          "documentFrequency": 1,
+          "specificity": 5.886
+        },
+        {
+          "term": "katz",
+          "frequency": 5,
+          "documentFrequency": 1,
+          "specificity": 5.886
+        },
+        {
+          "term": "culpability",
+          "frequency": 5,
+          "documentFrequency": 1,
+          "specificity": 5.886
+        },
+        {
+          "term": "permission",
+          "frequency": 5,
+          "documentFrequency": 1,
+          "specificity": 5.758
+        },
+        {
+          "term": "centered",
+          "frequency": 5,
+          "documentFrequency": 1,
+          "specificity": 5.758
+        }
+      ],
+      "corpusPhrases": [
+        {
+          "phrase": "good consequences",
+          "frequency": 14
+        }
+      ],
+      "filteredFamilies": [
+        {
+          "concept": "intention-agent",
+          "english": [
+            "intention",
+            "intentions",
+            "agent",
+            "action",
+            "actions",
+            "respect"
+          ],
+          "romanian": [
+            "intentie",
+            "agent",
+            "actiune",
+            "respect"
+          ],
+          "colloquial": [
+            "conteaza ce am intentionat"
+          ],
+          "role": "secondary",
+          "frequency": 188,
+          "variants": [
+            {
+              "variant": "intention",
+              "frequency": 23
+            },
+            {
+              "variant": "intentions",
+              "frequency": 10
+            },
+            {
+              "variant": "agent",
+              "frequency": 100
+            },
+            {
+              "variant": "action",
+              "frequency": 28
+            },
+            {
+              "variant": "actions",
+              "frequency": 24
+            },
+            {
+              "variant": "respect",
+              "frequency": 3
+            }
+          ]
+        },
+        {
+          "concept": "duty-obligation",
+          "english": [
+            "duty",
+            "duties",
+            "obligation",
+            "obligations",
+            "required",
+            "requirement"
+          ],
+          "romanian": [
+            "datorie",
+            "obligatie",
+            "obligatoriu",
+            "cerinta"
+          ],
+          "colloquial": [
+            "trebuie sa",
+            "sunt dator sa"
+          ],
+          "role": "primary",
+          "frequency": 122,
+          "variants": [
+            {
+              "variant": "duty",
+              "frequency": 36
+            },
+            {
+              "variant": "duties",
+              "frequency": 38
+            },
+            {
+              "variant": "obligation",
+              "frequency": 20
+            },
+            {
+              "variant": "obligations",
+              "frequency": 24
+            },
+            {
+              "variant": "required",
+              "frequency": 3
+            },
+            {
+              "variant": "requirement",
+              "frequency": 1
+            }
+          ]
+        },
+        {
+          "concept": "rule-norm",
+          "english": [
+            "rule",
+            "rules",
+            "norm",
+            "norms",
+            "principle",
+            "principles",
+            "right",
+            "wrong"
+          ],
+          "romanian": [
+            "regula",
+            "norma",
+            "principiu",
+            "corect",
+            "gresit"
+          ],
+          "colloquial": [
+            "pot incalca regula",
+            "este gresit chiar daca"
+          ],
+          "role": "primary",
+          "frequency": 113,
+          "variants": [
+            {
+              "variant": "rule",
+              "frequency": 5
+            },
+            {
+              "variant": "rules",
+              "frequency": 10
+            },
+            {
+              "variant": "norm",
+              "frequency": 9
+            },
+            {
+              "variant": "norms",
+              "frequency": 31
+            },
+            {
+              "variant": "principle",
+              "frequency": 7
+            },
+            {
+              "variant": "principles",
+              "frequency": 5
+            },
+            {
+              "variant": "right",
+              "frequency": 27
+            },
+            {
+              "variant": "wrong",
+              "frequency": 19
+            }
+          ]
+        },
+        {
+          "concept": "permission-prohibition",
+          "english": [
+            "permission",
+            "permitted",
+            "permissible",
+            "forbidden",
+            "prohibition"
+          ],
+          "romanian": [
+            "permisiune",
+            "permis",
+            "interzis",
+            "interdictie"
+          ],
+          "colloquial": [
+            "am voie sa",
+            "este interzis sa"
+          ],
+          "role": "primary",
+          "frequency": 39,
+          "variants": [
+            {
+              "variant": "permission",
+              "frequency": 5
+            },
+            {
+              "variant": "permitted",
+              "frequency": 8
+            },
+            {
+              "variant": "permissible",
+              "frequency": 10
+            },
+            {
+              "variant": "forbidden",
+              "frequency": 12
+            },
+            {
+              "variant": "prohibition",
+              "frequency": 4
+            }
+          ]
+        }
+      ]
+    },
+    "consequentialism": {
+      "label": "Etica consecintelor",
+      "academicType": "familie de teorii etice normative",
+      "wordCount": 7108,
+      "documents": 1,
+      "rawRanked": [
+        {
+          "term": "hedonism",
+          "frequency": 20,
+          "documentFrequency": 1,
+          "specificity": 7.981
+        },
+        {
+          "term": "sidgwick",
+          "frequency": 9,
+          "documentFrequency": 1,
+          "specificity": 6.829
+        },
+        {
+          "term": "foreseen",
+          "frequency": 9,
+          "documentFrequency": 1,
+          "specificity": 6.829
+        },
+        {
+          "term": "donor",
+          "frequency": 9,
+          "documentFrequency": 1,
+          "specificity": 6.829
+        },
+        {
+          "term": "foreseeable",
+          "frequency": 9,
+          "documentFrequency": 1,
+          "specificity": 6.71
+        },
+        {
+          "term": "procedure",
+          "frequency": 9,
+          "documentFrequency": 1,
+          "specificity": 6.71
+        },
+        {
+          "term": "hedonists",
+          "frequency": 7,
+          "documentFrequency": 1,
+          "specificity": 6.466
+        },
+        {
+          "term": "singer",
+          "frequency": 7,
+          "documentFrequency": 1,
+          "specificity": 6.466
+        },
+        {
+          "term": "calculate",
+          "frequency": 7,
+          "documentFrequency": 1,
+          "specificity": 6.347
+        },
+        {
+          "term": "utilities",
+          "frequency": 7,
+          "documentFrequency": 1,
+          "specificity": 6.347
+        },
+        {
+          "term": "hedonistic",
+          "frequency": 6,
+          "documentFrequency": 1,
+          "specificity": 6.244
+        },
+        {
+          "term": "observer",
+          "frequency": 6,
+          "documentFrequency": 1,
+          "specificity": 6.244
+        },
+        {
+          "term": "bob",
+          "frequency": 6,
+          "documentFrequency": 1,
+          "specificity": 6.244
+        },
+        {
+          "term": "knives",
+          "frequency": 6,
+          "documentFrequency": 1,
+          "specificity": 6.244
+        },
+        {
+          "term": "hooker",
+          "frequency": 6,
+          "documentFrequency": 1,
+          "specificity": 6.244
+        },
+        {
+          "term": "machine",
+          "frequency": 12,
+          "documentFrequency": 1,
+          "specificity": 6.125
+        },
+        {
+          "term": "agent-neutrality",
+          "frequency": 5,
+          "documentFrequency": 1,
+          "specificity": 5.981
+        },
+        {
+          "term": "nobody",
+          "frequency": 5,
+          "documentFrequency": 1,
+          "specificity": 5.981
+        },
+        {
+          "term": "railton",
+          "frequency": 5,
+          "documentFrequency": 1,
+          "specificity": 5.981
+        },
+        {
+          "term": "promises",
+          "frequency": 5,
+          "documentFrequency": 1,
+          "specificity": 5.981
+        },
+        {
+          "term": "chap",
+          "frequency": 5,
+          "documentFrequency": 1,
+          "specificity": 5.981
+        },
+        {
+          "term": "alice",
+          "frequency": 5,
+          "documentFrequency": 1,
+          "specificity": 5.981
+        },
+        {
+          "term": "bus",
+          "frequency": 5,
+          "documentFrequency": 1,
+          "specificity": 5.981
+        },
+        {
+          "term": "shoes",
+          "frequency": 5,
+          "documentFrequency": 1,
+          "specificity": 5.981
+        },
+        {
+          "term": "opponents",
+          "frequency": 10,
+          "documentFrequency": 1,
+          "specificity": 5.862
+        },
+        {
+          "term": "smaller",
+          "frequency": 5,
+          "documentFrequency": 1,
+          "specificity": 5.862
+        },
+        {
+          "term": "friendship",
+          "frequency": 5,
+          "documentFrequency": 1,
+          "specificity": 5.862
+        },
+        {
+          "term": "doctors",
+          "frequency": 5,
+          "documentFrequency": 1,
+          "specificity": 5.862
+        },
+        {
+          "term": "classic",
+          "frequency": 28,
+          "documentFrequency": 1,
+          "specificity": 5.762
+        },
+        {
+          "term": "maximizes",
+          "frequency": 9,
+          "documentFrequency": 1,
+          "specificity": 5.71
+        },
+        {
+          "term": "consequentialisms",
+          "frequency": 4,
+          "documentFrequency": 1,
+          "specificity": 5.659
+        },
+        {
+          "term": "agent-relativity",
+          "frequency": 4,
+          "documentFrequency": 1,
+          "specificity": 5.659
+        },
+        {
+          "term": "disvalue",
+          "frequency": 4,
+          "documentFrequency": 1,
+          "specificity": 5.659
+        },
+        {
+          "term": "contraceptives",
+          "frequency": 4,
+          "documentFrequency": 1,
+          "specificity": 5.659
+        },
+        {
+          "term": "procedures",
+          "frequency": 4,
+          "documentFrequency": 1,
+          "specificity": 5.659
+        },
+        {
+          "term": "hare",
+          "frequency": 4,
+          "documentFrequency": 1,
+          "specificity": 5.659
+        },
+        {
+          "term": "meat",
+          "frequency": 4,
+          "documentFrequency": 1,
+          "specificity": 5.659
+        },
+        {
+          "term": "rotten",
+          "frequency": 4,
+          "documentFrequency": 1,
+          "specificity": 5.659
+        },
+        {
+          "term": "unger",
+          "frequency": 4,
+          "documentFrequency": 1,
+          "specificity": 5.659
+        },
+        {
+          "term": "jamieson",
+          "frequency": 4,
+          "documentFrequency": 1,
+          "specificity": 5.659
+        }
+      ],
+      "corpusPhrases": [
+        {
+          "phrase": "moral obligation",
+          "frequency": 1
+        },
+        {
+          "phrase": "good consequences",
+          "frequency": 1
+        }
+      ],
+      "filteredFamilies": [
+        {
+          "concept": "maximize-utility",
+          "english": [
+            "maximize",
+            "maximizes",
+            "maximizing",
+            "utility",
+            "utilitarianism",
+            "net good"
+          ],
+          "romanian": [
+            "maximizare",
+            "utilitate",
+            "utilitarism",
+            "bine net"
+          ],
+          "colloquial": [
+            "binele cel mai mare",
+            "ajuta cei mai multi"
+          ],
+          "role": "primary",
+          "frequency": 174,
+          "variants": [
+            {
+              "variant": "maximize",
+              "frequency": 25
+            },
+            {
+              "variant": "maximizes",
+              "frequency": 9
+            },
+            {
+              "variant": "maximizing",
+              "frequency": 4
+            },
+            {
+              "variant": "utility",
+              "frequency": 45
+            },
+            {
+              "variant": "utilitarianism",
+              "frequency": 86
+            },
+            {
+              "variant": "net good",
+              "frequency": 5
+            }
+          ]
+        },
+        {
+          "concept": "consequence-result",
+          "english": [
+            "consequence",
+            "consequences",
+            "outcome",
+            "outcomes",
+            "result",
+            "results",
+            "effect",
+            "effects"
+          ],
+          "romanian": [
+            "consecinta",
+            "rezultat",
+            "efect"
+          ],
+          "colloquial": [
+            "ce se intampla dupa",
+            "conteaza rezultatul"
+          ],
+          "role": "primary",
+          "frequency": 117,
+          "variants": [
+            {
+              "variant": "consequence",
+              "frequency": 6
+            },
+            {
+              "variant": "consequences",
+              "frequency": 90
+            },
+            {
+              "variant": "outcome",
+              "frequency": 6
+            },
+            {
+              "variant": "result",
+              "frequency": 5
+            },
+            {
+              "variant": "results",
+              "frequency": 6
+            },
+            {
+              "variant": "effect",
+              "frequency": 1
+            },
+            {
+              "variant": "effects",
+              "frequency": 3
+            }
+          ]
+        },
+        {
+          "concept": "good-welfare",
+          "english": [
+            "good",
+            "bad",
+            "welfare",
+            "well-being",
+            "benefit",
+            "harm"
+          ],
+          "romanian": [
+            "bine",
+            "rau",
+            "bunastare",
+            "beneficiu",
+            "prejudiciu"
+          ],
+          "colloquial": [
+            "face mai mult bine decat rau",
+            "cine are de suferit"
+          ],
+          "role": "primary",
+          "frequency": 90,
+          "variants": [
+            {
+              "variant": "good",
+              "frequency": 61
+            },
+            {
+              "variant": "bad",
+              "frequency": 13
+            },
+            {
+              "variant": "welfare",
+              "frequency": 8
+            },
+            {
+              "variant": "well-being",
+              "frequency": 3
+            },
+            {
+              "variant": "harm",
+              "frequency": 5
+            }
+          ]
+        },
+        {
+          "concept": "pleasure-suffering",
+          "english": [
+            "pleasure",
+            "pain",
+            "happiness",
+            "suffering",
+            "impartial",
+            "impartiality"
+          ],
+          "romanian": [
+            "placere",
+            "durere",
+            "fericire",
+            "suferinta",
+            "impartialitate"
+          ],
+          "colloquial": [
+            "cat rau produce",
+            "e mai bine pentru toti"
+          ],
+          "role": "secondary",
+          "frequency": 60,
+          "variants": [
+            {
+              "variant": "pleasure",
+              "frequency": 32
+            },
+            {
+              "variant": "pain",
+              "frequency": 18
+            },
+            {
+              "variant": "happiness",
+              "frequency": 8
+            },
+            {
+              "variant": "impartiality",
+              "frequency": 2
+            }
+          ]
+        }
+      ]
+    },
+    "virtue_ethics": {
+      "label": "Etica virtutii",
+      "academicType": "familie de teorii etice normative",
+      "wordCount": 7259,
+      "documents": 1,
+      "rawRanked": [
+        {
+          "term": "eudaimonia",
+          "frequency": 26,
+          "documentFrequency": 1,
+          "specificity": 8.207
+        },
+        {
+          "term": "ethicists",
+          "frequency": 20,
+          "documentFrequency": 1,
+          "specificity": 7.95
+        },
+        {
+          "term": "agent-based",
+          "frequency": 17,
+          "documentFrequency": 1,
+          "specificity": 7.716
+        },
+        {
+          "term": "honest",
+          "frequency": 17,
+          "documentFrequency": 1,
+          "specificity": 7.716
+        },
+        {
+          "term": "target-centered",
+          "frequency": 12,
+          "documentFrequency": 1,
+          "specificity": 7.213
+        },
+        {
+          "term": "traits",
+          "frequency": 13,
+          "documentFrequency": 1,
+          "specificity": 7.207
+        },
+        {
+          "term": "vices",
+          "frequency": 13,
+          "documentFrequency": 1,
+          "specificity": 7.207
+        },
+        {
+          "term": "hursthouse",
+          "frequency": 10,
+          "documentFrequency": 1,
+          "specificity": 6.95
+        },
+        {
+          "term": "honesty",
+          "frequency": 9,
+          "documentFrequency": 1,
+          "specificity": 6.798
+        },
+        {
+          "term": "generosity",
+          "frequency": 9,
+          "documentFrequency": 1,
+          "specificity": 6.798
+        },
+        {
+          "term": "virtues",
+          "frequency": 91,
+          "documentFrequency": 1,
+          "specificity": 6.693
+        },
+        {
+          "term": "exemplarist",
+          "frequency": 8,
+          "documentFrequency": 1,
+          "specificity": 6.628
+        },
+        {
+          "term": "pettigrove",
+          "frequency": 8,
+          "documentFrequency": 1,
+          "specificity": 6.628
+        },
+        {
+          "term": "besser-jones",
+          "frequency": 8,
+          "documentFrequency": 1,
+          "specificity": 6.628
+        },
+        {
+          "term": "ethicist",
+          "frequency": 7,
+          "documentFrequency": 1,
+          "specificity": 6.436
+        },
+        {
+          "term": "swanton",
+          "frequency": 7,
+          "documentFrequency": 1,
+          "specificity": 6.436
+        },
+        {
+          "term": "possessor",
+          "frequency": 7,
+          "documentFrequency": 1,
+          "specificity": 6.436
+        },
+        {
+          "term": "exemplars",
+          "frequency": 7,
+          "documentFrequency": 1,
+          "specificity": 6.436
+        },
+        {
+          "term": "hooft",
+          "frequency": 7,
+          "documentFrequency": 1,
+          "specificity": 6.436
+        },
+        {
+          "term": "platonistic",
+          "frequency": 6,
+          "documentFrequency": 1,
+          "specificity": 6.213
+        },
+        {
+          "term": "dishonest",
+          "frequency": 6,
+          "documentFrequency": 1,
+          "specificity": 6.213
+        },
+        {
+          "term": "nice",
+          "frequency": 6,
+          "documentFrequency": 1,
+          "specificity": 6.092
+        },
+        {
+          "term": "adolescents",
+          "frequency": 5,
+          "documentFrequency": 1,
+          "specificity": 5.95
+        },
+        {
+          "term": "eudaimon",
+          "frequency": 5,
+          "documentFrequency": 1,
+          "specificity": 5.95
+        },
+        {
+          "term": "normativity",
+          "frequency": 5,
+          "documentFrequency": 1,
+          "specificity": 5.95
+        },
+        {
+          "term": "situationist",
+          "frequency": 5,
+          "documentFrequency": 1,
+          "specificity": 5.95
+        },
+        {
+          "term": "admirable",
+          "frequency": 5,
+          "documentFrequency": 1,
+          "specificity": 5.829
+        },
+        {
+          "term": "compassion",
+          "frequency": 5,
+          "documentFrequency": 1,
+          "specificity": 5.829
+        },
+        {
+          "term": "reckless",
+          "frequency": 4,
+          "documentFrequency": 1,
+          "specificity": 5.628
+        },
+        {
+          "term": "recognise",
+          "frequency": 4,
+          "documentFrequency": 1,
+          "specificity": 5.628
+        },
+        {
+          "term": "culpable",
+          "frequency": 4,
+          "documentFrequency": 1,
+          "specificity": 5.628
+        },
+        {
+          "term": "all-knowing",
+          "frequency": 4,
+          "documentFrequency": 1,
+          "specificity": 5.628
+        },
+        {
+          "term": "relativism",
+          "frequency": 4,
+          "documentFrequency": 1,
+          "specificity": 5.628
+        },
+        {
+          "term": "cardinal",
+          "frequency": 4,
+          "documentFrequency": 1,
+          "specificity": 5.628
+        },
+        {
+          "term": "adams",
+          "frequency": 17,
+          "documentFrequency": 1,
+          "specificity": 5.594
+        },
+        {
+          "term": "kamtekar",
+          "frequency": 4,
+          "documentFrequency": 1,
+          "specificity": 5.507
+        },
+        {
+          "term": "snow",
+          "frequency": 4,
+          "documentFrequency": 1,
+          "specificity": 5.507
+        },
+        {
+          "term": "buddhist",
+          "frequency": 4,
+          "documentFrequency": 1,
+          "specificity": 5.507
+        },
+        {
+          "term": "generous",
+          "frequency": 7,
+          "documentFrequency": 1,
+          "specificity": 5.314
+        },
+        {
+          "term": "zagzebski",
+          "frequency": 10,
+          "documentFrequency": 1,
+          "specificity": 5.244
+        }
+      ],
+      "corpusPhrases": [
+        {
+          "phrase": "practical wisdom",
+          "frequency": 14
+        },
+        {
+          "phrase": "do otherwise",
+          "frequency": 2
+        },
+        {
+          "phrase": "human flourishing",
+          "frequency": 1
+        },
+        {
+          "phrase": "moral rule",
+          "frequency": 1
+        },
+        {
+          "phrase": "good consequences",
+          "frequency": 1
+        }
+      ],
+      "filteredFamilies": [
+        {
+          "concept": "virtue-character",
+          "english": [
+            "virtue",
+            "virtues",
+            "character",
+            "trait",
+            "traits",
+            "vice",
+            "vices"
+          ],
+          "romanian": [
+            "virtute",
+            "caracter",
+            "trasatura",
+            "viciu"
+          ],
+          "colloquial": [
+            "ce fel de om sunt",
+            "ce spune asta despre mine"
+          ],
+          "role": "primary",
+          "frequency": 447,
+          "variants": [
+            {
+              "variant": "virtue",
+              "frequency": 289
+            },
+            {
+              "variant": "virtues",
+              "frequency": 91
+            },
+            {
+              "variant": "character",
+              "frequency": 28
+            },
+            {
+              "variant": "trait",
+              "frequency": 4
+            },
+            {
+              "variant": "traits",
+              "frequency": 13
+            },
+            {
+              "variant": "vice",
+              "frequency": 9
+            },
+            {
+              "variant": "vices",
+              "frequency": 13
+            }
+          ]
+        },
+        {
+          "concept": "flourishing-good-life",
+          "english": [
+            "flourishing",
+            "eudaimonia",
+            "happiness",
+            "good life",
+            "living well"
+          ],
+          "romanian": [
+            "inflorire umana",
+            "eudaimonia",
+            "fericire",
+            "viata buna"
+          ],
+          "colloquial": [
+            "cum traiesc bine",
+            "cum devin mai bun"
+          ],
+          "role": "primary",
+          "frequency": 56,
+          "variants": [
+            {
+              "variant": "flourishing",
+              "frequency": 12
+            },
+            {
+              "variant": "eudaimonia",
+              "frequency": 26
+            },
+            {
+              "variant": "happiness",
+              "frequency": 15
+            },
+            {
+              "variant": "good life",
+              "frequency": 2
+            },
+            {
+              "variant": "living well",
+              "frequency": 1
+            }
+          ]
+        },
+        {
+          "concept": "moral-development",
+          "english": [
+            "habit",
+            "habits",
+            "education",
+            "development",
+            "courage",
+            "honesty",
+            "generosity",
+            "compassion"
+          ],
+          "romanian": [
+            "obicei",
+            "educatie",
+            "dezvoltare",
+            "curaj",
+            "onestitate",
+            "generozitate",
+            "compasiune"
+          ],
+          "colloquial": [
+            "cum imi schimb caracterul",
+            "este curaj sau inconstienta"
+          ],
+          "role": "secondary",
+          "frequency": 44,
+          "variants": [
+            {
+              "variant": "habit",
+              "frequency": 1
+            },
+            {
+              "variant": "habits",
+              "frequency": 1
+            },
+            {
+              "variant": "education",
+              "frequency": 6
+            },
+            {
+              "variant": "development",
+              "frequency": 3
+            },
+            {
+              "variant": "courage",
+              "frequency": 10
+            },
+            {
+              "variant": "honesty",
+              "frequency": 9
+            },
+            {
+              "variant": "generosity",
+              "frequency": 9
+            },
+            {
+              "variant": "compassion",
+              "frequency": 5
+            }
+          ]
+        },
+        {
+          "concept": "practical-wisdom",
+          "english": [
+            "practical wisdom",
+            "wisdom",
+            "phronesis",
+            "judgment",
+            "experience"
+          ],
+          "romanian": [
+            "intelepciune practica",
+            "intelepciune",
+            "judecata",
+            "experienta"
+          ],
+          "colloquial": [
+            "cum stiu ce e potrivit aici"
+          ],
+          "role": "primary",
+          "frequency": 40,
+          "variants": [
+            {
+              "variant": "practical wisdom",
+              "frequency": 14
+            },
+            {
+              "variant": "wisdom",
+              "frequency": 18
+            },
+            {
+              "variant": "phronesis",
+              "frequency": 6
+            },
+            {
+              "variant": "experience",
+              "frequency": 2
+            }
+          ]
+        }
+      ]
+    },
+    "skepticism_knowledge": {
+      "label": "Scepticism si cunoastere",
+      "academicType": "pozitie si familie de argumente epistemologice",
+      "wordCount": 7641,
+      "documents": 1,
+      "rawRanked": [
+        {
+          "term": "closure",
+          "frequency": 29,
+          "documentFrequency": 1,
+          "specificity": 8.412
+        },
+        {
+          "term": "pyrrhonian",
+          "frequency": 44,
+          "documentFrequency": 1,
+          "specificity": 7.885
+        },
+        {
+          "term": "contextualism",
+          "frequency": 22,
+          "documentFrequency": 1,
+          "specificity": 7.885
+        },
+        {
+          "term": "suspension",
+          "frequency": 21,
+          "documentFrequency": 1,
+          "specificity": 7.818
+        },
+        {
+          "term": "inductive",
+          "frequency": 16,
+          "documentFrequency": 1,
+          "specificity": 7.554
+        },
+        {
+          "term": "agrippa",
+          "frequency": 14,
+          "documentFrequency": 1,
+          "specificity": 7.362
+        },
+        {
+          "term": "turri",
+          "frequency": 14,
+          "documentFrequency": 1,
+          "specificity": 7.362
+        },
+        {
+          "term": "foundationalism",
+          "frequency": 15,
+          "documentFrequency": 1,
+          "specificity": 7.333
+        },
+        {
+          "term": "skeptical",
+          "frequency": 56,
+          "documentFrequency": 1,
+          "specificity": 7.233
+        },
+        {
+          "term": "hypotheses",
+          "frequency": 12,
+          "documentFrequency": 1,
+          "specificity": 7.139
+        },
+        {
+          "term": "zebras",
+          "frequency": 12,
+          "documentFrequency": 1,
+          "specificity": 7.139
+        },
+        {
+          "term": "foundationalist",
+          "frequency": 12,
+          "documentFrequency": 1,
+          "specificity": 7.139
+        },
+        {
+          "term": "steup",
+          "frequency": 12,
+          "documentFrequency": 1,
+          "specificity": 7.139
+        },
+        {
+          "term": "safety",
+          "frequency": 11,
+          "documentFrequency": 1,
+          "specificity": 7.014
+        },
+        {
+          "term": "dogmatist",
+          "frequency": 11,
+          "documentFrequency": 1,
+          "specificity": 7.014
+        },
+        {
+          "term": "inferential",
+          "frequency": 22,
+          "documentFrequency": 1,
+          "specificity": 6.885
+        },
+        {
+          "term": "doxastic",
+          "frequency": 11,
+          "documentFrequency": 1,
+          "specificity": 6.885
+        },
+        {
+          "term": "hypothesis",
+          "frequency": 11,
+          "documentFrequency": 1,
+          "specificity": 6.885
+        },
+        {
+          "term": "infinitism",
+          "frequency": 10,
+          "documentFrequency": 1,
+          "specificity": 6.876
+        },
+        {
+          "term": "pun",
+          "frequency": 10,
+          "documentFrequency": 1,
+          "specificity": 6.876
+        },
+        {
+          "term": "trilemma",
+          "frequency": 10,
+          "documentFrequency": 1,
+          "specificity": 6.876
+        },
+        {
+          "term": "foundationalists",
+          "frequency": 10,
+          "documentFrequency": 1,
+          "specificity": 6.876
+        },
+        {
+          "term": "justified",
+          "frequency": 142,
+          "documentFrequency": 1,
+          "specificity": 6.768
+        },
+        {
+          "term": "red",
+          "frequency": 9,
+          "documentFrequency": 1,
+          "specificity": 6.596
+        },
+        {
+          "term": "inferentially",
+          "frequency": 8,
+          "documentFrequency": 1,
+          "specificity": 6.554
+        },
+        {
+          "term": "dretske",
+          "frequency": 8,
+          "documentFrequency": 1,
+          "specificity": 6.554
+        },
+        {
+          "term": "disguised",
+          "frequency": 8,
+          "documentFrequency": 1,
+          "specificity": 6.554
+        },
+        {
+          "term": "comesa",
+          "frequency": 8,
+          "documentFrequency": 1,
+          "specificity": 6.554
+        },
+        {
+          "term": "ntilde",
+          "frequency": 8,
+          "documentFrequency": 1,
+          "specificity": 6.554
+        },
+        {
+          "term": "subject-sensitive",
+          "frequency": 8,
+          "documentFrequency": 1,
+          "specificity": 6.554
+        },
+        {
+          "term": "front",
+          "frequency": 17,
+          "documentFrequency": 1,
+          "specificity": 6.513
+        },
+        {
+          "term": "hands",
+          "frequency": 16,
+          "documentFrequency": 1,
+          "specificity": 6.426
+        },
+        {
+          "term": "jordan",
+          "frequency": 8,
+          "documentFrequency": 1,
+          "specificity": 6.426
+        },
+        {
+          "term": "positism",
+          "frequency": 7,
+          "documentFrequency": 1,
+          "specificity": 6.362
+        },
+        {
+          "term": "disbelief",
+          "frequency": 7,
+          "documentFrequency": 1,
+          "specificity": 6.362
+        },
+        {
+          "term": "unjustified",
+          "frequency": 7,
+          "documentFrequency": 1,
+          "specificity": 6.362
+        },
+        {
+          "term": "cleverly",
+          "frequency": 7,
+          "documentFrequency": 1,
+          "specificity": 6.362
+        },
+        {
+          "term": "invariantism",
+          "frequency": 7,
+          "documentFrequency": 1,
+          "specificity": 6.362
+        },
+        {
+          "term": "wright",
+          "frequency": 7,
+          "documentFrequency": 1,
+          "specificity": 6.233
+        },
+        {
+          "term": "modes",
+          "frequency": 7,
+          "documentFrequency": 1,
+          "specificity": 6.233
+        }
+      ],
+      "corpusPhrases": [
+        {
+          "phrase": "suspension of judgment",
+          "frequency": 21
+        }
+      ],
+      "filteredFamilies": [
+        {
+          "concept": "belief-truth",
+          "english": [
+            "belief",
+            "beliefs",
+            "truth",
+            "true",
+            "false",
+            "proposition"
+          ],
+          "romanian": [
+            "credinta",
+            "convingere",
+            "adevar",
+            "adevarat",
+            "fals",
+            "propozitie"
+          ],
+          "colloquial": [
+            "faptul ca eu cred il face adevarat"
+          ],
+          "role": "primary",
+          "frequency": 372,
+          "variants": [
+            {
+              "variant": "belief",
+              "frequency": 79
+            },
+            {
+              "variant": "beliefs",
+              "frequency": 103
+            },
+            {
+              "variant": "truth",
+              "frequency": 20
+            },
+            {
+              "variant": "true",
+              "frequency": 65
+            },
+            {
+              "variant": "false",
+              "frequency": 19
+            },
+            {
+              "variant": "proposition",
+              "frequency": 86
+            }
+          ]
+        },
+        {
+          "concept": "knowledge-doubt",
+          "english": [
+            "knowledge",
+            "know",
+            "skepticism",
+            "skeptical",
+            "doubt"
+          ],
+          "romanian": [
+            "cunoastere",
+            "a sti",
+            "scepticism",
+            "sceptic",
+            "indoiala"
+          ],
+          "colloquial": [
+            "de unde stiu",
+            "daca ma insel"
+          ],
+          "role": "primary",
+          "frequency": 279,
+          "variants": [
+            {
+              "variant": "knowledge",
+              "frequency": 77
+            },
+            {
+              "variant": "know",
+              "frequency": 64
+            },
+            {
+              "variant": "skepticism",
+              "frequency": 79
+            },
+            {
+              "variant": "skeptical",
+              "frequency": 56
+            },
+            {
+              "variant": "doubt",
+              "frequency": 3
+            }
+          ]
+        },
+        {
+          "concept": "justification-evidence",
+          "english": [
+            "justification",
+            "justified",
+            "evidence",
+            "reason",
+            "reasons",
+            "warrant"
+          ],
+          "romanian": [
+            "justificare",
+            "justificat",
+            "dovada",
+            "motiv",
+            "temei"
+          ],
+          "colloquial": [
+            "ce dovezi am",
+            "de ce ar trebui sa cred"
+          ],
+          "role": "primary",
+          "frequency": 279,
+          "variants": [
+            {
+              "variant": "justification",
+              "frequency": 65
+            },
+            {
+              "variant": "justified",
+              "frequency": 142
+            },
+            {
+              "variant": "evidence",
+              "frequency": 42
+            },
+            {
+              "variant": "reason",
+              "frequency": 13
+            },
+            {
+              "variant": "reasons",
+              "frequency": 13
+            },
+            {
+              "variant": "warrant",
+              "frequency": 4
+            }
+          ]
+        },
+        {
+          "concept": "suspension-appearance",
+          "english": [
+            "suspension of judgment",
+            "suspend judgment",
+            "appearance",
+            "appearances",
+            "perception",
+            "hypothesis"
+          ],
+          "romanian": [
+            "suspendarea judecatii",
+            "aparenta",
+            "perceptie",
+            "ipoteza"
+          ],
+          "colloquial": [
+            "poate doar mi se pare",
+            "nu pot decide ce sa cred"
+          ],
+          "role": "secondary",
+          "frequency": 43,
+          "variants": [
+            {
+              "variant": "suspension of judgment",
+              "frequency": 21
+            },
+            {
+              "variant": "suspend judgment",
+              "frequency": 9
+            },
+            {
+              "variant": "appearance",
+              "frequency": 1
+            },
+            {
+              "variant": "perception",
+              "frequency": 1
+            },
+            {
+              "variant": "hypothesis",
+              "frequency": 11
+            }
+          ]
+        }
+      ]
+    },
+    "justice_social_liberty": {
+      "label": "Dreptate si libertate sociala",
+      "academicType": "domeniu de filosofie sociala si politica",
+      "wordCount": 16191,
+      "documents": 2,
+      "rawRanked": [
+        {
+          "term": "distributive",
+          "frequency": 122,
+          "documentFrequency": 1,
+          "specificity": 9.402
+        },
+        {
+          "term": "economic",
+          "frequency": 70,
+          "documentFrequency": 2,
+          "specificity": 8.313
+        },
+        {
+          "term": "liberal",
+          "frequency": 42,
+          "documentFrequency": 2,
+          "specificity": 7.576
+        },
+        {
+          "term": "opportunity",
+          "frequency": 38,
+          "documentFrequency": 2,
+          "specificity": 7.432
+        },
+        {
+          "term": "strict",
+          "frequency": 29,
+          "documentFrequency": 1,
+          "specificity": 7.329
+        },
+        {
+          "term": "republican",
+          "frequency": 26,
+          "documentFrequency": 1,
+          "specificity": 7.171
+        },
+        {
+          "term": "distribution",
+          "frequency": 59,
+          "documentFrequency": 2,
+          "specificity": 7.067
+        },
+        {
+          "term": "self-ownership",
+          "frequency": 23,
+          "documentFrequency": 2,
+          "specificity": 6.995
+        },
+        {
+          "term": "dworkin",
+          "frequency": 23,
+          "documentFrequency": 2,
+          "specificity": 6.995
+        },
+        {
+          "term": "advantaged",
+          "frequency": 22,
+          "documentFrequency": 1,
+          "specificity": 6.93
+        },
+        {
+          "term": "maccallum",
+          "frequency": 20,
+          "documentFrequency": 1,
+          "specificity": 6.793
+        },
+        {
+          "term": "income",
+          "frequency": 19,
+          "documentFrequency": 2,
+          "specificity": 6.719
+        },
+        {
+          "term": "egalitarianism",
+          "frequency": 18,
+          "documentFrequency": 2,
+          "specificity": 6.641
+        },
+        {
+          "term": "inequalities",
+          "frequency": 18,
+          "documentFrequency": 1,
+          "specificity": 6.641
+        },
+        {
+          "term": "societies",
+          "frequency": 21,
+          "documentFrequency": 2,
+          "specificity": 6.576
+        },
+        {
+          "term": "obstacles",
+          "frequency": 21,
+          "documentFrequency": 1,
+          "specificity": 6.576
+        },
+        {
+          "term": "equality",
+          "frequency": 83,
+          "documentFrequency": 2,
+          "specificity": 6.559
+        },
+        {
+          "term": "carter",
+          "frequency": 17,
+          "documentFrequency": 1,
+          "specificity": 6.558
+        },
+        {
+          "term": "services",
+          "frequency": 16,
+          "documentFrequency": 1,
+          "specificity": 6.471
+        },
+        {
+          "term": "economics",
+          "frequency": 16,
+          "documentFrequency": 2,
+          "specificity": 6.471
+        },
+        {
+          "term": "egalitarians",
+          "frequency": 16,
+          "documentFrequency": 2,
+          "specificity": 6.471
+        },
+        {
+          "term": "desert-based",
+          "frequency": 15,
+          "documentFrequency": 1,
+          "specificity": 6.378
+        },
+        {
+          "term": "market",
+          "frequency": 15,
+          "documentFrequency": 2,
+          "specificity": 6.378
+        },
+        {
+          "term": "liberties",
+          "frequency": 14,
+          "documentFrequency": 2,
+          "specificity": 6.278
+        },
+        {
+          "term": "policies",
+          "frequency": 17,
+          "documentFrequency": 2,
+          "specificity": 6.271
+        },
+        {
+          "term": "women",
+          "frequency": 17,
+          "documentFrequency": 1,
+          "specificity": 6.271
+        },
+        {
+          "term": "liberty",
+          "frequency": 134,
+          "documentFrequency": 2,
+          "specificity": 6.25
+        },
+        {
+          "term": "index",
+          "frequency": 15,
+          "documentFrequency": 1,
+          "specificity": 6.091
+        },
+        {
+          "term": "burdens",
+          "frequency": 12,
+          "documentFrequency": 1,
+          "specificity": 6.056
+        },
+        {
+          "term": "welfare-based",
+          "frequency": 12,
+          "documentFrequency": 1,
+          "specificity": 6.056
+        },
+        {
+          "term": "kramer",
+          "frequency": 12,
+          "documentFrequency": 1,
+          "specificity": 6.056
+        },
+        {
+          "term": "distributions",
+          "frequency": 14,
+          "documentFrequency": 1,
+          "specificity": 5.991
+        },
+        {
+          "term": "feminists",
+          "frequency": 11,
+          "documentFrequency": 1,
+          "specificity": 5.93
+        },
+        {
+          "term": "proviso",
+          "frequency": 11,
+          "documentFrequency": 1,
+          "specificity": 5.93
+        },
+        {
+          "term": "interference",
+          "frequency": 13,
+          "documentFrequency": 1,
+          "specificity": 5.884
+        },
+        {
+          "term": "holdings",
+          "frequency": 10,
+          "documentFrequency": 1,
+          "specificity": 5.793
+        },
+        {
+          "term": "christman",
+          "frequency": 10,
+          "documentFrequency": 2,
+          "specificity": 5.793
+        },
+        {
+          "term": "liberals",
+          "frequency": 10,
+          "documentFrequency": 1,
+          "specificity": 5.793
+        },
+        {
+          "term": "egalitarian",
+          "frequency": 22,
+          "documentFrequency": 2,
+          "specificity": 5.643
+        },
+        {
+          "term": "democratic",
+          "frequency": 11,
+          "documentFrequency": 2,
+          "specificity": 5.643
+        }
+      ],
+      "corpusPhrases": [
+        {
+          "phrase": "negative liberty",
+          "frequency": 23
+        },
+        {
+          "phrase": "positive liberty",
+          "frequency": 23
+        },
+        {
+          "phrase": "free will",
+          "frequency": 2
+        },
+        {
+          "phrase": "moral responsibility",
+          "frequency": 2
+        }
+      ],
+      "filteredFamilies": [
+        {
+          "concept": "liberty-constraint",
+          "english": [
+            "liberty",
+            "freedom",
+            "constraint",
+            "constraints",
+            "obstacle",
+            "obstacles",
+            "coercion"
+          ],
+          "romanian": [
+            "libertate",
+            "constrangere",
+            "obstacol",
+            "coercitie"
+          ],
+          "colloquial": [
+            "imi limiteaza libertatea",
+            "sunt fortat de lege"
+          ],
+          "role": "primary",
+          "frequency": 503,
+          "variants": [
+            {
+              "variant": "liberty",
+              "frequency": 134
+            },
+            {
+              "variant": "freedom",
+              "frequency": 274
+            },
+            {
+              "variant": "constraint",
+              "frequency": 19
+            },
+            {
+              "variant": "constraints",
+              "frequency": 41
+            },
+            {
+              "variant": "obstacle",
+              "frequency": 5
+            },
+            {
+              "variant": "obstacles",
+              "frequency": 21
+            },
+            {
+              "variant": "coercion",
+              "frequency": 9
+            }
+          ]
+        },
+        {
+          "concept": "justice-equality",
+          "english": [
+            "justice",
+            "equality",
+            "equal",
+            "fairness",
+            "fair",
+            "inequality"
+          ],
+          "romanian": [
+            "dreptate",
+            "egalitate",
+            "egal",
+            "echitate",
+            "corect",
+            "inegalitate"
+          ],
+          "colloquial": [
+            "este corect ca",
+            "de ce unii au mai mult"
+          ],
+          "role": "primary",
+          "frequency": 283,
+          "variants": [
+            {
+              "variant": "justice",
+              "frequency": 140
+            },
+            {
+              "variant": "equality",
+              "frequency": 83
+            },
+            {
+              "variant": "equal",
+              "frequency": 40
+            },
+            {
+              "variant": "fairness",
+              "frequency": 4
+            },
+            {
+              "variant": "fair",
+              "frequency": 8
+            },
+            {
+              "variant": "inequality",
+              "frequency": 8
+            }
+          ]
+        },
+        {
+          "concept": "distribution-opportunity",
+          "english": [
+            "distribution",
+            "distributive",
+            "opportunity",
+            "opportunities",
+            "benefit",
+            "benefits",
+            "burden",
+            "burdens"
+          ],
+          "romanian": [
+            "distributie",
+            "oportunitate",
+            "sansa",
+            "beneficiu",
+            "povara"
+          ],
+          "colloquial": [
+            "avem aceleasi sanse",
+            "cine ar trebui sa primeasca"
+          ],
+          "role": "primary",
+          "frequency": 274,
+          "variants": [
+            {
+              "variant": "distribution",
+              "frequency": 59
+            },
+            {
+              "variant": "distributive",
+              "frequency": 122
+            },
+            {
+              "variant": "opportunity",
+              "frequency": 40
+            },
+            {
+              "variant": "opportunities",
+              "frequency": 12
+            },
+            {
+              "variant": "benefit",
+              "frequency": 9
+            },
+            {
+              "variant": "benefits",
+              "frequency": 20
+            },
+            {
+              "variant": "burdens",
+              "frequency": 12
+            }
+          ]
+        },
+        {
+          "concept": "rights-authority",
+          "english": [
+            "right",
+            "rights",
+            "law",
+            "laws",
+            "authority",
+            "state",
+            "institution",
+            "institutions",
+            "desert",
+            "merit"
+          ],
+          "romanian": [
+            "drept",
+            "drepturi",
+            "lege",
+            "autoritate",
+            "stat",
+            "institutie",
+            "merit"
+          ],
+          "colloquial": [
+            "de ce trebuie sa respect legea",
+            "cine are dreptul sa decida"
+          ],
+          "role": "secondary",
+          "frequency": 180,
+          "variants": [
+            {
+              "variant": "right",
+              "frequency": 20
+            },
+            {
+              "variant": "rights",
+              "frequency": 52
+            },
+            {
+              "variant": "law",
+              "frequency": 11
+            },
+            {
+              "variant": "laws",
+              "frequency": 5
+            },
+            {
+              "variant": "authority",
+              "frequency": 1
+            },
+            {
+              "variant": "state",
+              "frequency": 27
+            },
+            {
+              "variant": "institution",
+              "frequency": 3
+            },
+            {
+              "variant": "institutions",
+              "frequency": 12
+            },
+            {
+              "variant": "desert",
+              "frequency": 49
+            }
+          ]
+        }
+      ]
+    }
+  }
+}

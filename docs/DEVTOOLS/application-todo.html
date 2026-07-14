@@ -1,0 +1,49 @@
+<!doctype html>
+<!-- DEVTOOLS: pagina locala pentru planificarea release-ului; nu face parte din aplicatia publica. -->
+<html lang="ro">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>PhiloGuide — Application To-do</title>
+  <style>
+    :root { color-scheme: light dark; --bg:#f7f7f8; --fg:#17171a; --muted:#62626b; --line:#d8d8de; --pill:#e7e7ec; }
+    @media (prefers-color-scheme: dark) { :root { --bg:#151518; --fg:#f2f2f4; --muted:#aaaab3; --line:#38383f; --pill:#2b2b31; } }
+    * { box-sizing: border-box; }
+    body { margin:0; background:var(--bg); color:var(--fg); font:16px/1.5 system-ui,-apple-system,"Segoe UI",sans-serif; }
+    main { width:min(1100px,calc(100% - 32px)); margin:32px auto; }
+    header { display:flex; justify-content:space-between; gap:16px; align-items:end; padding-bottom:18px; border-bottom:2px solid var(--line); }
+    h1 { margin:0; font-size:clamp(1.5rem,4vw,2.25rem); }
+    p { margin:4px 0 0; }
+    .muted { color:var(--muted); }
+    .row { display:grid; grid-template-columns:52px minmax(160px,.3fr) minmax(0,1fr) minmax(150px,.22fr); gap:18px; padding:18px 0; border-bottom:1px solid var(--line); align-items:start; }
+    .copy,.result { display:grid; gap:5px; }
+    .badge { display:inline-block; width:max-content; max-width:100%; padding:4px 10px; border-radius:999px; background:var(--pill); font-size:.88rem; }
+    .reminder { margin-top:24px; padding:16px 18px; border:1px dashed var(--line); border-radius:16px; color:var(--muted); }
+    footer { padding:18px 0; color:var(--muted); font-size:.9rem; }
+    @media (max-width:680px) { header,.row { grid-template-columns:1fr; display:grid; } }
+  </style>
+</head>
+<body>
+  <main>
+    <header>
+      <div><h1>PhiloGuide — Application To-do</h1><p class="muted">Ordine dinamică după dependențe</p></div>
+      <span class="badge">DEVTOOLS · planificare</span>
+    </header>
+
+    <section class="row"><strong>01</strong><strong>Catalog: 8 → 24 cărți</strong><div class="copy"><span>Trei cărți documentate pentru fiecare direcție: reper fundamental și două abordări complementare.</span><span class="muted">Research general furnizează datele pentru AI, carduri și homepage.</span></div><div class="result"><span class="badge">9/10 · Merită</span><span class="muted">ET-003 · cost editorial</span></div></section>
+    <section class="row"><strong>02</strong><strong>Legătură AI: SMS → cărți</strong><div class="copy"><span>Același apel AI produce trei explicații distincte, câte una pentru fiecare carte selectată.</span><span class="muted">ID-uri stricte, roluri documentate și fallback editorial; fără request separat pentru fiecare carte.</span></div><div class="result"><span class="badge">8/10 · Aprobat condiționat</span><span class="muted">ET-005 · depinde de 01</span></div></section>
+    <section class="row"><strong>03</strong><strong>Carduri de recomandare</strong><div class="copy"><span>Copertă în stânga; titlu, o singură descriere contextualizată și CTA în dreapta.</span><span class="muted">Descrierea editorială fixă rămâne fallback.</span></div><div class="result"><span class="badge">9/10 · Merită</span><span class="muted">ET-004 · depinde de 01–02</span></div></section>
+    <section class="row"><strong>04</strong><strong>Homepage extins</strong><div class="copy"><span>Chat, inspirație și explorare.</span><span class="muted">Reutilizează catalogul și componentele de recomandare finalizate anterior.</span></div><div class="result"><span class="badge">Necesar pentru release</span><span class="muted">Depinde de 01–03</span></div></section>
+    <section class="row"><strong>04.1</strong><strong>Explore</strong><div class="copy"><span>Arbore cu 8 direcții; selectarea unei ramuri afișează rezumatul, conceptele și 3 cărți.</span><span class="muted">Aceleași carduri, dar cu descrieri editoriale fixe și fără apel AI; accordion pe mobil.</span></div><div class="result"><span class="badge">Necesar · 9/10</span><span class="muted">ET-007 · aprobat</span></div></section>
+    <section class="row"><strong>05</strong><strong>Login + bază de date</strong><div class="copy"><span>Autentificare reală și profiluri persistente.</span><span class="muted">Opțiunile și stack-ul se explorează la începutul milestone-ului; referință: Supabase + PostgreSQL.</span></div><div class="result"><span class="badge">Necesar pentru release</span><span class="muted">Testul optimizează soluția</span></div></section>
+    <section class="row"><strong>06</strong><strong>Profil + istoric</strong><div class="copy"><span>Cărți unice; „Vreau să citesc” și „Citite”.</span><span class="muted">Depinde de 05.</span></div><div class="result"><span class="badge">8/10 · Merită</span><span class="muted">ET-001</span></div></section>
+    <section class="row"><strong>06.1</strong><strong>Întrebarea asociată</strong><div class="copy"><span>Păstrăm prima întrebare pentru cartea unică.</span><span class="muted">Subfuncție, nu proiect separat.</span></div><div class="result"><span class="badge">8/10 · Condiționat</span><span class="muted">ET-002</span></div></section>
+    <section class="row"><strong>07</strong><strong>Rapoarte reale</strong><div class="copy"><span>Audit după stabilirea datelor persistente.</span></div><div class="result"><span class="badge">De auditat</span></div></section>
+    <section class="row"><strong>08</strong><strong>Siguranță și controlul abuzului</strong><div class="copy"><span>Pachet minim de hardening după AI, autentificare și baza de date.</span><span class="muted">Rate limiting/cote, body limit, autorizare server-side, headers/CSRF și logging sigur; reutilizăm validarea, timeout-ul și fallback-ul existente.</span></div><div class="result"><span class="badge">Necesar · 7/10</span><span class="muted">ET-006 · implementare minimă</span></div></section>
+
+    <aside class="reminder"><strong>Reminder în afara to-do-ului — scenariu B2B:</strong> dacă va fi util în documentație/demo, folosim aceeași aplicație cu un catalog generic „Librărie Demo”, date simulate și metadate permise; fără branding, parteneriat pretins sau scraping neautorizat.</aside>
+
+    <footer>Detalii editabile: docs/master-todo.md · Teste: docs/efficiency-tests.md</footer>
+  </main>
+</body>
+</html>

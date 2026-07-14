@@ -1,0 +1,29 @@
+{
+  "editor.formatOnSave": true,
+  "files.autoSave": "afterDelay",
+  "files.autoSaveDelay": 800,
+  "typescript.tsdk": "frontend/node_modules/typescript/lib",
+  "typescript.tsserver.maxTsServerMemory": 1024,
+  "files.encoding": "utf8",
+  "files.autoGuessEncoding": false,
+  "git.enabled": false,
+  "files.watcherExclude": {
+    "**/node_modules/**": true,
+    "**/.next/**": true,
+    "**/.pnpm-store/**": true,
+    "**/docs/**": true,
+    "**/thesis-writing/**": true
+  },
+  "search.exclude": {
+    "**/node_modules": true,
+    "**/.next": true,
+    "**/.pnpm-store": true,
+    "**/docs": true,
+    "**/thesis-writing": true,
+    "**/*.zip": true
+  },
+  "files.exclude": {
+    "**/.next": true,
+    "**/.pnpm-store": true
+  }
+}

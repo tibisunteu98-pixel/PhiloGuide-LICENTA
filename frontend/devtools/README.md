@@ -1,0 +1,38 @@
+# DEVTOOLS
+
+Acest folder contine exclusiv unelte interne pentru testare, diagnostic si workflow.
+Ele se pastreaza in proiect pentru dezvoltari viitoare, dar nu fac parte din
+experienta publica PhiloGuide.
+
+Conventii:
+
+- toate comenzile asociate folosesc prefixul `dev:`;
+- aplicatia din `src/` nu importa fisiere din acest folder;
+- orice interfata interna viitoare trebuie dezactivata in build-ul public;
+- inainte de livrare verificam separarea, nu stergem automat uneltele.
+
+## Runner SMS
+
+```powershell
+pnpm dev:sms-test
+```
+
+Ruleaza intrebarile din `sms-test-cases.ts` prin analyzer-ul real si afiseaza
+rezultatele. Nu antreneaza si nu modifica sistemul SMS.
+
+## Server local cu limite prudente
+
+Pentru un PC cu 8 GB RAM:
+
+```powershell
+pnpm dev:safe
+```
+
+Comanda refuza pornirea daca portul 3000 este deja ocupat, limiteaza heap-ul
+Node la 1024 MB si foloseste Webpack. Pentru oprire dintr-un al doilea terminal:
+
+```powershell
+pnpm dev:stop
+```
+
+Nu porni simultan `pnpm dev` si `pnpm dev:safe`.
